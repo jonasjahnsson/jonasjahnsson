@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D-Congress Run Club</title>
-<meta name="description" content="Ingen søvn. Avgang 08:00. Løpeklubb under D-Congress i Göteborg 10. og 11. mars 2027, med 25 plasser og goodie bag fra Blivakker. Arrangert av TRY og Blivakker.">
+<meta name="description" content="Conferences are hard work. Getting up early for a run is even harder. Join TRY and Blivakker at 08:00 in Gothenburg on 10 or 11 March 2027. Just 25 spots.">
 <meta name="theme-color" content="#14000a">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="nb_NO">
-<meta property="og:title" content="D-Congress Run Club. Avgang 08:00.">
-<meta property="og:description" content="Ingen søvn. Avgang 08:00. Løpeklubb under D-Congress i Göteborg 10. og 11. mars 2027, med 25 plasser og goodie bag fra Blivakker. Arrangert av TRY og Blivakker.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="D-Congress Run Club. We run at 08:00.">
+<meta property="og:description" content="Conferences are hard work. Getting up early for a run is even harder. Join TRY and Blivakker at 08:00 in Gothenburg on 10 or 11 March 2027. Just 25 spots.">
 <meta property="og:url" content="https://jonasjahnsson.com/run-club/">
 <meta property="og:image" content="https://jonasjahnsson.com/run-club/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -57,9 +57,9 @@ main,footer{position:relative;z-index:1;overflow-x:clip}
 @media(max-width:560px){.brand{display:none}#hud{justify-content:space-between}#clock b{font-size:24px}#clock{min-width:96px}}
 </style>
 <header id="hud">
-  <div class="pill brand" aria-label="TRY og Blivakker"><svg viewBox="0 0 1554 465" aria-hidden="true"><use href="#try"/></svg><span class="x" aria-hidden="true">×</span><svg viewBox="0 0 4272 752" aria-hidden="true"><use href="#bv"/></svg></div>
-  <div id="clock" role="timer" aria-label="Klokka i Göteborg mens du scroller"><b id="hh">03:00</b><small id="phase">Natt i Göteborg</small></div>
-  <div class="hr"><button id="snd" class="pill" aria-pressed="false" type="button"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sndl">Lyd av</span></button><span class="pill" id="left">25 plasser</span></div>
+  <div class="pill brand" aria-label="TRY and Blivakker"><svg viewBox="0 0 1554 465" aria-hidden="true"><use href="#try"/></svg><span class="x" aria-hidden="true">×</span><svg viewBox="0 0 4272 752" aria-hidden="true"><use href="#bv"/></svg></div>
+  <div id="clock" role="timer" aria-label="Time in Gothenburg as you scroll"><b id="hh">03:00</b><small id="phase">Night in Gothenburg</small></div>
+  <div class="hr"><button id="snd" class="pill" aria-pressed="false" type="button"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sndl">Sound off</span></button><span class="pill" id="left">25 spots</span></div>
 </header>
 
 <main>
@@ -73,6 +73,7 @@ main,footer{position:relative;z-index:1;overflow-x:clip}
 #natt .sub{font:800 clamp(26px,3.3vw,48px)/1.02 var(--f);font-stretch:82%;color:var(--pink2)}
 #natt .rel{display:grid;gap:4px;font:900 clamp(17px,1.6vw,22px)/1.2 var(--d);color:var(--volt)}
 #natt .kv{position:absolute;right:max(2.4vw,12px);top:clamp(118px,17vh,170px);writing-mode:vertical-rl;font:clamp(40px,6.2vw,100px)/1 var(--k);color:transparent;-webkit-text-stroke:1.5px var(--volt);letter-spacing:.08em}
+.run-intro{max-width:52ch;color:var(--pink2);font-size:clamp(17px,1.5vw,21px);line-height:1.4}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
 .go p{font-size:16px;max-width:40ch;color:var(--pink)}
 .sbtn{cursor:pointer;border:2px solid var(--pink);background:transparent;color:var(--pink);border-radius:999px;padding:11px 24px;font-weight:800;min-height:48px}
@@ -88,21 +89,22 @@ main,footer{position:relative;z-index:1;overflow-x:clip}
 @media(max-width:600px){#natt .kv{font-size:38px;top:auto;bottom:62%}}
 </style>
 <section id="natt" class="band" data-h="3">
-  <p class="kv" lang="ko" aria-hidden="true">잠은 나중에</p>
-  <p class="kick">D-Congress, Göteborg<br>10. og 11. mars 2027</p>
+  <p class="kv" aria-hidden="true">SLEEP LATER</p>
+  <p class="kick">D-Congress, Gothenburg<br>10 &amp; 11 March 2027</p>
   <h1 aria-label="Run club"><span aria-hidden="true">Run</span><span aria-hidden="true">Club</span></h1>
   <div class="row">
-    <p class="sub">Ingen søvn.<br>Avgang 08:00.</p>
+    <p class="sub">No sleep.<br>We run at 08:00.</p>
     <div class="stk" id="stk">
-      <div class="st" style="--r:-12deg;--c:var(--volt)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg><b lang="ko" id="stkK">선착순 25명</b><span id="stkN">Kun 25 plasser</span></div>
-      <div class="st" style="--r:9deg;--c:var(--hot)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg><b lang="ko">구디백 증정</b><span>Goodie bag til alle</span></div>
-      <div class="st" style="--r:-4deg;--c:var(--pink)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg><b lang="ko">무료</b><span>0 kr</span></div>
+      <div class="st" style="--r:-12deg;--c:var(--volt)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg><b id="stkK">25 SPOTS</b><span id="stkN">First come, first served</span></div>
+      <div class="st" style="--r:9deg;--c:var(--hot)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg><b>GOODIE BAG</b><span>One per runner</span></div>
+      <div class="st" style="--r:-4deg;--c:var(--pink)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg><b>FREE</b><span>SEK 0</span></div>
     </div>
     <p class="rel"><span>2027.03.10 08:00 CET</span><span>2027.03.11 08:00 CET</span></p>
   </div>
+  <p class="run-intro">Conferences are hard work. Getting up early for a run is even harder. Show us what you’re made of. Lace up and join us.</p>
   <div class="go">
-    <button id="snd2" class="sbtn" type="button" aria-pressed="false">Skru på lyden</button>
-    <p>Låta bygger seg opp mens du scroller deg fra natt til avgang.</p>
+    <button id="snd2" class="sbtn" type="button" aria-pressed="false">Turn sound on</button>
+    <p>The track builds as you scroll from last night to the starting line.</p>
   </div>
 </section>
 
@@ -154,49 +156,49 @@ main,footer{position:relative;z-index:1;overflow-x:clip}
 <section id="crew" class="band" data-h="4">
   <div class="in">
     <div>
-      <h2>Den ene bygger brands. Den andre selger sminke. Klokka åtte løper vi.</h2>
-      <p class="lede">Årets tema på D-Congress er fandom. Dette er fanklubben vår: 25 plasser, to morgener og oss to foran.</p>
+      <h2>One of us builds brands. The other sells makeup. At eight, we run.</h2>
+      <p class="lede">Fandom is this year’s D-Congress theme. Meet our fan club. Twenty-five spots, two mornings and the two of us out front.</p>
     </div>
     <div>
     <div class="pcs">
-      <div class="pc" data-tilt tabindex="0" role="button" aria-pressed="false" aria-label="Fotokort: Dennis Nilsson, TRY. Trykk for å snu." style="--rot:-5deg">
+      <div class="pc" data-tilt tabindex="0" role="button" aria-pressed="false" aria-label="Runner card: Dennis Nilsson, TRY. Tap to flip." style="--rot:-5deg">
         <div class="fl">
           <div class="fr holo">
             <div class="ph" style="--f:135%;--cl:12.96%">
               <img class="cut" src="img/dennis.webp" alt="Dennis Nilsson" width="696" height="766" decoding="async" draggable="false">
               <span class="dk crown" aria-hidden="true"><svg viewBox="0 0 100 70"><path d="M8 62 4 12 30 34 50 3 70 34 96 12 92 62Z"/></svg></span>
               <svg class="dk sp a" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z"/></svg><svg class="dk sp b" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z"/></svg><svg class="dk sp c" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z"/></svg>
-              <span class="dk pos"><i lang="ko">리더</i>Leader</span>
+              <span class="dk pos"><i>RUN</i>Leader</span>
             </div>
-            <div class="cap"><b>Dennis Nilsson</b><span class="hn" lang="ko">데니스 닐손</span><span class="no">1/2</span><svg class="lg" viewBox="0 0 1554 465" role="img" aria-label="TRY"><use href="#try"/></svg></div>
+            <div class="cap"><b>Dennis Nilsson</b><span class="hn">Team TRY</span><span class="no">1/2</span><svg class="lg" viewBox="0 0 1554 465" role="img" aria-label="TRY"><use href="#try"/></svg></div>
           </div>
           <div class="bk">
-            <div><p class="bt">Offisielt fotokort<span class="l2"><br>D-Congress Run Club</span></p><b class="bh" lang="ko">데니스</b><span class="bn">Dennis Nilsson</span></div>
-            <dl><dt>Posisjon</dt><dd>Leader</dd><dt>Selskap</dt><dd>TRY</dd><dt>Bygger</dt><dd>Brands</dd><dt class="av">Avgang</dt><dd class="av">08:00</dd></dl>
+            <div><p class="bt">Official runner card<span class="l2"><br>D-Congress Run Club</span></p><b class="bh">Dennis</b><span class="bn">Dennis Nilsson</span></div>
+            <dl><dt>Role</dt><dd>Leader</dd><dt>Company</dt><dd>TRY</dd><dt>Builds</dt><dd>Brands</dd><dt class="av">Start</dt><dd class="av">08:00</dd></dl>
             <div class="bf"><svg viewBox="0 0 1554 465" aria-hidden="true"><use href="#try"/></svg><span>1/2</span></div>
           </div>
         </div>
       </div>
-      <div class="pc" data-tilt tabindex="0" role="button" aria-pressed="false" aria-label="Fotokort: Jonas Jahnsson, Blivakker. Trykk for å snu." style="--rot:6deg">
+      <div class="pc" data-tilt tabindex="0" role="button" aria-pressed="false" aria-label="Runner card: Jonas Jahnsson, Blivakker. Tap to flip." style="--rot:6deg">
         <div class="fl">
           <div class="fr holo">
             <div class="ph" style="--f:107%;--cl:3.27%">
               <img class="cut" src="img/jonas.webp" alt="Jonas Jahnsson" width="758" height="1092" decoding="async" draggable="false">
-              <span class="dk heart" aria-hidden="true"><svg viewBox="0 0 100 90"><path d="M50 86C20 64 3 47 3 28 3 12 15 3 28 3c10 0 18 6 22 14C54 9 62 3 72 3c13 0 25 9 25 25 0 19-17 36-47 58Z"/></svg><b lang="ko">최애</b></span>
+              <span class="dk heart" aria-hidden="true"><svg viewBox="0 0 100 90"><path d="M50 86C20 64 3 47 3 28 3 12 15 3 28 3c10 0 18 6 22 14C54 9 62 3 72 3c13 0 25 9 25 25 0 19-17 36-47 58Z"/></svg><b>FAVE</b></span>
               <svg class="dk sp a" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z"/></svg><svg class="dk sp b" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z"/></svg><svg class="dk sp c" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z"/></svg>
-              <span class="dk pos"><i lang="ko">비주얼</i>Visual</span>
+              <span class="dk pos"><i>CREW</i>Visual</span>
             </div>
-            <div class="cap"><b>Jonas Jahnsson</b><span class="hn" lang="ko">요나스 얀손</span><span class="no">2/2</span><svg class="lg" viewBox="0 0 4272 752" role="img" aria-label="Blivakker"><use href="#bv"/></svg></div>
+            <div class="cap"><b>Jonas Jahnsson</b><span class="hn">Team Blivakker</span><span class="no">2/2</span><svg class="lg" viewBox="0 0 4272 752" role="img" aria-label="Blivakker"><use href="#bv"/></svg></div>
           </div>
           <div class="bk">
-            <div><p class="bt">Offisielt fotokort<span class="l2"><br>D-Congress Run Club</span></p><b class="bh" lang="ko">요나스</b><span class="bn">Jonas Jahnsson</span></div>
-            <dl><dt>Posisjon</dt><dd>Visual</dd><dt>Selskap</dt><dd>Blivakker</dd><dt>Selger</dt><dd>Sminke</dd><dt class="av">Avgang</dt><dd class="av">08:00</dd></dl>
+            <div><p class="bt">Official runner card<span class="l2"><br>D-Congress Run Club</span></p><b class="bh">Jonas</b><span class="bn">Jonas Jahnsson</span></div>
+            <dl><dt>Role</dt><dd>Visual</dd><dt>Company</dt><dd>Blivakker</dd><dt>Sells</dt><dd>Makeup</dd><dt class="av">Start</dt><dd class="av">08:00</dd></dl>
             <div class="bf"><svg viewBox="0 0 4272 752" aria-hidden="true"><use href="#bv"/></svg><span>2/2</span></div>
           </div>
         </div>
       </div>
     </div>
-    <p class="hint">Trykk på et kort for å snu det.</p>
+    <p class="hint">Tap a card to flip it.</p>
     </div>
   </div>
 </section>
@@ -224,20 +226,20 @@ main,footer{position:relative;z-index:1;overflow-x:clip}
 </style>
 <section id="spor" class="band" data-h="5">
   <article class="tray" aria-labelledby="sporT">
-    <div class="spine" aria-hidden="true"><span>D-Congress Run Club</span><span>Ingen søvn</span></div>
+    <div class="spine" aria-hidden="true"><span>D-Congress Run Club</span><span>No Sleep</span></div>
     <div class="bd">
-      <header><h2 id="sporT">Ingen søvn</h2><p>Minialbum med fem spor. Spilles live 10. og 11. mars i Göteborg.</p></header>
+      <header><h2 id="sporT">No Sleep</h2><p>A five-track EP. Live in Gothenburg on 10 and 11 March.</p></header>
       <ol class="tracks">
-        <li><b>Ingen snooze</b><span>Intro. Vekkerklokka er fienden.</span></li>
-        <li><b>08:00<em lang="ko">타이틀곡</em></b><span>Avgang. Oppmøtested kommer.</span></li>
-        <li><b>Proof of work</b><span>Selve løpet. Rute og distanse kommer.</span></li>
-        <li><b>Glow up <small>feat. Blivakker</small></b><span>Goodie bag med refresh-kit til alle 25.</span></li>
-        <li><b>09:00 <small>outro</small></b><span>D-Congress åpner dørene. Du er allerede varm.</span></li>
+        <li><b>No Snooze</b><span>Intro. You versus the alarm clock.</span></li>
+        <li><b>08:00<em>Title track</em></b><span>We’re off. Meeting point to follow.</span></li>
+        <li><b>Proof of work</b><span>The run. Route and distance to follow.</span></li>
+        <li><b>Glow up <small>feat. Blivakker</small></b><span>A refresh kit for all 25 runners.</span></li>
+        <li><b>09:00 <small>outro</small></b><span>D-Congress opens its doors. You’re already warmed up.</span></li>
       </ol>
       <footer class="cred">
-        <p>Produsert av TRY og Blivakker. Mastret på null søvn.</p>
+        <p>Produced by TRY and Blivakker. Mastered on zero sleep.</p>
         <div class="lgs"><svg viewBox="0 0 1554 465" role="img" aria-label="TRY"><use href="#try"/></svg><svg viewBox="0 0 4272 752" role="img" aria-label="Blivakker"><use href="#bv"/></svg></div>
-        <svg class="bc" viewBox="0 0 167 40" role="img" aria-label="Strekkode" fill="#252729"><rect x="0" width="2" height="40"/><rect x="5" width="4" height="40"/><rect x="11" width="4" height="40"/><rect x="17" width="2" height="40"/><rect x="21" width="2" height="40"/><rect x="26" width="2" height="40"/><rect x="30" width="3" height="40"/><rect x="35" width="1" height="40"/><rect x="38" width="1" height="40"/><rect x="41" width="1" height="40"/><rect x="43" width="3" height="40"/><rect x="48" width="3" height="40"/><rect x="53" width="3" height="40"/><rect x="57" width="4" height="40"/><rect x="62" width="1" height="40"/><rect x="65" width="3" height="40"/><rect x="70" width="3" height="40"/><rect x="75" width="3" height="40"/><rect x="81" width="1" height="40"/><rect x="84" width="1" height="40"/><rect x="88" width="3" height="40"/><rect x="92" width="1" height="40"/><rect x="95" width="2" height="40"/><rect x="98" width="3" height="40"/><rect x="103" width="3" height="40"/><rect x="109" width="3" height="40"/><rect x="114" width="3" height="40"/><rect x="119" width="3" height="40"/><rect x="123" width="3" height="40"/><rect x="129" width="3" height="40"/><rect x="135" width="1" height="40"/><rect x="139" width="1" height="40"/><rect x="142" width="1" height="40"/><rect x="145" width="2" height="40"/><rect x="149" width="1" height="40"/><rect x="153" width="2" height="40"/><rect x="157" width="2" height="40"/><rect x="162" width="2" height="40"/></svg>
+        <svg class="bc" viewBox="0 0 167 40" role="img" aria-label="Barcode" fill="#252729"><rect x="0" width="2" height="40"/><rect x="5" width="4" height="40"/><rect x="11" width="4" height="40"/><rect x="17" width="2" height="40"/><rect x="21" width="2" height="40"/><rect x="26" width="2" height="40"/><rect x="30" width="3" height="40"/><rect x="35" width="1" height="40"/><rect x="38" width="1" height="40"/><rect x="41" width="1" height="40"/><rect x="43" width="3" height="40"/><rect x="48" width="3" height="40"/><rect x="53" width="3" height="40"/><rect x="57" width="4" height="40"/><rect x="62" width="1" height="40"/><rect x="65" width="3" height="40"/><rect x="70" width="3" height="40"/><rect x="75" width="3" height="40"/><rect x="81" width="1" height="40"/><rect x="84" width="1" height="40"/><rect x="88" width="3" height="40"/><rect x="92" width="1" height="40"/><rect x="95" width="2" height="40"/><rect x="98" width="3" height="40"/><rect x="103" width="3" height="40"/><rect x="109" width="3" height="40"/><rect x="114" width="3" height="40"/><rect x="119" width="3" height="40"/><rect x="123" width="3" height="40"/><rect x="129" width="3" height="40"/><rect x="135" width="1" height="40"/><rect x="139" width="1" height="40"/><rect x="142" width="1" height="40"/><rect x="145" width="2" height="40"/><rect x="149" width="1" height="40"/><rect x="153" width="2" height="40"/><rect x="157" width="2" height="40"/><rect x="162" width="2" height="40"/></svg>
       </footer>
     </div>
     <div class="spine r" aria-hidden="true"><span>TRY × Blivakker</span><span>2027</span></div>
@@ -262,12 +264,12 @@ main,footer{position:relative;z-index:1;overflow-x:clip}
 <section id="glow" class="band" data-h="6">
   <div class="in">
     <div class="panel">
-      <h2>Glow up er inkludert</h2>
-      <p>Alle 25 løperne får en goodie bag med refresh-kit fra Blivakker. Akkurat det du trenger mellom målgang og første møte.</p>
-      <p class="inci"><b>Ingredienser:</b> aqua (morgenluft fra Göta älv), endorfin, melkesyre (moderat), koffein, glitter (CI 77019)*, fellesskap, kalde kinn. *Glitteret er stemning. Innholdet i posen er en overraskelse.</p>
+      <h2>The glow-up is included</h2>
+      <p>All 25 runners get a refresh kit from Blivakker. Just what you need between the finish line and your first meeting.</p>
+      <p class="inci"><b>Ingredients:</b> Aqua (morning air off the Göta älv), endorphins, a little lactic acid, caffeine, glitter (CI 77019)*, good company and cold cheeks. *The glitter is a mood. What’s in the bag is a surprise.</p>
     </div>
     <figure class="pouch">
-      <svg viewBox="0 0 400 520" role="img" aria-label="Goodie bag med refresh-kit fra Blivakker">
+      <svg viewBox="0 0 400 520" role="img" aria-label="A goodie bag with a refresh kit from Blivakker">
         <defs>
           <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbed7"/><stop offset=".2" stop-color="#e4fb00"/><stop offset=".38" stop-color="#8ff0ff"/><stop offset=".56" stop-color="#ffbed7"/><stop offset=".76" stop-color="#f460a1"/><stop offset="1" stop-color="#fff4fa"/></linearGradient>
           <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -286,18 +288,18 @@ main,footer{position:relative;z-index:1;overflow-x:clip}
         <rect x="78" y="146" width="244" height="262" rx="18" fill="#fff"/>
         <svg x="102" y="174" width="196" height="35" viewBox="0 0 4272 752" fill="#252729"><use href="#bv"/></svg>
         <text x="200" y="256" text-anchor="middle" fill="#252729" style="font:900 40px var(--f);font-stretch:62%">REFRESH KIT</text>
-        <text x="200" y="290" text-anchor="middle" fill="#f460a1" style="font:23px var(--k)">리프레시 키트</text>
+        <text x="200" y="290" text-anchor="middle" fill="#f460a1" style="font:23px var(--k)">POST-RUN EDITION</text>
         <line x1="102" x2="298" y1="310" y2="310" stroke="#252729" stroke-width="2"/>
         <text x="102" y="338" fill="#252729" style="font:700 15px var(--f)">D-Congress Run Club</text>
-        <text x="102" y="360" fill="#252729" style="font:500 15px var(--f)">Glow up-utgave</text>
-        <text x="298" y="360" text-anchor="end" fill="#252729" style="font:900 18px var(--d)">25 STK</text>
-        <text x="102" y="388" fill="#f460a1" style="font:800 14px var(--f)">Begrenset opplag</text>
+        <text x="102" y="360" fill="#252729" style="font:500 15px var(--f)">Glow-up edition</text>
+        <text x="298" y="360" text-anchor="end" fill="#252729" style="font:900 18px var(--d)">25 KITS</text>
+        <text x="102" y="388" fill="#f460a1" style="font:800 14px var(--f)">Limited edition</text>
         <g transform="translate(332 118)"><path class="spark" d="M0-16L3.5-3.5 16 0 3.5 3.5 0 16-3.5 3.5-16 0-3.5-3.5Z" fill="#fff"/></g>
         <g transform="translate(70 440)"><path class="spark s2" d="M0-12L2.6-2.6 12 0 2.6 2.6 0 12-2.6 2.6-12 0-2.6-2.6Z" fill="#fff"/></g>
         <g transform="translate(300 450)"><path class="spark s3" d="M0-20L4-4 20 0 4 4 0 20-4 4-20 0-4-4Z" fill="#fff"/></g>
         <g transform="translate(64 112)"><path class="spark s4" d="M0-10L2-2 10 0 2 2 0 10-2 2-10 0-2-2Z" fill="#fff"/></g>
       </svg>
-      <div class="st"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg><b lang="ko">구디백 증정</b><span>Til alle 25</span></div>
+      <div class="st"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg><b>GOODIE BAG</b><span>For all 25</span></div>
     </figure>
   </div>
 </section>
@@ -330,16 +332,16 @@ main,footer{position:relative;z-index:1;overflow-x:clip}
 @media(max-width:600px){.price{border-radius:24px}.days .row{grid-template-columns:minmax(0,1fr) 3em}.days i{grid-column:1/-1;grid-row:2}}
 </style>
 <section id="supply" class="band" data-h="7">
-  <h2>25 plasser. Når de er tatt, er de tatt.</h2>
+  <h2>25 spots. When they’re gone, they’re gone.</h2>
   <div class="stats">
-    <div><b>25</b><span>plasser</span></div>
-    <div><b>2</b><span>morgener</span></div>
-    <div><b>08:00</b><span>avgang</span></div>
+    <div><b>25</b><span>spots</span></div>
+    <div><b>2</b><span>mornings</span></div>
+    <div><b>08:00</b><span>start time</span></div>
   </div>
-  <ol class="grid" id="grid" aria-label="25 startnumre"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li><li>22</li><li>23</li><li>24</li><li>25</li></ol>
+  <ol class="grid" id="grid" aria-label="25 race numbers"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li><li>22</li><li>23</li><li>24</li><li>25</li></ol>
   <div class="price">
     <span class="coin btc" aria-hidden="true"><svg viewBox="0 0 77 148"><use href="#btc"/></svg></span><span class="coin eth" aria-hidden="true"><svg viewBox="0 0 100 165"><use href="#eth"/></svg></span>
-    <p><b>Pris: 0 kr.</b> Også kjent som 0,00000000 ₿ eller 0 Ξ. Ingen gebyrer. Proof of work betales i svette.</p>
+    <p><b>Entry is free.</b> That’s 0.00000000 ₿ or 0 Ξ. No fees. Proof of work is paid in sweat.</p>
   </div>
 </section>
 
@@ -376,10 +378,10 @@ a.cta2{text-decoration:none}
 @media(max-width:640px){.ml input{width:100%}.ml>label,.ml>span{white-space:normal}}
 </style>
 <section id="meld" class="band" data-h="8">
-  <h2>08:00. Avgang.</h2>
-  <p class="ml">Onsdag 10. og torsdag 11. mars.<br>25 plasser, goodie bag til alle.</p>
-  <a class="cta2" id="mailGo" href="mailto:jonas@blivakker.no?subject=Jeg%20vil%20l%C3%B8pe%20med%20D-Congress%20Run%20Club&body=Hei%20Jonas!%0A%0AJeg%20vil%20gjerne%20l%C3%B8pe%20med%20D-Congress%20Run%20Club.%0A%0ANavn%3A%20%0AFirma%3A%20%0AMorgen%20(onsdag%2010.%20eller%20torsdag%2011.%20mars)%3A%20%0A">Bli med <small>Send e-post til Jonas</small></a>
-  <p class="fine">Skriv hvilken morgen du vil løpe. Adressen er jonas@blivakker.no.</p>
+  <h2>08:00. Let’s run.</h2>
+  <p class="ml">Wednesday 10 and Thursday 11 March.<br>25 spots. A goodie bag for every runner.</p>
+  <a class="cta2" id="mailGo" href="mailto:jonas@blivakker.no?subject=Count%20me%20in%20for%20D-Congress%20Run%20Club&amp;body=Hi%20Jonas%2C%0A%0AI%E2%80%99d%20love%20to%20join%20the%20run%20in%20Gothenburg.%0A%0AName%3A%20%0ACompany%3A%20%0AMorning%20%28Wednesday%2010%20or%20Thursday%2011%20March%29%3A%20">Join the run <small>Email Jonas</small></a>
+  <p class="fine">Tell me which morning you’re running. Email jonas@blivakker.no.</p>
 </section>
 </main>
 
@@ -404,15 +406,15 @@ footer a{color:inherit}
 <footer class="band">
   <div class="badges" aria-hidden="true">
     <span class="bdg b1"><span>Best viewed</span><span>08:00</span></span>
-    <span class="bdg b2">0 % søvn</span>
+    <span class="bdg b2">0% sleep</span>
     <span class="bdg b3">124 bpm</span>
     <span class="bdg b4"><svg viewBox="0 0 77 148"><use href="#btc"/></svg><svg viewBox="0 0 100 165"><use href="#eth"/></svg>ready</span>
-    <span class="bdg b5" lang="ko">케이뷰티 인증</span>
+    <span class="bdg b5">K-BEAUTY</span>
     <span class="bdg b6"><svg viewBox="0 0 1554 465"><use href="#try"/></svg><svg viewBox="0 0 4272 752"><use href="#bv"/></svg></span>
   </div>
   <div class="logos"><svg viewBox="0 0 1554 465" role="img" aria-label="TRY"><use href="#try"/></svg><span aria-hidden="true">×</span><svg viewBox="0 0 4272 752" role="img" aria-label="Blivakker"><use href="#bv"/></svg></div>
-  <p>D-Congress Run Club arrangeres av TRY og Blivakker under D-Congress 2027 på Svenska Mässan i Göteborg.</p>
-  <p>Spørsmål? Skriv til Jonas på <a href="mailto:jonas@blivakker.no">jonas@blivakker.no</a>.</p>
+  <p>TRY and Blivakker are hosting D-Congress Run Club during D-Congress 2027 at the Swedish Exhibition &amp; Congress Centre in Gothenburg.</p>
+  <p>Questions? Email Jonas at <a href="mailto:jonas@blivakker.no">jonas@blivakker.no</a>.</p>
 </footer>
 
 
@@ -421,7 +423,7 @@ footer a{color:inherit}
 #cta span{font:800 14px/1 var(--f);background:var(--ink);color:var(--volt);border-radius:999px;padding:9px 12px}
 #cta.off{opacity:0;transform:translateY(24px);pointer-events:none}
 </style>
-<a id="cta" href="#meld">Bli med <span>08:00</span></a>
+<a id="cta" href="#meld">Join the run <span>08:00</span></a>
 
 <script src="assets/three.min.js"></script>
 <script>
@@ -452,7 +454,7 @@ function timeAt() {
 }
 const hh = $('#hh'), phase = $('#phase');
 let lastClock = '';
-function phaseText(t) { return t >= 7.97 ? 'Avgang' : t >= 6.9 ? 'Morgen' : t >= 6.6 ? 'Soloppgang 06:43' : t >= 5.95 ? 'Gry' : 'Natt i Göteborg'; }
+function phaseText(t) { return t >= 7.97 ? 'Start' : t >= 6.9 ? 'Morning' : t >= 6.6 ? 'Sunrise 06:43' : t >= 5.95 ? 'Dawn' : 'Night in Gothenburg'; }
 function paintClock(t) {
   const H = Math.floor(t + 1e-6), M = Math.min(59, Math.floor((t - H) * 60));
   const s = String(H).padStart(2, '0') + ':' + String(M).padStart(2, '0');
@@ -557,8 +559,8 @@ async function setSound(on) {
     }
   } catch (e) { on = false; audio.on = false; }
   for (const b of [$('#snd'), $('#snd2')]) b.setAttribute('aria-pressed', String(on));
-  $('#sndl').textContent = on ? 'Lyd på' : 'Lyd av';
-  $('#snd2').textContent = on ? 'Skru av lyden' : 'Skru på lyden';
+  $('#sndl').textContent = on ? 'Sound on' : 'Sound off';
+  $('#snd2').textContent = on ? 'Turn sound off' : 'Turn sound on';
   root.classList.toggle('loud', on);
 }
 $('#snd').addEventListener('click', () => setSound(!audio.on));
