@@ -8,9 +8,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="all,follow">
     <meta name="googlebot" content="index,follow,snippet,archive">
-    <link rel="stylesheet" href="{{ "hugo-theme-console/css/terminal-0.7.4.min.css" | absURL }}">
-    <link rel="stylesheet" href="{{ "hugo-theme-console/css/animate-4.1.1.min.css" | absURL }}">
-    <link rel="stylesheet" href="{{ "hugo-theme-console/css/console.css" | absURL }}">
+    <link rel="stylesheet" href="{{ "hugo-theme-console/css/terminal-0.7.4.min.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "hugo-theme-console/css/animate-4.1.1.min.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "hugo-theme-console/css/console.css" | relURL }}">
     <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7V1LJKDCLD"></script>
 <script>
@@ -76,9 +76,9 @@
 
         setTimeout(() => {
             if (profilePic.src.endsWith('jonas_original.jpg')) {
-                profilePic.src = 'jonas_wink.jpg'; // Change to the winking image
+                profilePic.src = '{{ "jonas_wink.jpg" | relURL }}'; // Change to the winking image
             } else {
-                profilePic.src = 'jonas_original.jpg'; // Change back to the original image
+                profilePic.src = '{{ "jonas_original.jpg" | relURL }}'; // Change back to the original image
             }
 
             profilePic.style.opacity = '1'; // Fade in

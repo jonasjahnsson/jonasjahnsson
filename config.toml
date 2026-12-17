@@ -1,4 +1,4 @@
-baseurl = "https://www.jonasjahnsson.com/"
+baseurl = "https://jonasjahnsson.com/"
 title = "Jonas Jahnsson"
 theme = "hugo-theme-console"
 languageCode = "en-us"
