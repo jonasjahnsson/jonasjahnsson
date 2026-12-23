@@ -268,7 +268,6 @@ button:disabled:active{translate:none}
 .trafficlink{border-block:2px dotted #d59242;margin:6px 0;padding:6px 0;justify-content:flex-start;width:100%;font:20px var(--title)}
 .trafficlink b{margin-left:auto;font-weight:400}
 .setting-tip{font-size:13px;margin:12px 0 0;color:#82412f;text-align:center}
-.fillhead .spread{width:100%;margin-top:6px}
 h3{font-size:22px}
 .growth{padding:0 4px}
 .growth h2{font-size:25px}
@@ -446,6 +445,53 @@ html[lang=en] .choose h2{font-size:clamp(26px,7.6vw,42px);gap:11px}
  .languages button{min-height:39px;font-size:20px;width:88px}
 }
 @media(max-height:520px){.launch{gap:58px}}
+
+/* Shelf space is reserved immediately for incoming stock. */
+.storage-meter{margin:9px 0 2px}
+.storage-meter b,.stock-caption{font:21px/1 var(--title)}
+.storage-meter .progress{display:flex;height:13px;margin:5px 0}
+.storage-meter .progress i+i{background:#ee8d30;box-shadow:inset 0 2px #ffd960}
+.storage-meter .small span,.tracking{display:flex;align-items:center;gap:4px}
+.storage-meter .excess{margin:5px 0;padding-top:6px;border-top:2px dotted var(--line)}
+.restock-plan{padding:10px}
+.restock-plan .recommend{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px;margin:10px 0;background:#ffdf91;border:2px solid #b96d35;box-shadow:inset 0 3px #fff6c6,0 2px #fffcda}
+.recommend strong,.recommend .small{display:block}
+.recommend strong{font-size:22px}
+.recommend .small{margin-top:2px}
+.recommend button.tiny{min-height:42px;padding-inline:9px}
+.tracking{font:20px/1 var(--title)}
+.stock-caption{font-size:19px;margin:8px 0 5px}
+.stock-caption span+span{color:#874125}
+.stock-actions{margin:11px 0 0}
+.stock-actions .btn{width:34%}
+.stock-actions .btn:last-child{flex:1}
+.plan-help{margin:11px 0 0}
+.target-step .btn,.auto-step .btn{gap:3px}
+.step.target-step button{width:27%;font-size:22px}
+.step.auto-step button{font-size:18px}
+@media(max-width:385px){
+ .restock-plan{padding:8px}
+ .recommend button.tiny{padding-inline:5px;font-size:18px}
+ .step.auto-step button{font-size:16px;gap:0}
+}
+@media(max-width:350px){
+ .restock-plan h2{font-size:22px}
+ .restock-plan .recommend{padding:6px}
+ .recommend strong,.storage-meter b{font-size:19px}
+ .recommend .small{font-size:11px}
+ .stock-caption,.tracking{font-size:17px}
+ .step.auto-step button img{width:12px;height:12px}
+}
+
+@media(max-height:630px){
+ .restock-plan{padding:6px 8px 8px}
+ .restock-plan h2{font-size:21px}
+ .restock-plan .storage-meter{margin-top:5px}
+ .restock-plan .storage-meter .progress{margin:3px 0;height:10px}
+ .restock-plan .recommend{margin:6px 0;padding:4px 6px}
+ .stock-caption{margin:6px 0 4px}
+ .stock-actions{margin-top:8px}
+}
 
 </style>
 </head>
@@ -706,11 +752,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   const getProducts = s => sectors[s.sector].products;
   const warehouses = [
-    { name:"Garasje",         capacity:84,   rent:80,   fee:0,      staff:3,  organic:12 },
-    { name:"Nærlager",        capacity:300,  rent:250,  fee:4000,   staff:7,  organic:12 },
-    { name:"Varehall",        capacity:850,  rent:900,  fee:18000,  staff:12, organic:18 },
-    { name:"Logistikksenter", capacity:2400, rent:2600, fee:85000,  staff:16, organic:44 },
-    { name:"Sentrallager",    capacity:6800, rent:5200, fee:250000, staff:50, organic:100 }
+    { name:"Garasje",         capacity:84, step:5, itemStep:1, queue:42,   rent:80,   fee:0,      staff:3,  organic:12 },
+    { name:"Nærlager",        capacity:180, step:10, itemStep:2, queue:150,  rent:250,  fee:4000,   staff:7,  organic:12 },
+    { name:"Varehall",        capacity:360, step:20, itemStep:5, queue:425,  rent:900,  fee:18000,  staff:12, organic:18 },
+    { name:"Logistikksenter", capacity:960, step:50, itemStep:10, queue:1200, rent:2600, fee:85000,  staff:16, organic:44 },
+    { name:"Sentrallager",    capacity:1500, step:100, itemStep:20, queue:3400, rent:5200, fee:250000, staff:50, organic:100 }
   ];
   const channels = [
     { name:"Google Ads", cost:42, scale:8000 },
@@ -723,7 +769,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     { name:"Live-vert", wage:520, fee:520 }
   ];
   const upgrades = [
-    { name:"Automatisk innkjøp", cost:2500,   level:0, desc:"Angi et mål per vare. Ved halv beholdning fylles det opp til målet." },
+    { name:"Automatisk innkjøp", cost:2500,   level:0, desc:"Følg salget eller sett faste mål. Ved halv beholdning bestilles påfyll." },
     { name:"Håndskannere",      cost:2500,   level:0, desc:"Plukk 40 per ansatt per dag og 2 om gangen selv." },
     { name:"Pakkemaskin",       cost:3500,   level:1, desc:"Pakk 40 per ansatt per dag og 2 om gangen selv." },
     { name:"Kundeklubb",        cost:9000,   level:1, desc:"Øk gjenkjøp fra 10 til 45 %. Returer gir ingen gjenkjøp." },
@@ -793,6 +839,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       };
       s._sku[i].returnLoss ??= 0;
     });
+    // A smaller lease must never discard paid stock or incoming shipments.
+    // Only resize targets above the new cap. Preserve each existing item's share.
+    const limit=warehouses[s.warehouse].capacity;
+    if (sum(s.auto)>limit) {
+      const resized=distribute(s.auto,limit);
+      // Zero disables restocking. Retain even one-unit preferences on old saves.
+      s.auto.forEach((goal,i)=>{
+        if (goal && !resized[i]) {
+          resized[resized.indexOf(Math.max(...resized))]--;
+          resized[i]=1;
+        }
+      });
+      s.auto=resized;
+    }
     while (s.upgrades.length < upgrades.length) s.upgrades.push(false);
     for (const d of [s.today,...s.history]) {
       d.discarded ??= 0; d.expired ??= 0; d.clearance ??= 0; d.clearanceCost ??= 0;
@@ -828,10 +888,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   function capacity(s) {
     const stock = sum(s.stock), inbound = s.incoming.reduce((a,b) => a+b.qty,0);
-    return { stock, inbound, used:stock + inbound,
-      free:warehouses[s.warehouse].capacity - stock - inbound };
+    const used=stock+inbound, left=warehouses[s.warehouse].capacity-used;
+    return { stock, inbound, used, free:Math.max(0,left), over:Math.max(0,-left) };
   }
-  function backlogCap(s) { return Math.floor(warehouses[s.warehouse].capacity/2); }
+  // Accepted orders are reserved separately from storage slots.
+  function backlogCap(s) { return warehouses[s.warehouse].queue; }
   function rates(s) {
     const u = s.upgrades;
     const pickRate = s.staff[0] * (u[1] ? 40 : 26) * (u[4] ? 3 : 1);
@@ -889,6 +950,49 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       sold:s.sold.slice(), totalStaff:sum(s.staff), backlogCap:backlogCap(s) };
   }
 
+  // Largest remainders keep the total exact without allocating to inactive items.
+  function distribute(weights,total) {
+    const base=sum(weights);
+    if (!base||!total) return weights.map(()=>0);
+    const quotas=weights.map(weight=>weight*total/base);
+    const targets=quotas.map(Math.floor);
+    const ids=weights.flatMap((weight,i)=>weight?[i]:[]);
+    ids.sort((a,b)=>(quotas[b]%1)-(quotas[a]%1));
+    const remainder=total-sum(targets);
+    for (let j=0;j<remainder;j++) targets[ids[j]]++;
+    return targets;
+  }
+  function splitByDemand(s,total) {
+    return distribute(getProducts(s).map((p,i)=>s.active[i]?p.share:0),total);
+  }
+  function restockPlan(s,q=traffic(s)) {
+    const w=warehouses[s.warehouse];
+    // Recurring demand only. A short live stream is not a full day of sales.
+    const demand=q.organic+sum(q.adOrders);
+    const buffer=s.active.filter(Boolean).length*5;
+    const wanted=Math.max(60,1.2*demand+buffer);
+    const ceiling=Math.floor(w.capacity*.9/w.step)*w.step;
+    const target=Math.min(ceiling,Math.round(wanted/w.step)*w.step);
+    return {demand,target};
+  }
+  // The player opts in with the current assortment. An individual override
+  // (including zero) stays fixed. New products need an explicit opt-in too.
+  function adjustTargets(s) {
+    if (!s.follow) return;
+    const suggested=splitByDemand(s,restockPlan(s).target);
+    const fixed=s.auto.map((qty,i)=>s.follow[i]?0:qty);
+    const weights=suggested.map((qty,i)=>s.follow[i]?qty:0);
+    const room=warehouses[s.warehouse].capacity-sum(fixed);
+    const next=sum(weights)>room?distribute(weights,room):weights;
+    s.auto=fixed.map((qty,i)=>qty+next[i]);
+  }
+  function fixTarget(s,i,v) {
+    s.auto[i]=v;
+    if (s.follow) {
+      s.follow[i]=false;
+      if (!s.follow.some(Boolean)) delete s.follow;
+    }
+  }
   function check(s,action,i,v) {
     const w = warehouses[s.warehouse], products = getProducts(s);
     const charge = (cost,msg) => money(s.cash - cost) < 0
@@ -903,7 +1007,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     if (["buy","auto","live"].includes(action) && !s.active[i]) return fail("Aktiver varen i sortimentet først.");
     if (["hire","fire"].includes(action) && !valid(roles,i)) return fail("Velg en rolle.");
-    if (["auto","autofill"].includes(action) && !s.upgrades[0]) return fail("Kjøp Automatisk innkjøp først.");
+    if (["auto","autofill","follow"].includes(action) && !s.upgrades[0]) return fail("Kjøp Automatisk innkjøp først.");
     switch (action) {
       case "toggleSku":
         if (s.active[i] && s.live && s.featured===i) return fail("Vent til direktesendingen er over.");
@@ -950,6 +1054,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (v > max) return fail("Maks " + max + " stk. med de andre innkjøpsmålene.");
         return ok(products[i].name + (v ? " fylles opp til " + v + " stk." : " bestilles nå manuelt."));
       }
+      case "follow": return ok("Innkjøpsmål følger nå etterspørselen.");
       case "autofill": {
         if (i !== undefined && (!Number.isInteger(i) || i < 0 || i > w.capacity)) return fail("Velg et mål innenfor lagerkapasiteten.");
         return ok(i === 0 ? "Automatisk innkjøp er slått av." : "Innkjøpsmål fordelt etter etterspørsel.");
@@ -1010,7 +1115,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     switch (action) {
       case "toggleSku":
         s.active[i]=!s.active[i];
-        if (!s.active[i]) s.auto[i]=0;
+        if (!s.active[i]) fixTarget(s,i,0);
         break;
       case "clearance": {
         const cost = s.stock[i] * getProducts(s)[i].cost, proceeds=Math.round(cost*.6);
@@ -1029,17 +1134,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       case "processAll": processAll(s,true); break;
       case "launch": orderStock(s,i,v,false,true); break;
       case "buy": orderStock(s,i,v,false); break;
-      case "auto": s.auto[i] = v; break;
-      case "autofill": {
-        const products = getProducts(s);
-        let goal = i === undefined ? Math.floor(0.85 * warehouses[s.warehouse].capacity) : i;
-        const total=listedShare(s);
-        const shares = products.map((p,j) => s.active[j] ? p.share * goal / total : 0);
-        s.auto = shares.map(Math.floor);
-        const order = products.map((p,j) => j).filter(j=>s.active[j]).sort((a,b) => (shares[b] % 1) - (shares[a] % 1));
-        for (let j = 0, n = goal - sum(s.auto); j < n; j++) s.auto[order[j]]++;
+      case "auto": fixTarget(s,i,v); break;
+      case "follow":
+        s.follow=s.active.slice();
+        adjustTargets(s);
         break;
-      }
+      case "autofill":
+        delete s.follow;
+        s.auto=splitByDemand(s,i===undefined?restockPlan(s).target:i);
+        break;
       case "rent": invest = warehouses[i].fee; s.warehouse = i; break;
       case "hire": invest = roles[i].fee; s.staff[i]++; break;
       case "fire": s.staff[i]--; break;
@@ -1056,11 +1159,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (s.upgrades[6] && ["upgrade","rent","toggleSku","clearance"].includes(action)) processAll(s,true);
     if (action !== "pick" && action !== "pack") log(s,result.msg);
     pauseAds(s);
+    if (s.follow && ["rent","ad","upgrade","toggleSku","auto"].includes(action)) adjustTargets(s);
     return result;
   }
   function pauseAds(s) {
     if (s.cash <= 0 && sum(s.ads) > 0) {
       s.ads.fill(0);
+      adjustTargets(s);
       log(s,"Annonsene er satt på pause fordi kontoen er tom.");
     }
   }
@@ -1305,6 +1410,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     s.day++;
     s.today = ledger(s.day);
     s.time = s._step = 0;
+    adjustTargets(s);
     const result = rolling(s);
     log(s,"Dag " + d.day + " · " + d.shipped + " sendt" + (d.returns ? " · " + d.returns + " i retur" : "") + " · " + kr(d.profit) + " i resultat" +
       (d.lost ? " · " + d.lost + " tapte salg" : ""));
@@ -1384,7 +1490,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   globalThis.Sim = { products, warehouses, channels, roles, upgrades, goals, sectors, useSector, getProducts,
     dayLength, lead, duration, freight, adCap, returnFee, returnDelay, returnWindow, remaining, sku, migrate,
-    adOrders, rangeFactor, create, stats, check, act, tick };
+    adOrders, rangeFactor, restockPlan, splitByDemand, create, stats, check, act, tick };
 })();
 
 ;
@@ -1403,7 +1509,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const warehouses = ["Garage","Local Depot","Warehouse","Logistics Hub","Central Depot"];
   const roles = ["Picker","Packer","Live host"];
   const upgrades = [
-    {name:"Auto-restock",desc:"Set a target for each product. When stock drops to half, we order enough to reach the target."},
+    {name:"Auto-restock",desc:"Follow demand or set fixed targets. Restock when half the target is left."},
     {name:"Handheld scanners",desc:"Each picker handles 40 orders a day. Pick two orders at a time yourself."},
     {name:"Packing machine",desc:"Each packer handles 40 orders a day. Pack two orders at a time yourself."},
     {name:"Loyalty club",desc:"Raise repeat purchases from 10% to 45%. Returned items generate no repeat orders."},
@@ -1438,7 +1544,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     ["Velg et helt antall. 0 slår av innkjøp.","Choose a whole number. Set it to 0 to stop restocking."],
     ["Velg et mål innenfor lagerkapasiteten.","Choose a target that fits in your warehouse."],
     ["Automatisk innkjøp er slått av.","Auto-restock is off."],
-    ["Innkjøpsmål fordelt etter etterspørsel.","Restock targets set by demand."],
+    ["Innkjøpsmål fordelt etter etterspørsel.","Stock split into fixed targets by demand."],
+    ["Innkjøpsmål følger nå etterspørselen.","Stock targets now follow demand."],
     ["Velg et lager.","Choose a warehouse."],
     ["Velg et større lager.","Choose a larger warehouse."],
     ["Du har allerede en live-vert.","You already have a live host."],
@@ -5433,6 +5540,7 @@ function chooseStore(fresh=false){
  if(loading)return;
  loading=true;
  const old=fresh?null:stored[selected];
+ const shrunk=old?.data?.auto&&sum(old.data.auto)>warehouses[old.data.warehouse].capacity;
  s=old?.data||Sim.create(undefined,selected);Sim.useSector(selected);Sim.migrate(s);syncCatalog();chosenLevel=s.warehouse;inspectSku=reviewFilter=clearSku=-1;nextOpinion=0;
  sound=old?.sound??sound;vibrate=old?.vibrate??vibrate;
  started=!!old?.started;paused=started;
@@ -5448,7 +5556,8 @@ function chooseStore(fresh=false){
    lobby.hidden=true;loading=false;$('game').hidden=false;
    document.body.dataset.sector=s.sector;document.body.classList.remove('welcome');
    place();hud();save();
-   if(old&&started)tell(tr('På pause. Trykk på ▶ for å fortsette.','Paused. Tap ▶ to resume.'));
+   if(shrunk)tell(tr('Innkjøpsmål tilpasset mindre lager. Du beholder alle varene.','Targets resized for the smaller warehouse. You keep all your stock.'));
+   else if(old&&started)tell(tr('På pause. Trykk på ▶ for å fortsette.','Paused. Tap ▶ to resume.'));
  }))
 }
 function renderShell(){
@@ -5674,15 +5783,25 @@ const signColor=v=>v<0?'bad':v>0?'good':'';
 let catalogLevel=0,chosenLevel=0,inspectSku=-1,reviewFilter=-1,clearSku=-1,nextOpinion=0;
 // Quantities and campaign settings are operated directly from the screen.
 function stepper(type,i,label,value,min=0,max=Infinity){
+ const delta=restockStep(type);
  const side=dir=>{
    const less=dir<0,stop=less?value<=min:value>=max;
-   const title=(less?tr('Reduser ','Decrease '):tr('Øk ','Increase '))+label;
-   return `<button class="btn" data-do="step ${type} ${i} ${dir}" aria-label="${esc(title)}" ${stop?'disabled':''}>${icon(less?'minus':'plus',18)}</button>`
+   const change=Math.max(0,Math.min(delta,less?value-min:max-value));
+   const title=(less?tr('Reduser ','Decrease '):tr('Øk ','Increase '))+label+
+     (delta>1?tr(' med ',' by ')+num(change):'');
+   return `<button class="btn" data-do="step ${type} ${i} ${dir}" aria-label="${esc(title)}" ${stop?'disabled':''}>${icon(less?'minus':'plus',delta>1?14:18)}${delta>1?num(change||delta):''}</button>`
  };
  return `<div class="step ${type}-step">${side(-1)}<output id="${type}${i}" aria-label="${esc(label)}">${type==='ad'?kr(value):num(value)}</output>${side(1)}</div>`
 }
-function totalTarget(){
- return target??(sum(s.auto)||Math.floor(warehouses[s.warehouse].capacity*.85))
+function restockStep(kind){
+ const w=warehouses[s.warehouse];
+ return kind==='target'?w.step:kind==='auto'?w.itemStep:1
+}
+function totalTarget(q){
+ return target??(sum(s.auto)||Sim.restockPlan(s,q).target)
+}
+function itemLimit(i){
+ return warehouses[s.warehouse].capacity-sum(s.auto)+s.auto[i]
 }
 function stepValue(kind,i,dir,repeats=0){
  const limit=warehouses[s.warehouse].capacity;
@@ -5696,9 +5815,10 @@ function stepValue(kind,i,dir,repeats=0){
     const ids=products.map((p,j)=>j).filter(j=>s.active[j]);
     if(!s.live)feature=ids[(ids.indexOf(feature)+dir+ids.length)%ids.length]
  }else{
-   const change=(repeats<7?1:repeats<15?5:repeats<25?25:100)*dir;
+   const step=restockStep(kind);
+   const change=dir*step*(step>1?(repeats<7?1:repeats<15?2:5):(repeats<7?1:repeats<15?5:repeats<25?25:100));
    if(kind==='target')target=clamp(totalTarget()+change,0,limit);
-   if(kind==='auto')autoDraft[i]=clamp((autoDraft[i]??s.auto[i])+change,0,limit);
+   if(kind==='auto')autoDraft[i]=clamp(Math.min(autoDraft[i]??s.auto[i],itemLimit(i))+change,0,itemLimit(i));
    if(kind==='buy'||kind==='launch')qty[i]=clamp(qty[i]+change,1,limit)
  }
  if(!repeats)tone(dir>0?672:470,.064,0,.014);
@@ -5960,30 +6080,60 @@ function warehouse(q,w){
  }
  return `<div class="grid three mb">${card(tr('Ordrer i dag','Orders today'),tr(s.today.orders,num(s.today.orders)),tr(s.today.lost+' tapte salg',enCount(s.today.lost,'lost sale')))}${card(tr('Plukket','Picked'),tr(s.pack,num(s.pack)),tr('Klar til å sende','Ready to pack'))}${card(tr('Sendt i dag','Shipped today'),tr(s.today.shipped,num(s.today.shipped)),kr(s.today.revenue)+tr(' i omsetning',' in revenue'),'good')}</div>
  <div class="grid two">${['pick','pack'].map((a,i)=>{let o=(i?s.packQueue:s.pickQueue)[0];return `<div class="card stack"><h2>${i?tr('02  /  Pakk og send','02  /  Pack & ship'):tr('01  /  Plukk varer','01  /  Pick items')}</h2><div class="small">${tr(s[a],num(s[a]))}${tr(' venter · ',' waiting · ')}${s.staff[i]}${tr(' ansatte · ',' staff · ')}${tr(i?q.packRate:q.pickRate,num(i?q.packRate:q.pickRate))}${tr(' per dag',' per day')}</div><div class="line">${o?'<b>#'+o.id+' · '+products[o.i].name+'</b><span>'+kr(products[o.i].price)+'</span>':tr('<span>Køen er tom.</span>','<span>Queue empty.</span>')}</div>${action(a,undefined,undefined,i?tr('Pakk og send','Pack & ship'):tr('Plukk','Pick item'),'wide')}</div>`}).join('')}</div>
- <div class="card mt"><div class="row spread"><h2>${w.name}</h2>${button('warehouse rent',tr('Lei større lager ','Expand ')+icon('chevron',14),'tiny')}</div>${progress(q.used/w.capacity)}
- <div class="small">${tr(`${q.stock} varer på lager + ${q.inbound} på vei · ${num(q.free)} ledige plasser`,`${num(q.stock)} in stock + ${num(q.inbound)} inbound · ${enCount(q.free,'free slot')}`)}</div></div>
+ <div class="card mt"><div class="row spread"><h2>${w.name}</h2>${button('warehouse rent',tr('Lei større lager ','Expand ')+icon('chevron',14),'tiny')}</div>${storageMeter(q,w)}</div>
  <div class="note">${tr(`Forventet etterspørsel er <strong>${num(q.demand)} ordrer per dag</strong>. De ansatte kan plukke og pakke ${q.throughput} per dag. Du kan alltid hjelpe til selv.`,`Expect <strong>${enCount(Math.round(q.demand),'order')} per day</strong>. Your team can pick and pack ${num(q.throughput)} per day. You can always pitch in.`)}</div>`
 }
 function enCount(n,noun){return num(n)+' '+noun+(n===1?'':'s')}
+function storageMeter(q,w){
+ const placed=q.stock/w.capacity*100,expected=q.inbound/w.capacity*100;
+ const over=q.over?`<div class="small bad excess">${tr(
+   num(q.over)+' over kapasitet. Du beholder alle varer. Nye innkjøp venter på plass.',
+   num(q.over)+' above capacity. You keep all stock. New purchases wait for space.')}</div>`:'';
+ return `<div class="storage-meter">
+  <div class="row spread"><b>${num(q.used)} / ${num(w.capacity)} ${tr('plasser','slots')}</b>
+   <span class="small">${tr(num(q.free)+' ledige',num(q.free)+' free')}</span></div>
+  <div class="progress"><i style="width:${Math.min(100,placed)}%"></i><i style="width:${Math.min(Math.max(0,100-placed),expected)}%"></i></div>
+  <div class="row spread small"><span>${icon('box',18)}${num(q.stock)} ${tr('på lager','in stock')}</span><span>${icon('truck',20)}${num(q.inbound)} ${tr('på vei','inbound')}</span></div>${over}
+ </div>`
+}
+function restockControls(q,w){
+ const plan=Sim.restockPlan(s,q),current=sum(s.auto),proposed=totalTarget(q);
+ const following=s.follow?.filter(Boolean).length||0,active=s.active.filter(Boolean).length;
+ const full=following===active;
+ const mode=following?tr('Følger salg · ','Following · ')+following+'/'+active:
+   current?tr('Fast mål','Fixed target'):tr('Av','Off');
+ const status=full?`<span class="tracking good">${icon('check',18)}${tr('Følger salget','Following')}</span>`:
+    button('follow',following?tr('Følg alle','Follow all'):tr('Følg salget','Follow demand'),'tiny primary');
+ return `<div class="card restock-plan">
+   <div class="row spread"><h2>${tr('Fordel etter etterspørsel','Split by demand')}</h2></div>
+   ${storageMeter(q,w)}
+   <div class="recommend"><div><strong>${tr('Anbefalt ','Suggested ')}${num(plan.target)}</strong>
+   <span class="small">${tr('Ca. '+num(plan.demand)+' salg per dag','About '+num(plan.demand)+' sales a day')}</span></div>${status}</div>
+   <div class="row spread stock-caption"><span>${tr('Samlet mål','Total target')}</span><span>${mode}${current?' · '+num(current):''}</span></div>
+   ${stepper('target',0,tr('samlet innkjøpsmål','total stock target'),proposed,0,w.capacity)}
+   <div class="row spread stock-actions">${button('autofill 0',tr('Slå av','Turn off'))}${button('spread',tr('Fordel','Allocate'),following&&target===null?'':'primary')}</div>
+   <div class="small plan-help">${tr('Følg salget justerer målene automatisk. Fordel låser antallet du har valgt.','Follow demand adjusts targets automatically. Allocate keeps your chosen total fixed.')}</div>
+ </div>`
+}
 function purchasing(q,w){
  if(section==='range')return assortment(q);
  const auto=section==='auto';
  let head=`<div class="summary"><b>${tr(num(q.free)+' ledige plasser',enCount(q.free,'free slot'))}</b><span>${num(q.stock)}${tr(' på lager',' in stock')}</span><span>${tr(q.inbound+' på vei',num(q.inbound)+' inbound')}</span><span class="push">${tr('Levering om ','Delivery in ')}${Sim.lead} s</span></div>`;
+ if(q.over)head=`<div class="card">${storageMeter(q,w)}</div>`;
  if(section==='inbound')return head+(s.incoming.map(o=>`<div class="entry">${item(prodIcons[o.i],tr(o.qty,num(o.qty))+' × '+products[o.i].name,o.launch?tr('Ny i sortimentet','New product'):o.auto?tr('Automatisk innkjøp','Auto-restock'):tr('Manuell bestilling','Manual order'),products[o.i].color)}<b>${kr(products[o.i].cost*o.qty)}</b><div class="pill amber">${Math.ceil(o.left)}${tr(' s igjen',' s left')}</div></div>`).join('')||tr('<div class="note">Ingen leveranser er på vei akkurat nå.</div>','<div class="note">No deliveries on the way.</div>')+button('buy order',tr('Bestill varer','Order stock'),'primary'));
  if(!auto)head+=rangeLink();
- if(auto&&!s.upgrades[0])return head+`<div class="card"><h2>${tr('Hold lageret fylt','Keep your shelves stocked')}</h2><p>${tr('Angi en ønsket beholdning per vare. Når halvparten er solgt, bestiller systemet påfyll. Det tar hensyn til kontosaldo, ledige plasser og varer på vei.','Set a stock target for each product. At half the target, auto-restock orders more based on available cash, free space and incoming deliveries.')}</p>${action('upgrade',0,undefined,tr('Aktiver for ','Enable for ')+kr(upgrades[0].cost))}</div>`;
- if(auto)head=`<div class="summary fillhead"><h3>${tr('Fordel etter etterspørsel','Split by demand')}</h3><span class="push small">${tr(`av ${num(w.capacity)} plasser`,`of ${num(w.capacity)} slots`)}</span>
- ${stepper('target',0,tr('samlet innkjøpsmål','total stock target'),totalTarget(),0,w.capacity)}
- <div class="row spread">${button('autofill 0',tr('Slå av','Turn off'))}${button('spread',tr('Fordel','Allocate'),'primary')}</div></div>`;
+ if(auto&&!s.upgrades[0])return head+`<div class="card"><h2>${tr('Hold lageret fylt','Keep your shelves stocked')}</h2><p>${tr('La målene følge salget, eller velg faste antall. Ved halv beholdning bestilles påfyll hvis du har penger og ledig plass.','Follow demand or set fixed targets. Restock at half the target if you have enough cash and space.')}</p>${action('upgrade',0,undefined,tr('Aktiver for ','Enable for ')+kr(upgrades[0].cost))}</div>`;
+ if(auto)head=restockControls(q,w);
  return head+products.map((p,i)=>{
    if(!s.active[i])return '';
    const pending=s.incoming.filter(o=>o.i===i),inc=sum(pending.map(o=>o.qty));
-   const v=auto?(autoDraft[i]??s.auto[i]):qty[i],key=auto?'auto':'buy';
+   const max=auto?itemLimit(i):w.capacity;
+   const v=auto?Math.min(autoDraft[i]??s.auto[i],max):qty[i],key=auto?'auto':'buy';
    return `<div class="entry purchase-row">${item(prodIcons[i],p.name,tr(kr(p.cost)+' inn · '+kr(p.price)+' ut<br>'+num(100*(1-p.cost/p.price))+' % brutto',kr(p.cost)+' cost · '+kr(p.price)+' retail<br>'+num(100*(1-p.cost/p.price))+'% gross margin'),p.color)}
-   <div class="stock"><b class="${s.stock[i]<3?'amber':''}">${tr(s.stock[i]+' stk.',enCount(s.stock[i],'unit'))}</b><div class="small">${auto?tr('Mål '+s.auto[i],'Target '+num(s.auto[i])):inc?tr('+'+inc+' om '+Math.ceil(pending[0].left)+' s','+'+num(inc)+' in '+Math.ceil(pending[0].left)+' s'):num(p.share/q.share*100)+tr(' % av ordrene','% of orders')}</div></div>
-   <div class="row controls">${stepper(key,i,p.name+tr(' antall',' quantity'),v,auto?0:1,w.capacity)}
+   <div class="stock"><b class="${s.stock[i]<3?'amber':''}">${tr(s.stock[i]+' stk.',enCount(s.stock[i],'unit'))}</b><div class="small">${auto?(s.follow?.[i]?'Auto ':tr('Fast ','Fixed '))+num(s.auto[i]):inc?tr('+'+inc+' om '+Math.ceil(pending[0].left)+' s','+'+num(inc)+' in '+Math.ceil(pending[0].left)+' s'):num(p.share/q.share*100)+tr(' % av ordrene','% of orders')}</div></div>
+   <div class="row controls">${stepper(key,i,p.name+tr(' antall',' quantity'),v,auto?0:1,max)}
    ${action(key,i,v,auto?tr('Lagre mål','Save target'):tr('Kjøp · ','Buy · ')+kr(p.cost*v),'purchase')}</div></div>`
- }).join('')+`<div class="note">${auto?tr('Ved halv beholdning bestilles påfyll. Velg 0 for å stoppe påfyll av én vare. Husk å øke målene når du leier større lager.','Auto-restock orders more when stock falls to half the target. Set a target to 0 to stop reordering that item. Raise your targets when you move to a larger warehouse.'):tr('En ordre inneholder én vare. Frakt koster '+kr(Sim.freight)+' per ordre. Beholdningen er fratrukket reserverte varer.','Each order contains one item. Shipping costs '+kr(Sim.freight)+' per order. Stock counts exclude reserved items.')}</div>`
+ }).join('')+`<div class="note">${auto?tr('Ved halv beholdning bestilles påfyll. Lagre mål gir fast antall for én vare. Velg 0 for å stoppe. Følg alle eller Fordel tar med alle aktive varer igjen.','Restocking starts at half the target. Save target fixes one product at your chosen number. Set 0 to stop. Follow all or Allocate includes every active product again.'):tr('En ordre inneholder én vare. Frakt koster '+kr(Sim.freight)+' per ordre. Beholdningen er fratrukket reserverte varer.','Each order contains one item. Shipping costs '+kr(Sim.freight)+' per order. Stock counts exclude reserved items.')}</div>`
 }
 
 function marketing(q){
@@ -6067,6 +6217,7 @@ function guide(){return `<div class="card"><h2>${tr('Fra én pakke til 100 milli
 <p>${tr('Trykk på flagget for å se hva du kan bygge. Under Drift finner du Vekstplan og Utstyr. Du må flytte til større lokaler for å låse opp enkelte oppgraderinger.','Tap the flag to see the Growth plan. You can also find it in Ops, along with Equipment. Moving to a larger warehouse unlocks more upgrades.')}</p>
 <p>${tr('Trykk på stjernen øverst for å lese kundenes anmeldelser. Lang ventetid, returer og dårlig kvalitet trekker ned. Et godt rykte gir mer organisk trafikk. I Innkjøp → Sortiment kan du ta en vare ut av salg eller ta den inn igjen.','Tap the star at the top to read customer reviews. Slow service, returns and poor quality hurt your rating. Good reviews bring in more organic traffic. Go to Stock → Product range to pause or resume sales of a product.')}</p>
 <p>${tr('Hver gang du flytter til større lager får du to nye varer å velge mellom. Under <b>Innkjøp → Utvid sortimentet</b> kan du bestille det første partiet. Etter ti spillsekunder er varen i salg. Velg Påfyll for å inkludere den i automatiske innkjøp.','Each larger warehouse unlocks two more products. Go to <b>Stock → Expand range</b> to order your first batch. Sales start after ten game seconds. Choose Restock to set up automatic reordering.')}</p>
+<p>${tr('Under Innkjøp → Påfyll kan du velge <b>Følg salget</b>. Spillet beregner et nytt mål hver dag og når du endrer annonser eller lager. Kortvarige livesendinger holdes utenfor. <b>Fordel</b> setter faste mål. Du kan også lagre et fast mål for én vare.','Select <b>Follow demand</b> under Stock → Restock to update targets daily and when you change ad budgets or move. Short live streams are excluded. <b>Allocate</b> sets fixed targets. You can also save a fixed target for just one item.')}</p>
 <p>${tr('Åpne Lager → Returer for å vurdere varene som kommer tilbake. Når du har råd, kan du kjøpe en returstasjon i nærlageret.','Go to Warehouse → Returns to inspect returned items. Once you reach the Local Depot, you can buy a Returns station to process them automatically.')}</p>
 <p>${tr('En dag tar 60 sekunder. Du kan fortsatt kjøpe varer og sende pakker i pausen. Hold pluss eller minus inne for å justere antall og annonsebudsjett raskt.','Each day lasts 60 seconds. You can still order stock and ship packages while paused. Hold + or − to change quantities and ad budgets faster.')}</p></div>
  <div class="card mt"><h2>${tr('Kontroller','Controls')}</h2>${line(tr('Flytt kameraet','Move camera'),tr('Dra med én finger','Drag with one finger'))}${line('Zoom',tr('Klyp med to fingre','Pinch with two fingers'))}${line(tr('Nullstill kamera','Reset camera'),tr('Trykk på siktekorset','Tap the crosshair'))}${line(tr('Pause eller fortsett','Pause or resume'),tr('Trykk ved klokka','Tap by the clock'))}</div>`}
@@ -6112,7 +6263,7 @@ function gameAction(key,i,v,quiet=false){
  if(!started)started=true;soldSnapshot=s.sold.slice();
  if(key==='toggleSku'||key==='clearance'){clearSku=-1;target=null;autoDraft={};if(!s.active[feature])feature=s.active.indexOf(true)}
  if(key==='auto'){delete autoDraft[i];target=null}
- if(key==='autofill'){target=null;autoDraft={}}
+ if(['autofill','follow','rent'].includes(key)){target=key==='autofill'&&i===0?0:null;autoDraft={}}
  if(['pick','pack'].includes(key)){
     world.manual(key);
     if(key==='pick'){tone(920,.08,1160);buzz(8);if(tab)tell(msg(result.msg));else $('activity').animate([{transform:'scale(.965)'},{transform:'scale(1)'}],{duration:170})}
