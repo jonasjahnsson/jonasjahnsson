@@ -359,6 +359,69 @@ h3{font-size:22px}
 .sale-review img:last-child:not(.stars img){margin-left:auto}
 .sale-review .stars{margin-right:5px}
 
+
+/* Supplier catalogue. Striped awnings, wooden shelves and two samples per stop. */
+#panel:has(.catalog){height:min(760px,100%)}
+.pair-art{display:flex;justify-content:center;align-items:center}
+.pair-art>span{display:block;width:34px;height:34px}
+.range-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;text-align:left;border:2px solid #70352b;box-shadow:inset 0 3px #fff2a1,inset 0 -3px #df8831,0 2px #a9502d;width:100%;padding:6px 8px 8px;background:#ffc55c;margin:7px 0 11px}
+.range-link .pair-art{background:#ffe9aa;box-shadow:inset 0 2px #e5ad5d,0 2px #ffed92;border:2px solid #ac592d;padding:1px 2px}
+.range-link strong{font-size:22px}
+.range-link .small{display:block;margin-top:2px;color:#663229}
+.shelves,.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:11px}
+.shelves button{background:#ebb36b;border:2px solid #9e582e;box-shadow:inset 0 2px #ffdb84,0 2px #c77b40;display:grid;grid-template-columns:100%;padding:4px 0 0;gap:2px}
+.shelves .pair-art>span{width:min(9vw,40px);height:min(9vw,40px)}
+.shelves button>span:last-child{font:18px/1 var(--title);background:#cf8544;color:#44202c;display:flex;align-items:center;justify-content:center;gap:2px;padding:2px 0}
+.shelves button[aria-pressed=true]{border-color:#492533;background:#fff6b8;box-shadow:inset 0 0 0 3px #ffa82e,0 2px #743229}
+.shelves button[aria-pressed=true]>span:last-child{color:#fff3c3;background:#8b382e}
+.shelf-title{text-align:right}
+.shelf-title .small{display:block;line-height:1.1}
+.catalog .shelves{margin:8px 0 10px}
+.shelf-title h2,.catalog h2{font-size:25px}
+.offers{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;gap:8px}
+.offer{text-align:center;background:#fff3c9;border:2px solid #8f492b;box-shadow:0 3px #be692d,inset 0 0 0 3px #ffcf75;display:flex;flex-direction:column;align-items:stretch;padding:0 7px 10px}
+.window{position:relative;margin:0 -7px 8px;display:grid;place-items:center;background:#a8e1cd;border-bottom:3px solid #804027;box-shadow:inset 0 5px #5ba4a4,inset 0 -3px #fca845,inset 0 -6px #ffe28a,inset 4px 0 #77bdb6,inset -4px 0 #77bdb6,0 3px #ebb969;padding-top:13px}
+.window:before{content:'';position:absolute;left:0;top:0;width:100%;height:12px;background:repeating-linear-gradient(90deg,#e75945 0 10%,#fff1bb 10% 20%);box-shadow:inset 0 3px #fff7bd69,inset 0 -4px #9f453455,0 2px #84442b,0 5px #488c943b}
+.showpiece{position:relative;width:clamp(64px,8.3vh,96px);height:clamp(64px,8.3vh,96px);isolation:isolate}
+.showpiece:before{content:'';position:absolute;width:86%;height:14%;left:7%;bottom:8%;z-index:-1;background:#31687a50;clip-path:var(--cut)}
+.offer h3{font-size:24px;line-height:1.03}
+.terms{display:flex;justify-content:space-around;gap:3px;margin:4px 0 5px;border-bottom:2px dotted #dfa458;padding-bottom:4px}
+.terms span{font-size:12px;display:block;color:#773e26}
+.terms strong{font-size:20px;white-space:nowrap}
+.prospect strong{font-size:22px}
+.prospect .unit-hint{display:inline-block;padding-left:4px;font-size:12px}
+.prospect .small:nth-child(3){margin-top:5px}
+.launch-order{margin-top:5px;border-top:2px dotted #dfa458;padding-top:6px;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.launch-order .step{width:100%;margin:0}
+.launch-order .step output{flex:1;min-width:0;font-size:21px}
+.launch-order .btn.wide{font-size:20px;padding-inline:2px;min-height:44px}
+.launch-order .btn.large-total{font-size:17px}
+.launch-order .progress{width:92%;height:12px}
+.transit{display:flex;align-items:center;gap:6px;font:21px var(--title)}
+.order-note,.unlock-note{margin:13px 0 4px}
+.order-note p,.unlock-note p{font-size:14px}
+.restock-links{display:grid;grid-template-columns:1fr 1fr;margin:6px 0 12px}
+@media(max-width:375px){
+ .catalog h2{font-size:22px}
+ .shelves{gap:3px}
+ .shelves button>span:last-child{font-size:16px}
+ .shelves .pair-art>span{width:8.6vw;height:8.6vw}
+ .offer{padding-inline:5px}
+ .window{margin-inline:-5px}
+ .offer h3{font-size:21px}
+ .offer .small{font-size:11px}
+ .terms strong{font-size:18px}
+ .launch-order .btn.wide{font-size:18px}
+ .launch-order .btn.large-total{font-size:16px}
+}
+@media(max-height:735px){
+ .showpiece{width:62px;height:62px}
+ .shelves .pair-art>span{width:28px;height:28px}
+ .offer .small,.offer .terms span{font-size:11px}
+ .catalog .shelves{margin:7px 0}
+ .prospect .small:nth-child(3){margin-top:2px}
+}
+
 </style>
 </head>
 <body class="welcome">
@@ -571,24 +634,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* Ecom Simulator — deterministisk simulering. Alle tider måles i spillsekunder. */
 (() => {
   "use strict";
-  const palette = ["#f5ad78","#87caca","#d5b0ef","#ed94a8","#97abdc","#ecd181"];
-  const shares = [20,21,17,15,16,11];
+  const palette = ["#f5ad78","#87caca","#d5b0ef","#ed94a8","#97abdc","#ecd181",
+    "#f7b3aa","#a5d9b5","#b9b0eb","#f1c680","#94c6ec","#e596ae","#9fd4c9","#f6ae79"];
+  // Demand weights, before adjusting for the active selection. The six
+  // original listings still sum to 100. Each expansion adds two choices.
+  const shares = [20,21,17,15,16,11,16,13,15,12,13,12,11,8];
+  const initialStock = [11,10,9,8,8,6];
   function catalog(entries) {
     return entries.map(([name,price,cost,quality,returnRate],i) =>
-      ({ name,price,cost,quality,returnRate,color:palette[i],share:shares[i] }));
+      ({ name,price,cost,quality,returnRate,color:palette[i],share:shares[i],
+        level:i < initialStock.length ? 0 : 1 + Math.floor((i - initialStock.length)/2) }));
   }
   const sectors = {
     electronics:{ name:"Elektronikk", volume:1.65, returnRate:0.04, adCost:1, products:catalog([
       ["Hodetelefoner",459,321,4.6,.026], ["Ladekabel",169,97,4.4,.02], ["Powerbank",389,266,4.5,.037],
-      ["Mobildeksel",179,102,4.3,.017], ["Ørepropper",349,241,4.6,.028], ["Høyttaler",649,456,2.5,.157]
+      ["Mobildeksel",179,102,4.3,.017], ["Ørepropper",349,241,4.6,.028], ["Høyttaler",649,456,2.5,.157],
+      ["Trådløs mus",249,159,4.8,.019], ["Tastatur",499,334,4.1,.061],
+      ["Spillkontroll",589,404,4.6,.036], ["Smartklokke",849,562,2.7,.161],
+      ["Webkamera",479,323,4.7,.025], ["Kamera",1149,834,4.2,.068],
+      ["Minidrone",1349,875,2.6,.204], ["VR-briller",1749,1304,4.5,.094]
     ]) },
     beauty:{ name:"Skjønnhet", volume:1, returnRate:0.02, adCost:1, products:catalog([
       ["Glødserum",349,197,4.7,.012], ["Volumsjampo",199,125,4.4,.008], ["Dagkrem",299,169,4.6,.016],
-      ["Lipgloss",169,96,4.2,.01], ["Mascara",229,131,4.4,.012], ["Eau de parfum",589,309,2.4,.089]
+      ["Lipgloss",169,96,4.2,.01], ["Mascara",229,131,4.4,.012], ["Eau de parfum",589,309,2.4,.089],
+      ["Neglelakk",149,82,4.7,.009], ["Sminkekost",269,149,4.4,.023],
+      ["Solkrem",289,177,4.8,.010], ["Øyepalett",459,232,2.7,.107],
+      ["Hårolje",349,204,4.5,.014], ["Ansiktsmaske",209,111,4.3,.022],
+      ["Hårføner",949,639,4.2,.068], ["Gavesett",799,419,2.6,.111]
     ]) },
     clothing:{ name:"Klær", volume:1.2, returnRate:0.24, adCost:1.27, products:catalog([
       ["Hettegenser",549,325,4.7,.22], ["T-skjorte",259,139,4.5,.19], ["Jeans",649,389,4.5,.29],
-      ["Caps",199,112,4.4,.16], ["Joggebukse",449,252,4.6,.24], ["Jakke",849,482,2.6,.404]
+      ["Caps",199,112,4.4,.16], ["Joggebukse",449,252,4.6,.24], ["Jakke",849,482,2.6,.404],
+      ["Sokker",159,84,4.8,.065], ["Lue",229,126,4.5,.124],
+      ["Sneakers",799,464,4.4,.334], ["Skjorte",529,287,2.9,.381],
+      ["Kjole",779,423,4.5,.312], ["Ryggsekk",619,387,4.8,.110],
+      ["Kåpe",1349,723,2.7,.448], ["Skinnveske",1149,711,4.6,.136]
     ]) }
   };
   // The front end holds a reference to this array. Keep it stable across
@@ -663,18 +743,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   // Version-one saves did not record historical SKU-level refunds. Preserve
   // the original ledger and record new contributions from migration onward.
   function migrate(s) {
-    s.active ??= products.map(() => true);
+    const products = getProducts(s);
+    s.active ??= [];
+    s.listed ??= [];
+    s._sku ??= [];
     s.returnQueue ??= [];
     s.reviews ??= [];
     s.reviewCount ??= 0;
     s._streams ??= [0x5c6778e1,0xc7b4a345,0x90536c17].map(k => (s.seed ^ k) >>> 0);
     s._paid ??= [.35,.15,.05];
     s._live ??= 0;
-    s._sku ??= getProducts(s).map((p,i) => ({
-      returns:0, reviewCount:0, points:0, contribution:0, legacySent:s.sold[i], returnLoss:0, scheduled:0,
-      next:Math.ceil((0.42 + 0.5 * random(s)) / p.returnRate)
-    }));
-    for (const row of s._sku) row.returnLoss ??= 0;
+    // Appending catalog entries must not reactivate paused products, spend
+    // money or change the random sequence of a six-product playthrough.
+    const expansion = {seed:(s.seed ^ 0x7b28d15f) >>> 0};
+    products.forEach((p,i) => {
+      s.stock[i] ??= 0;
+      s.sold[i] ??= 0;
+      s.auto[i] ??= 0;
+      s.active[i] ??= p.level===0;
+      s.listed[i] ??= p.level===0 || s.active[i] || s.incoming.some(o=>o.i===i && o.launch);
+      s._sku[i] ??= {
+        returns:0, reviewCount:0, points:0, contribution:0, legacySent:s.sold[i], returnLoss:0, scheduled:0,
+        next:Math.ceil((0.42 + 0.5 * random(p.level ? expansion : s)) / p.returnRate)
+      };
+      s._sku[i].returnLoss ??= 0;
+    });
     while (s.upgrades.length < upgrades.length) s.upgrades.push(false);
     for (const d of [s.today,...s.history]) {
       d.discarded ??= 0; d.expired ??= 0; d.clearance ??= 0; d.clearanceCost ??= 0;
@@ -696,7 +789,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     useSector(sector);
     const s = {
       version:1, sector, seed:seed >>> 0, day:1, time:0, cash:14500, warehouse:0,
-      stock:[11,10,9,8,8,6], incoming:[], staff:[0,0,0], ads:[0,0,0],
+      stock:initialStock.slice(), incoming:[], staff:[0,0,0], ads:[0,0,0],
       upgrades:upgrades.map(() => false), auto:zeros(), live:0, featured:0, cooldown:0,
       liveSold:0, liveLost:0, pick:0, pack:0, pickQueue:[], packQueue:[], nextOrder:1001,
       shipped:0, sold:zeros(), returns:0, pendingReturns:[], today:ledger(1), history:[], goal:0, log:[],
@@ -729,16 +822,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   // Repeated buyers are based on recent fulfilled orders. Every ad channel
   // has its own saturation curve, so spreading a large budget pays off.
   const listedShare = s => shares.reduce((a,b,i) => a + (s.active[i] ? b : 0),0);
-  function adOrders(s,i,budget,rangeFactor = Math.pow(listedShare(s)/100,.25)) {
+  const rangeFactor = share => Math.pow(share/100,.25);
+  function adOrders(s,i,budget,reach = rangeFactor(listedShare(s))) {
     const a = channels[i], sector = sectors[s.sector];
-    return rangeFactor * sector.volume * Math.log1p(Math.max(0,budget) / (a.scale * sector.adCost)) * a.scale / a.cost;
+    return reach * sector.volume * Math.log1p(Math.max(0,budget) / (a.scale * sector.adCost)) * a.scale / a.cost;
   }
   function traffic(s) {
     // Keep a base of direct customers even after a prolonged stockout.
     // This permits recovery on inventory credit without paid campaigns.
-    const { volume, products } = sectors[s.sector], share=listedShare(s), rangeFactor=Math.pow(share/100,.25);
+    const { volume, products } = sectors[s.sector], share=listedShare(s), reach=rangeFactor(share);
     const returnRate=products.reduce((total,p,i)=>total+(s.active[i]?p.returnRate*p.share:0),0)/share;
-    const organicBase = rangeFactor * Math.max(warehouses[s.warehouse].organic * volume,12 * volume + s._repeat * (s.upgrades[3] ? 0.45 : 0.1));
+    const organicBase = reach * Math.max(warehouses[s.warehouse].organic * volume,12 * volume + s._repeat * (s.upgrades[3] ? 0.45 : 0.1));
     const count = s.reviews.length;
     const rating = count ? s.reviews.reduce((total,r)=>total+r.stars,0)/count : 0;
     // Sustained high ratings earn a visible recommendation. Only organic
@@ -746,10 +840,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const favorite = count>=24 && rating >= 4.3;
     const organicFactor = (favorite ? .14 : 0)+Math.max(.65, Math.min(1.32,1 + Math.min(1,count/24) * (rating - 4.05) * .33));
     const organic = organicBase * organicFactor;
-    const paid = channels.map((a,i) => adOrders(s,i,s.ads[i],rangeFactor));
+    const paid = channels.map((a,i) => adOrders(s,i,s.ads[i],reach));
     const liveRate = 48 * volume + Math.min(360,s._repeat * 0.24) + paid[1] * 0.30;
     const liveOrders = s.live > 0 ? liveRate : 0;
-    return { volume, returnRate, organic, organicBase, organicFactor, favorite, rating, rangeFactor, share,
+    return { volume, returnRate, organic, organicBase, organicFactor, favorite, rating, rangeFactor:reach, share,
       adOrders:paid, liveRate, liveOrders, demand:organic + sum(paid) + liveOrders };
   }
   // Last seven game days including today. As a new day progresses,
@@ -774,7 +868,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const w = warehouses[s.warehouse], products = getProducts(s);
     const charge = (cost,msg) => money(s.cash - cost) < 0
       ? fail("Du mangler " + kr(Math.ceil(cost - s.cash)) + ".") : ok(msg);
-    if (["buy","auto","live","toggleSku","clearance"].includes(action) && !valid(products,i)) return fail("Velg en vare.");
+    if (["launch","buy","auto","live","toggleSku","clearance"].includes(action)) {
+      if (!valid(products,i)) return fail("Velg en vare.");
+      const level = products[i].level;
+      if (s.warehouse < level) return fail("Krever " + warehouses[level].name + " eller større.");
+      if (s.incoming.some(o=>o.i===i && o.launch)) return fail("Første levering er på vei.");
+      if (action === "launch" && s.listed[i]) return fail("Varen finnes allerede i sortimentet.");
+      if (action !== "launch" && !s.listed[i]) return fail("Ta inn varen i sortimentet først.");
+    }
     if (["buy","auto","live"].includes(action) && !s.active[i]) return fail("Aktiver varen i sortimentet først.");
     if (["hire","fire"].includes(action) && !valid(roles,i)) return fail("Velg en rolle.");
     if (["auto","autofill"].includes(action) && !s.upgrades[0]) return fail("Kjøp Automatisk innkjøp først.");
@@ -803,11 +904,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (!restocked && !discarded) return fail("Frigjør plass eller aktiver varene først.");
         return ok(restocked + " på lager · " + discarded + " skadde kassert.");
       }
+      case "launch":
       case "buy": {
         if (!Number.isInteger(v) || v <= 0) return fail("Velg et helt antall over null.");
         const free = capacity(s).free;
         if (v > free) return fail("Du har bare " + free + " ledige lagerplasser.");
         const cost = v * products[i].cost;
+        // Credit keeps an existing shop afloat. New lines need cash up front.
+        if (action === "launch") return charge(cost,v + " × " + products[i].name + " kommer i salg om " + lead + " s.");
         if (cost > money(s.cash)) {
           const qty = s.stock[i] + s.incoming.reduce((a,b) => a + (b.i === i ? b.qty : 0),0);
           if (qty + v <= 10) return ok("Bestilt på kreditt. " + v + " × " + products[i].name + " kommer om " + lead + " s.");
@@ -863,11 +967,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       default: return fail("Ukjent handling.");
     }
   }
-  function orderStock(s,i,qty,auto) {
+  function orderStock(s,i,qty,auto,launch=false) {
     const cost = qty * getProducts(s)[i].cost;
     s.cash = money(s.cash - cost);
     s.today.purchases += cost;
-    s.incoming.push({ i, qty, left:lead, auto });
+    const order = { i, qty, left:lead, auto };
+    if (launch) {
+      s.listed[i] = true;
+      order.launch = true;
+    }
+    s.incoming.push(order);
   }
   function act(s,action,i,v) {
     const result = check(s,action,i,v);
@@ -893,6 +1002,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         settle(s,s.returnQueue.splice(s.returnQueue.findIndex(o=>o.id===i),1)[0],action==="restock");
         break;
       case "processAll": processAll(s,true); break;
+      case "launch": orderStock(s,i,v,false,true); break;
       case "buy": orderStock(s,i,v,false); break;
       case "auto": s.auto[i] = v; break;
       case "autofill": {
@@ -999,7 +1109,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       ["Holdt mobilen i gang hele hytteturen.","Litt tung, men den lader fort.","For stor til veska","Ladeporten er løs"],
       ["Dekselet ligger stødig i hånda.","Knappene er lette å bruke.","Passet ikke telefonen min","Sprekk i hjørnet"],
       ["Proppene satt på plass hele løpeturen.","Enkle å koble til mobilen.","Fant ingen puter som passet","Den ene proppen lader ikke"],
-      ["Litt skurring når jeg skrur opp lyden.","Bassen overdøver vokalen.","Lyden skurrer på høyt volum","Høyttaleren slår seg av"]
+      ["Litt skurring når jeg skrur opp lyden.","Bassen overdøver vokalen.","Lyden skurrer på høyt volum","Høyttaleren slår seg av"],
+      ["Helt stille klikk. Perfekt på lesesalen!","Musa ligger fint i hånda.","Ville ha en mindre mus","Rullehjulet står fast"],
+      ["Nydelig motstand i tastene.","Litt høy lyd fra mellomromstasten.","Trengte talltaster på siden","Enter-tasten har løsnet"],
+      ["Godt grep selv etter en hel kveld med spilling.","Koblet seg til med en gang.","Passet ikke til konsollen min","Venstre spak henger seg opp"],
+      ["Fin skjerm, men må lade hver kveld.","Skrittelleren teller mens jeg sitter stille.","Batteriet varer for kort","Skjermen lyser ikke"],
+      ["Endelig klart bilde på morgenmøtene.","Enkel å feste på skjermen.","For vid bildevinkel","Festeklypen er knekt"],
+      ["Skarpe bilder selv i skumringen!","Fint lite kamera til turbruk.","Trengte mer zoom","Lukkerknappen sitter fast"],
+      ["Artig å fly, men kort tid i lufta.","Driver sidelengs selv i vindstille.","For vanskelig å styre","Den ene motoren står stille"],
+      ["Glemte helt at jeg sto i stua!","Enkelt å justere stroppene.","Brillene ble for tunge","Mørk flekk i venstre linse"]
     ],
     beauty:[
       ["Serumet trekker fort inn. Bruker det hver morgen!","Liker flasken og den lette konsistensen.","Bestilte feil variant","Serum har lekket ut av flasken"],
@@ -1007,7 +1125,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       ["Kremen er lett og sitter fint under sminken.","Fin konsistens og praktisk krukke.","Valgte feil krem","Forseglingen er brutt"],
       ["Fin glans som holder gjennom kaffepausen.","Fargen er litt lysere enn på bildet.","Feil nyanse","Applikatoren er knekt"],
       ["Vippene holder hele dagen uten at det drysser.","Børsten når også de korte vippene.","Bestilte brun i stedet for svart","Hylsen er skadet"],
-      ["Fin først, men duften forsvinner etter en time.","Duften er mye søtere enn beskrevet.","Ville ha en annen duft","Spraypumpen virker ikke"]
+      ["Fin først, men duften forsvinner etter en time.","Duften er mye søtere enn beskrevet.","Ville ha en annen duft","Spraypumpen virker ikke"],
+      ["Dekket helt etter ett strøk!","Lakken tørker ganske fort.","Valgte feil farge","Lakk har lekket ut under korken"],
+      ["Fløyelsmyk kost som fordeler pudderet jevnt.","God lengde på skaftet.","Ville ha en smalere kost","Busten har løsnet fra skaftet"],
+      ["Lett å smøre ut, selv over skjeggstubbene.","Praktisk tube til strandveska.","Bestilte feil faktor","Tuben har sprukket"],
+      ["Fine farger, men de drysser ned på kinnene.","Skyggene er mye svakere enn på bildet.","Paletten er for glitrende","To av skyggene er knust"],
+      ["Glans i tuppene uten at håret blir tungt.","Et par dråper holder lenge.","Valgte feil type hårolje","Pumpen lekker"],
+      ["Sitter godt mens jeg lager frokost!","Lett å brette ut.","Ville ha maske uten duft","Posen er revnet"],
+      ["Tørker det tykke håret mitt på noen minutter!","Litt varm på høyeste trinn.","For stor til reisebruk","Vifta skrangler"],
+      ["Pen eske, men nesten bare vareprøver.","Flaskene er mye mindre enn de ser ut.","For lite innhold i settet","Gaveesken er knust i hjørnet"]
     ],
     clothing:[
       ["Myk innside og god plass i hetta!","Ermene har passe lengde.","Genseren ble for stor","Hettebåndet er revet av"],
@@ -1015,7 +1141,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       ["Endelig jeans som passer både i livet og over hoftene!","Fin vask, litt lange i beina.","For trang i livet","Glidelåsen sitter fast"],
       ["Enkel å justere og fin skygge i sola.","Fargen stemmer med bildet.","Capsen satt for høyt","Spennen er knekt"],
       ["Skikkelig dype lommer og mykt stoff.","God strikk i livet.","For korte bein","Sømmen har gått opp"],
-      ["Pen jakke, men foret klumper seg i ermene.","Ermene er mye kortere enn i størrelsesguiden.","Jakken strammer over skuldrene","Glidelåsen har røket"]
+      ["Pen jakke, men foret klumper seg i ermene.","Ermene er mye kortere enn i størrelsesguiden.","Jakken strammer over skuldrene","Glidelåsen har røket"],
+      ["Sokkene glir ikke ned i støvlene!","Fin tykkelse til joggesko.","Trengte lengre skaft","Tåsømmen er raknet"],
+      ["Varm over ørene uten at det klør.","God strekk i ribbestrikken.","Lua ble for stram","Sømmen har løsnet på toppen"],
+      ["Gikk hele byen rundt uten et eneste gnagsår.","God demping, litt smale i tåa.","Skoene var et nummer for små","Sålen har løsnet ved hælen"],
+      ["Fin fasong, men knappene sitter løst.","Trang over brystet i vanlig størrelse.","For kort i ermene","Mansjetten er revnet"],
+      ["En kjole med ordentlige lommer!","Stoffet faller fint.","Kjolen var for lang","Sømmen i livet har raknet"],
+      ["Fikk plass til både matpakke og stor laptop!","Myke skulderstropper.","Sekken ble for stor","Bærestroppen har løsnet"],
+      ["Varm kåpe, men stoffet nupper med en gang.","Foret synes under kanten.","For trang med genser under","Lomma er revnet"],
+      ["Mykt skinn og akkurat plass til en bok.","Fin innvendig lomme til nøklene.","Skulderremmen ble for kort","Spennen på remmen er ødelagt"]
     ]
   };
   const names = ["Ada","Mikkel","Ellinor","Siri","Kari","Noah","Aisha","Anders","Helle","Eirik","Ida","Lars","Frida","Amir","Nora","Ole","Ingrid","Thea","Daniel","Linnea","Jon","Sofie","Hanna","Erik"];
@@ -1155,7 +1289,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
   }
   function step(s) {
-    const d = s.today, c = costs(s), flow = traffic(s), r = rates(s), products = getProducts(s);
+    const d = s.today, c = costs(s), r = rates(s), products = getProducts(s);
+    let flow = traffic(s);
     s._step++;
     s.time = s._step / hz;
     d.rent += c.rent / stepsPerDay;
@@ -1172,7 +1307,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (order.left <= 0) {
         s.stock[order.i] += order.qty;
         s.incoming.splice(k,1);
-        if (!order.auto) log(s,"Mottatt " + order.qty + " × " + products[order.i].name + ".");
+        if (order.launch) {
+          s.active[order.i] = true;
+          log(s,products[order.i].name + " er nå i salg. Mottatt " + order.qty + " stk.");
+          flow = traffic(s);
+        } else if (!order.auto) log(s,"Mottatt " + order.qty + " × " + products[order.i].name + ".");
       }
     }
     if (s.pack > 0 && r.packRate > 0) {
@@ -1220,7 +1359,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   globalThis.Sim = { products, warehouses, channels, roles, upgrades, goals, sectors, useSector, getProducts,
     dayLength, lead, duration, freight, adCap, returnFee, returnDelay, returnWindow, remaining, sku, migrate,
-    adOrders, create, stats, check, act, tick };
+    adOrders, rangeFactor, create, stats, check, act, tick };
 })();
 
 ;
@@ -1743,7 +1882,223 @@ function orangeCat(p,x,y,t=0){
 .#ssbbbbbbbsss#ssbbbbbbss#d#
 ..##sssssssssss##ssssss##d#
 ....########ssssdd#####dd#
-............#############`]
+............#############`],
+      [aqua,`
+.......########
+.....##WWWMLLLb##
+....#WWWWWMLLLLLc#
+...#WWWWWWMLLLLLNc#
+..#WWWWWWDDDLLLLNNb#
+.#aWWWWWDhhDDLLLNNbb#
+.#hWWWWWDhhcDLLLNNMb#
+#hhWWWWWDhhcDLLLNNMbs#
+#hhWWWWWDcccDLLLNNMbs#
+#hDDDDDWDDcDDLDDDDDbs#
+#hhWWWWDDDDDDDLLNNMbs#
+#hhWWWWWWDDDLLLLNNMbs#
+#hhWWWWWWWWLLLLLNNMbs#
+#hhWWWWWWWWLLLLLNNMbs#
+#hhWWWWWWWWLLLLLNNMbs#
+#hhWWWWWccWccLLLNNMbs#
+#hhWWWWWWcbcLLLLNNMbs#
+#hhWWWWWWWbLLLLLNNMbs#
+#hhWWWWWWWWLLLLLNNMbs#
+#hhNWWWWWWWLLLLLNNMbs#
+#baWNWWWWWWLLLLLNNbas#
+#baaWNWWWWWLLLLNNNabs#
+.#caaWNNNNNNNNNLNcas#
+.#ccaWWWWWWLLLLLcass#
+..#ccaaWWWWLLLbaass#
+..#cccbaaaaaaaasbss#
+...#ccbbssssbbbsbs#
+....##bbssssbbbs##
+......##ssssbb##
+........######`],
+      [grape,`
+..############################
+.#ahhhhhhhhhhhhhhhhhcbbbbbbbbb#
+#aaDDDDDDDDDDDDDDDDDDDDDDDDDDbb#
+#aDPPDWWDWWDWWDWWDWWDWWDaaDaaDb#
+#aDRRDNNDNNDNNDNNDNNDNNDbbDbbDb#
+#aDDDDDDDDDDDDDDDDDDDDDDDDDDDDb#
+#aDaaDWWDWWDWWDWWDWWDWWDaaDaaDb#
+#aDbbDNNDNNDNNDNNDNNDNNDbbDbbDb#
+#aDDDDDDDDDDDDDDDDDDDDDDDDDDDDb#
+#cDaaDWWDWWDWWDWWDWWDWWDaaDaaDb#
+#cDbbDNNDNNDNNDNNDNNDNNDbbDbbDs#
+#cDDDDDDDDDDDDDDDDDDDDDDDDDDDDs#
+#cDaaDaaDhhhhhhhhhhhDaaDaaDaaDs#
+#cDbbDbbDcccccccccccDbbDbbDbbDs#
+#cDDDDDDDDDDDDDDDDDDDDDDDDDDDDs#
+#ccDDDDDDDDDDDDDDDDDDDDDDDDDDss#
+#scbbbbbbbbbbbbbbbbbbbbssasYsss#
+#sscccccccccccsssssssssssssssss#
+.#ssssssssssssssssssssssssssss#
+..############################`],
+      [sky,`
+.......######......######
+......#MMMMMM#....#MMMMMM#
+......#DDDDDM#....#MDDDDD#
+......#MMMMMM######MMMMMM#
+....##WWWWWWWWWWWWWWWLLLLL##
+...#WWWLLLLWWWWWWWWWWLGYGLLL#
+...#WNLLDDDLNWaaaaWNLLGYGLNL#
+..#WWLLLDDDLLWbbbbWLLLGGGLLLL#
+..#WNLMMMMMMMNWWWWNbabLLLRPRL#
+.#WWNLDDDDDDDNWWWWNbabLLLRPRLN#
+.#WWNLDDDDDDDNWWWWNbbbLLLRRRLN#
+.#WWNLLLDDDDNNDWWWDNNDchcLLNLN#
+.#WWWNLLDDDNNMMDWDNNMMDhcLNLLN#
+.#LLLNNLLLDNMMMDLDNMMMDccNNLLN#
+.#LLLLLNNNDDMMDDLDDMMDDNNLLLLN#
+.#LLLLLLLLDDDDDDLDDDDDDLLLLLLNN#
+#LLLLLLLLLLDDDD###DDDDLLLLLLLNN#
+#LLLLLLLLbLL###...##LLbLLLLLLNN#
+#LLLLLLLbLL#........#LLbLLLLLNN#
+#LLLLLLLbL#..........#LLbLLLLNN#
+#NbNNNNbN#............#NbNNNNbN#
+.#NbbbbNN#............#NNbbbbN#
+..#NNNNN#..............#NNNNN#
+...#####................#####`],
+      [aqua,`
+......##########
+.....#aaccccccbs#
+....#haaccccccbsb#
+....#haaccbbccbsb#
+....#haaccccccbsb#
+....##############
+...##WWWWWLLLLLLL##
+..#WW###########LNN#
+.#W##MMMDDDDDDDD##NN#
+.#W#MMMDDDDDDDD###NN#
+#W#MMhhhhDDDDDD####NN##
+#W#MMhDDDDDDDD#####NN#M#
+#W#MhDDPPPDDPRR####NN#M#
+#W#MDDPPPPPRRRRR###NN#M#
+#W#MDDPWWPRRRRRR###NN#M#
+#W#DDDPRPRRRRRRR###NM#M#
+#W#DDDDRRRRRRRR####NM##
+#W#DDDDDRRRRRR#####MM#
+#W#DDDDDDRRRR###c##MM#
+#L#DDDDDD#RR####c##MM#
+#L#DDDDD#######c###MM#
+#LL#DDD######ccc##MMM#
+.#L##DD###########MM#
+.#LLL###########MMMM#
+..#LLLNNNNNNNNMMMMM#
+...##NNNNNNNNNMMM##
+....##############
+....#haaccbbccbsb#
+....#haaccccccbsb#
+....#haaccbbccbsb#
+.....#aaccccccbs#
+......##########`],
+      [sky,`
+.............#####
+......#######aaaaa########
+....##LLL##aaDDDDDcc##NNNN##
+...#LLMM#haDDNNMMMDDcc#DDDNN#
+..#LMMMM#aDNN#####MMDc#D####N#
+.#LMMMM#aDNN#sssss#DDDc######N#
+.#LMPRM#aDN#sshcbsb#DDb##M#M#N#
+#LMMRR#aDN#sshWhbbbb#DDb######N#
+#LMMMM#aDN#scchbbbbb#DDb#M#M##N#
+#LMMMD#aDN#sccbbbbsb#DDb######M#
+#LMDDD#aDN#sccbbbasb#DDb#M#M##M#
+#LNDDD#aDN#ssbbbbsbb#DDb#####MM#
+.#NDDDD#aDM#ssbbsbb#DDb######M#
+.#NNDDD#aDMM#sbbbb#DDDb#####MM#
+..#NNNDD#cDMM#####DDDb####MMM#
+...#NNNN#ccDDDDDDDDDbb#MMMMM#
+....##NNN##ccDDDDDbb##MMMM##
+......#######ccbbb########
+......#DLLLLL#####NNNNNND#
+.....#DDLLLNNNNNNNNNNMMMDD#
+.....#DDDDDDDDDDDDDDDDDDDD#
+......#DDDDDDDDDDDDDDDDDD#
+.......##################`],
+      [aqua,`
+............#######
+....#####..#LLLLLLL#
+...#MLLLM##WLLNNNMMM#
+...#MMMMM#WDDDDDDMMMM#
+...#MMMMM#LDDDDDDMMMM#
+..#WWWWWWWWW#######WLLLLLLL#
+.#WWWWWWWW##aaaaaac##LLLLLLL#
+#WWWRRWWW#aaaDDDDDccc#WWWWMLN#
+#WWWRRWW#aaDDNNMMMDDcc#MMMMNN#
+#WWWWWW#aDDNN#####MMDDc#LLNNN#
+#aaaaa#haDN##sssss##DDcc#cccc#
+#aahaa#aDN##scccbbs##DDb#cccb#
+#ahac#aaDN#scchcbbbb#DDbb#bbb#
+#ahac#aDN#scchWhbbbbb#DDb#bbb#
+#ahac#aDN#sccchbbbbsb#DDb#bbb#
+#ahac#aDN#scccbbbbbsb#DDb#bbb#
+#cacc#aDN#sccbbbbassb#DDb#bbb#
+#cacc#aDN#scbbbbbsssb#DDb#bss#
+#cacc#aaDM#sbbbbbssb#DDbb#sss#
+#ccccc#aDM##sbbbssb##DDb#ssss#
+#ccccc#aaDM##bbbbb##DDbb#ssss#
+#WWWLLL#cDDMD#####DDDDb#MMMMM#
+.#WLLLLL#ccDDDDDDDDDbb#MMMMM#
+..#LLLLLL#cccDDDDDbbb#MMMMM#
+...#########ccbbbbb########
+............#######`],
+      [pumpkin,`
+.....##................##
+.####MM####........####MM####
+#LLNNDDDNMM#......#LLNNDDDNMM#
+#NMNMDDDMMM#......#NMNMDDDMMM#
+.###YYYGG##........###YYYGG##
+...#YYGGG#...........#YYGGG#
+...#YGGGA#...........#YGGGA#
+....#GGA##...........#GGA#
+....##LMLL#########LLML##
+.....#DMML#yyyyyyaa#MMD#
+......#DD#yyWWWWWWaa#D#
+.......###yyyyyaaaao##
+.........#yyyyyaaaao#
+.........#yyyyaaaaoo#
+.........#oyDDDDDRoo#
+.........#oDDWWMDDDo#
+........##rDMWMMMDDr##
+.......#MLrDDMDMMDDdLM#
+......#MLM#rDDDDDDd#MLM#
+.....#MLM#.########.#MLM#
+....#MLM#............#MLM#
+....#MM#..............#MM#
+.####DD####........####DD####
+#LLNNDDDNMM#......#LLNNDDDNMM#
+#NMNMDDDMMM#......#NMNMDDDMMM#
+.###YYYGG##........###YYYGG##
+...#YYGGG#...........#YYGGG#
+...#YGGGA#...........#YGGGA#
+....#GGA#.............#GGA#
+.....###...............###`],
+      [grape,`
+...........##########
+.........##NNMLLLNMMM##
+.......##NNNNMLLLNMMMMM##
+......#NNNNNNMLLLNMMMMMDD#
+.....#NNNNNN#MLLLNM#MMDDDD#
+.....#NNNN###MLLLNM###DDDD#
+....########################
+..##WWWWWWWWWWWWWWWWWLLLLLLL##
+.#WWWWssssssssddddddddddddLLLL#
+.#WWssssaaaaaaaaaaaaaaaaadddLN#
+#WWWsaaasssddccddbddddddddddNNN#
+#WWssassssddccddbddddddddddddNN#
+#WWsa##sdddccddbddddddddd##ddNN#
+#WWsa##dddccddbdddddddddd##dDNN#
+#WWssddddccddbdddddddddddddbDNN#
+#WWdddddccddbddddddddddddDbDDNM#
+#WWWdddccddbdddddddddddDDbDDNMM#
+#WWWdddddddddd####dddbbbbDDDMMM#
+.#WWWWddddddd##DD##dDDDDDDMMMM#
+.#WWLLLLLLLL##DDDD##NNNNMMMMMM#
+..##LLLLLLLL#D####D#NNNMMMMM##
+....##########....##########
+............#......#`]
     ],
     beauty: [
       [pink,`
@@ -1923,7 +2278,257 @@ function orangeCat(p,x,y,t=0){
 #LNyyaooorrrddddddrrrrooyaLN#
 .#NLLyyyaaaaoorrrooooyyyLLN#
 ..#NNWWWWLLLLLLLLLLLLLLNNN#
-...#######################`]
+...#######################`],
+      [pink,`
+..........########
+.........#NLNMDDDD#
+........#MNLNMDDDDM#
+........#MNLNMDDDDM#
+........#MNLNMDDDDM#
+........#MNLNMDDDDM#...Y
+........#MNLNMDDDDM#..YWY
+........#MNLNMDDDDM#...Y
+........#MNLNMDDDDM#
+........#MNLNMDDDDM#
+.Y......#GYWYYYGGAA#
+YWY.....#GYWYYYGGAA#
+.Y.....##############
+.....##WWWLLLLLLLLLLL##
+....#WWpprrrrrrrrrrddNN#
+....#WfffffffffffffffdN#
+...#WoppprrrrrrrrrrdddrN#
+...#WopWWrrrrrrrrrrdddrN#
+...#WopWWrrrrrrrrrrdddrN#
+...#WopoorrrrrfrrrrdddrN#
+...#WopoorrrroWfrrrdddrN#
+...#LopoorrroWWWorrdddrN#
+...#LopoorrrroWfrrrdddrN#
+...#LoppprrrrrfrrrrdddrN#
+...#LoppprrrrrrrrrrdddrN#
+...#LoppprrrrrrrrrrdddrM#
+...#LLpffffppppprrrrddMM#
+....#LLpppprrrrrdddddMM#
+....#LLLLNNNNNNNNNNNNMM#
+.....##LLNNNNNNNNNNNM##
+.......##############`],
+      [pink,`
+..................####
+...............###oooo###
+..............#oooWWoooof#
+.............#ooWWooooofff#
+............#ooWooooooffffp#
+...........#ooWooooooffffppp#
+...........#ooooooooffffppppp#
+..........#ooooooooffffpppppp#
+..........##Wooooofffffppppprr#
+.........#WW##oooffffpfpppprrr#
+.........#WWWW##ffffpfppprrrrr#
+........#WWWWYYY#ffppfppprrrrr#
+........#WWWYYYWW#ppfppprrrrrr#
+........#YWYYYWWGG#pppprrrrrr#
+........#AYYYWWGGGG#pprrrrrrr#
+.......#WYAYWWGGGGAA#rrrrrrrr#
+.......#YYYAYGGGGAAA#ddddddr#
+........#YWWAYGGAAAAA#rrrrr#
+........##WGGAYAAAAAA#rrrr#
+.......#rr#GGGAYAAAAAA####
+......#rrod#GAAAYAAAAA#
+.....#rroddd#AAAAAAA##
+.....#roddddd#AA####....Y
+....#roddddddd##.......YWY
+...#rdodddddd#..........Y
+..#rdoddddd##
+..#doddddd#
+.#doddddd#
+#ddddddd#
+#ddddd##
+#dddd#
+.####`],
+      [pumpkin,`
+.########################
+#ayWWWWWWWWWWWyayayayayay#
+#ayayayayayayayayayayayay#
+#ayayayayayayayayayayayay#
+.#AAAAAAAAAAAAAAAAAAAAAA#
+.#yyyyYYYaaaaaaooooorrrr#
+.#yyyWYYYaaaaaaooooorrrr#
+.#yyyWYYYaaWWWWooooorrrr#
+.#yyyWYYYWWWooWWWooorrrr#
+.#yyyWYYWoWWWWWWoWoorrrr#
+..#yyyWYWWWooooWWWoorrr#
+..#yyyWWWWoyyyaoWWWorrr#
+..#yyyWWoWoyyyaoWoWorrr#
+..#yyyWWoWoyaaooWoWorrr#
+..#yyyyWWWoaaoooWWWorrr#
+...#yyyYWWWooooWWWoorr#
+...#yyyYWoWWWWWWoWoorr#
+...#yyYyYWWWooWWWooorr#
+...#yyYyYaaWWWWooooorr#
+...#yyYyYaaaaaaooooorr#
+...#yyYYYaaaaaaooooorr#
+....#yYYYaaaaaaooooor#
+....#yAAAAAAAAAAAAAAr#
+....#yYYYaaaaaaooooor#
+.....################
+.....#MNLLLLLLLLNNMM#
+.....#MNLLLLLLLLNNMM#
+.....#MNLWWWWWWLNNMM#
+......#NLLNNNNNLNNM#
+.......############`],
+      [grape,`
+.....######################
+....#aaaaaaaaaaaaaaaccccccc#
+...#aaaaaaaccccccccccccccccc#
+..#aaaDDDDDDDDDDDDDDDDDDDDcbb#
+..#aaDDLLLLLLWWLLWLLLLLLLWDbb#
+..#aaDLLLLLLWWLLWLLLLLLLaNDbb#
+..#aaDLLLLLWWLLWLLLLLLLaWaDbb#
+..#aaDLLLLWWLLWLLLLLLNWNaNDbb#
+..#ccDLLLWWLLWLLLLLLNWNNNNDbb#
+..#ccDLLWWLLWLLLLLNNWNNNNNDbs#
+..#ccDLWWLLWLLLLNNNWNNNNNNDss#
+..#ccDWWLLWLLLLNNNWNNNNNNDDss#
+..############################
+.#aaaaaaaaaaaaaaaacccccccccccc#
+#aaaWWYaaaaWWPaaccWaaccccWaaccc#
+#aaWWYYYaaWWPPPcchaaaaccaaaaccc#
+#aaWYYYYaaWPPPPccaaaaaccaaacccb#
+#aaDYYYDaaDPPPDccDaaaDccDaccDbb#
+#aaaDDDaaacDDDccccDDDccccDDDbbb#
+#aaaWGGacccWPRccccWRKccccWcsbbb#
+#aaGGGGGccPPRRRccRRKKKcbccsssbb#
+#aaGGGGAccPPRRRccRRKKKbbccssdbb#
+#aaDGGGDccDRRRDccDKKKDbbDsssDbb#
+#cccDDDccccDDDccccDDDbbbbDDDbbb#
+#sccccccccccccccbbbbbbbbbbbbbbs#
+#sssssssssssWWWWYYYYsssssssssss#
+.#ssssssssssYYYYGGGGssssssssss#
+..############################`],
+      [pumpkin,`
+......###########
+.....#GYYYWWYYYGA#
+....#MWWWWWWYYYGAA#
+....#MGYYYWWYYYGAA#
+.....#GYYYWWYYYGA#
+......#####AAAA##......Y
+........###AAAA###....YWY
+.......#GYWYYYGAAG#....Y
+.......#GYWYYYGAAG#
+.......#GYWYYYGAAG#
+.......############
+......##YYYYGGGGGG##
+.....#YYayyyyyyyyrda#
+....#YyYaaaaoooorrdda#
+....#yyYaaaaoooorrddd#
+...#YyyWaaWWWWWWWrddda#
+...#YyyWaWWWWGWWWWddda#
+...#YyyWaWWWGGGWWWddda#
+...#YyyWaWWWGYGWWWddda#
+.Y.#YyyWaWWGYYGGWWddda#
+YWY#YyyWaWWGYYGGWWdddA#
+.Y.#YyyWaWWGGGoGWWdddA#
+...#YyyWaWWWoooWWWdddA#
+...#GyyWaWWWWWWWWWdddA#
+...#GyyWaaWWWWWWWrdddA#
+...#GyyYaaaaoooorrdddA#
+....#GyYaaaaoooorrddA#
+....#GGYaaaaaaaaaaaAA#
+.....#GGGaaaaaaaAAAA#
+......##aaaaaaaaAA##
+........##########`],
+      [aqua,`
+..####################
+.#hhhhaaaaaaaaaaaaaaaa#
+#hhacahacahacahacahacaa#
+#hhacahacahacahacahacaa#
+#bbbbbbbbbbbbbbbbbbbbbb#
+#hhhaaaaaaaaaaaaaaaaaac#
+#hhaaaaaaWWWWWWaaaaYaac#
+#hhaaaaWWWWWWWWWWaYWYcc#
+#haaaaWWWWWWWWWWWWaYacc#
+#haaaaWWWWWWWWWWWWaaccc#
+#aaaaaWWWWWWWWWWWWaaccc#
+#aaaaWWWWWWWWWWWWLLcccc#
+#aaaWWWbbbWWWWbbbLLLccc#
+#aaaWWbbbbbWWbbbbbLLccc#
+#aaaWWWbbbWNWWbbbLLLccc#
+#aaaWWWWWWWNWWWLLLLLccc#
+#aaaWWaWWWNWWWLLLaLLccc#
+#aaaaaWWWWNNNWLLLLaaccc#
+#aaaaWWWWWWWWLLLLLLcccc#
+#aaaabWWWWccccLLLLbcccc#
+#aaaaaWWWWWWaLLLLLccccc#
+#aaaaabWWWWLLLLLLbccccc#
+#aaaaaaabWLLLLLbccccccc#
+#aaaaaaaabbbbbbcccccccb#
+#aaaaaaaaaaaccccccccccb#
+#bbbbbbbbbbbbbbbbbbbbbb#
+#aacbcacbcacbcacbcacbcb#
+#aacbcacbcacbcacbcacbcb#
+.#aaaaaaaacccccccccbbb#
+..####################`],
+      [pink,`
+....................######
+..................##fffppp##
+.##............###offfpppppp#
+#DD####....####ffoffWWWWWdppp#
+#DDNNNN####fffffofooddYYYYddpr#
+#DDNNNN#YGffffoooofdYYDDDDYYdr#
+#DDMMMM#YGpooopofffdYDDDDDDYdrr#
+#DDMMMM#YGpppppfffdYDMMMMMMDYdr#
+#DDMMMM#YGpppppfffdYDDDDDDDDYdr#
+#DDMMMM#YGpppppfffdYDMMMMMMDYdr#
+#DDDDDD#YGpppppffpdYDDDDDDDDYdr#
+#DDDDDD#YGpppppfpppdYMMMMMMYdrr#
+#DDDDDD#YGrrrrrrpppdYYDDDDYYdr#
+#DDDDDD#YGrrrrrrppppddYYYYddrr#
+#DDDDDD####rrrrrrpppppddddrrr#
+#DD####....####rrrppprrrrrrr#
+.##........###r####rprrrrr##
+..........#RRRrpppf#######
+..........#RRRrpppofr#
+..........#RRRrpppofr#
+...........#rrrppoff#
+...........#rrrppoff#
+...........#rrrpopf#
+..........#rrrrpppf#
+..........#rrrrppp#
+...........#MMMMM#
+............##D##
+.............#DD########
+..............##DDDDDDDD#
+................########`],
+      [grape,`
+.......#####......#####
+.....##WYYYY##..##WYYYY##
+....#WWWWWYYYG##WWWWWYYYG#
+....#WYYYYYYGG##WYYYYYYGG#
+...#WYYAAAAAGGGWYYAAAAAGGG#
+...#YYAAAAAAAYYYYAAAAAAAGG#
+...#YYAAAAAAYYYYYGAAAAAAGG#
+....#YYGGGGGYYYYGGGGGGGGG#
+..###YYGGGGGYYYGGGGGGGGGG###
+.#hhh##GGGGG#YGGG#GGGGG##aaa#
+#hhWWWW#####G####G#####aaaccc#
+#hhhhaaaaaaaGYWYYGaaaaacccccc#
+#aaaaaaaaaaaGYWYYGaaccccccccc#
+#aaaaaaaaaaaGYWYYGccccccccbbb#
+.#aaaaaaaaaaGYWYYGcccccbbbbb#
+..#DDDDDDDDDDDDDDDDDDDDDDDD#
+..#ccccccccsAGYYGAsssssssbb#
+..#cccssssssAWYYGAsbbbbbbbb#
+..#aaaaaaaaaAWYYGAccccccccb#
+..#aaaaaaaaaAWYYGAcccccYcbb#
+..#aaaaaYaaaAWYYGAccccccbbb#
+..#aaaaYWYaaAWYYGAcccccbbbb#
+..#aaaaaYaacAWYYGAccccbbbbb#
+..#aaaaaaaccAWYYGAcccYbbbbb#
+..#aaaaaacccAWYYGAccYWYbbbs#
+..#aaaYaccccAGYYGAccbYbbbss#
+..#aaaacccccAGYYGAcbbbbbsss#
+..#abbbbbbbbAGYYGAsssssssss#
+...#aaccccccAGYYGAbbbbbsss#
+....######################`]
     ],
     clothing: [
       [pumpkin,`
@@ -2096,7 +2701,246 @@ function orangeCat(p,x,y,t=0){
 .#sbsss#sssbbbbMW#bsssss#sss#
 .#bbbb#bbbbbbbbMM#bbbbbbb#sb#
 ..####.#bssbsssMD#bsssss#.##
-........################`]
+........################`],
+      [aqua,`
+....................##########
+...................#aaaaahhhha#
+...................#aaahhhhaaa#
+...................#ahhhhaaaaa#
+..........##########hhhhaaaacc#
+.........#aaaaahhhha#WWWWWLLLL#
+.........#aaahhhhaaa#aaaaccccc#
+.........#ahhhhaaaaa#ccccccccc#
+.........#hhhhaaaacc#WWWWLLLLL#
+.........#WWWWWWLLLL#ccccccccL#
+.........#aaaaaccccc#WWWLLLLLL#
+.........#accccccccc#WWWLLLLLL#
+.........#WWWWWLLLLL#WWLLLLLLL#
+.........#WccccccccL#WWLLLLLLL#
+.........#WWWWLLLLLL#LLLLLLLLN#
+.........#WWWWLLLLLL#LLLLcccbN#
+.........#WWWLLLLLLL#LLLcccbbb#
+.........#WWWLLLLLLL#LLLccbbbb#
+........##WLLLLLLLLN#LLLccbbbs#
+......##WWWLLLLcccbN#LLLcbbbss#
+....##WWWWWLLLcccbbb#LLLLbbbs#
+..##WWWWWWWLLLccbbbb#LLLLLL##
+.#WhaaWWWWWLLLccbbbs#NNNN##
+#WhaaccWWWWLLLcbbbss#N###
+#haaaccbWWWLLLLbbbs###
+#haaccbbWWWLLLLLL###
+#aacccbbNLLNNNN##
+.#accbbNNNNN###
+..#cbbNNNN##
+...#######`],
+      [pink,`
+...........#####
+..........#WWWWW##
+.........#WWWWWWWL#
+........#WWWWWWWLLL#
+........#WWWWWWLLLL#
+........#WWWWWLLLLL#
+........#WWWWWLLLLN#
+.......###WWNLLLLN###
+......#off##LLML##ppp#
+.....#offoof####prpppp#
+....#offofffprprpprpppr#
+....#ofofffpprpprprpprr#
+...#ofoffffpprpprpprprrr#
+...#ffofffopproprpoprrrr#
+..#offfofopopopopoporrrrr#
+..#fffffofpporpporprorrrr#
+..#fffffpfppprppprrrrrrrr#
+..#ffffppfppprppprrrrrrrr#
+..########################
+.#fffffffppppppprrrrrrrrrr#
+#ffooooooooooooorrrrrrrrrrr#
+#ffffpfppdWWWWWWdrprrrrrrrr#
+#fffppfpdWWWrWrWWdprrrrrrdd#
+#fpfppfpdWWrrrrrWdprrrrdrdd#
+#ppfppfrdWrrWrrrWdprrrddrdd#
+#ppfppfrddWWWWWWddprdrddrdd#
+#ppfrrfrrddddddddrpddrddrdd#
+#prrrrrrrrrrrrrrrdddddddddd#
+.#rrrrrrrrrrrrrddddddddddd#
+..########################
+...........######`],
+      [sky,`
+....................#......##
+...................#c##..##aa#
+.................##Wcac##aaacb#
+................#WWWcaaaaacccb#
+..............###DWWccccccbbcb#
+.............#WWWcDWccbbbbbccb#
+...........##WDDcccDccccccccccb#
+..........#WWccDWccccWWWWWccccb#
+........###DWcccDcccRRRRWWWWcbb#
+......##ccccDWcccWWRRRWWLLLbbbb#
+....##cccccccDccWWRRRWWWLbbbhhb#
+..##LLaaccccccWWWRRRRRLLbbhhbbb#
+.#WaaaLLaLWWWWWWWWWRRLLbbhbbbbb#
+#WLLLLLLLaLWWWLLLRRLLLbbhbbbbbb#
+#WaaaaaaaaaLLLLLRLLLLbbhbbbbbbb#
+#WWWWLLLLLLLLLLLLLLLLLLLLLLLLLL#
+#WWLWWWWWWWWWWWWWLLLLLLLLLLLNNN#
+#LNNNNNNNNNNNNNNNNNNNNNNNNNNNNN#
+.#LMLLMLLMLLMLLMLLMLLMNNMNNMNN#
+..############################`],
+      [sky,`
+..........############
+.........#WbbbbbbbbbbL#
+........#WWWNNNNNNNNLLL#
+.......##WWWWNNNNNNLLLL##
+.....##aWWWWWWNNNNLLLLLLc##
+...##ccahMWWWWWWcLLLLLMhccc##
+..#ccccahWMWWWWMLLLLLLMhccccc#
+.#cccccahaMWWWMWMMLLLMchcccccc#
+.#cccccahaWMMMhWchMMLMchcccccc#
+.#chcccahaaMaah#chaaMachcccchc#
+.#chcccahaahaahWchaWWWWWcccchc#
+.#chcccshaahaahWchacccccsccchc#
+.#chcccshaahaahWchaccWccsccchc#
+.#chcccshaahaah#chacccccsccchc#
+.#hccccshaahaahWchacccccscccch#
+.#hccccshaahaahWchaahachscccch#
+#chccccshaahaahWchaahachcsccchc#
+#chcccsahaahaah#chaahachcsccchc#
+#chcccsahaahaahWchaahachcsccchc#
+#cccccsahaahaahWchaahachcsccccc#
+#bbbbbsahaahaahWchaahachcsbbbbb#
+#cccccsahaahaah#chaahachcsccccc#
+#ccccccahaahaahWchaahachccccccc#
+#ccccccahaahaahWchaahachccccccc#
+#ccccccahaahaahWchaahachccccccc#
+.######bhaahaah#chaahachb######
+......#bbbbbbbbWcbbbbbbbb#
+......#aaaaaaaaaaaaaaaccc#
+.......##################`],
+      [grape,`
+......###..........###
+.....#haa#........#haa#
+.....#haa#........#haa#
+.....#haa#........#haa#
+.....#haa###....###haa#
+.....#hahaaa####aaaaaa#
+.....#hhaaaaaaaaaaaccc#
+.....#hahhhhaaaaaaaccc#
+....#hhhaahWhaaaaaccccc#
+....#haaaaahaaaaacccccc#
+....#aaaaaaaacccccccccc#
+.....#aaaaaacccccccccc#
+.....#aYYYYYAAAAGGGGGc#
+......#YYYYYAWWAGGGGG#
+......#YYGGGAAAAGGGGG#
+......#aaaabbcccccbbc#
+......#aaaabbcccccbbc#
+.....#caaahbbcccccbbcc#
+.....#aaaahbbcccccbbhc#
+....#caaaahbbcccccbhWhc#
+....#achahabbcccccbbhbc#
+...#aahWhhabbcccccbbcbcb#
+...#acchahabbccchcbbcbcb#
+..#aaccaahabbcchWhbbccbbb#
+..#aaccahaabbccchcbbccbbb#
+.#aaaccahaabbcccccbbcccbbb#
+.#aWWccahaabbcccccbbcccWWb#
+#asssWWWWWWWWWWWWWWWWWWsssb#
+.#aaassssssssssssssssssbb##
+..##accaaaabbcccccbbccc##
+....###################`],
+      [pumpkin,`
+...........########
+..........#rrrrrrrr#
+.........#rrrrrrrrrr#
+.........#rrr####rrr#
+.........############
+........##aooooooooo##
+.......#aaaooooooooooo#
+......#aaaoddddddddoorr#
+.....#aaaodyyyyyyyydorrr#
+.....#aaadyoooYYoooydrrr#
+....#aaadoyooYYYYoorydrrr#
+....#aadoyooYYddYYorrydrr#
+....#aadyooooYddYorrWWdrr#
+....#aadooooooYYoorrWWdrr#
+..###aodaaaaaoooooorWWdrr###
+.#oo#aadaaaaoooooorrWWdrr#rr#
+#ooo#oaaakkkkkkkkkkkkrrrr#rrr#
+#ooo#oaakaaaaaaaoooookrrr#rrr#
+#ooo#oakayyyyyyyyyyyyokrr#rrr#
+#ooo#oakaaaaaaooooooookrr#rrr#
+#ooo#oakadYYdddddddddrkrr#rrk#
+#oor#oakaaYYaooooooorrkrr#rrk#
+#oor#ookaaYYooooooorrrkrd#rkk#
+#orr#ookaaYYooooWWWWrrkdd#rkk#
+#orr#ookaaooooooWWWWrrkdd#kkk#
+#rrrr#okaoooooooorrrrrkd#rkkk#
+.#rrr#ookooooooorrrrrkdd#kkk#
+..####oorkkkkkkkkkkkkddd####
+......#rrrrrrrrrrrrdddd#
+.......###rrrrrrrrrr###
+..........##########`],
+      [{u:'fff1c4',z:'edb078',t:'d58a5f',j:'98523f'},`
+.........##############
+........#ujjjjjjjjjjjju#
+........#uAjjjjjjjjjjAu#
+.......#uuuADDDDDDDDAuuu#
+.....##zuuuADDDDDDDDAuuut##
+....#tzuuuuuADDDDDDAuuuuutt#
+...#ttzuuuuuADDDDDDAuuuuuttt#
+...#ttzzzzuuuAztttAuuutttttt#
+...#ttzzzuuuuAzttAuuuuuttttt#
+..#tttzzjuuuuuAttAuuuuujttttt#
+..#tttzjzjjuuuAtAuuuujjtjtttt#
+..#tttzjzzYjuuuAAuuujYttjtttt#
+..#tttzjzzKKjuuAuujjKKttjtttt#
+..#tttzjzzzzzjjjjjtttttttjttt#
+.#ttttjzzzzzzYYYYYtttttttjtttt#
+.#ttttjzAAAAAYAAAYAAAAAAtjtttt#
+.#ttttjzAAAAAYAAAYAAAAAAtjtttt#
+.#ttttjzzzzzzYYYYYtttttttjtttt#
+.#ttttjzzzzzzYzjttYttttttjtttt#
+#tjjttjzzzzWKKzjttKKWtttttjtjjt#
+#tttjjjzzzWjzzzjttttjWtttjjjttt#
+#ttttjzzzWjzzzzjtttttjWtttjtttt#
+.##ttjzzzjzzzYzjttYtttjtttjtt##
+...####zzzzzKKzjttKKttttt####
+......#zzzzzzzzjttttttttt#
+.....#zzzzzzzzzjtttttttttt#
+.....#zzzzzzzzzjtttttttttt#
+.....#zzzzzzzzzjtttttttttt#
+.....#tttttttttjjjjjjjjjjj#
+......####################`],
+      [pink,`
+...........######
+.........##dddddd##
+........#dddrrrrddd#
+.......#ddpppppprrdd#
+......#ddrprr##rrrrdd#
+......#drpr##..##rrrd#
+.....#ddrp#......#rrdd#
+.....#drpr#......#rrrd#
+.....#d#r#........#r#d#
+....###W############W###
+...#ppWYGrrrrrrrrrrWYGrr#
+..#ppppYpprrrrrrrrrrYrrrd#
+.#ppffffffffffffffffrrrddd#
+.#pppppprrrrrrrrrrrrrrdddd#
+.#ppppprrrrrrrrrrrrrrddddd#
+.#pppprrrrrrrrrrrrrrdddddd#
+.#ppprrrrrrrrrrrrrrdddpddd#
+.#rprpprrrrKWWYYKrddppdddd#
+#rrrrrrpprKWWYYYYKppddddddd#
+#rrKKrrrrpKWAAAAYKdddddKKdd#
+#rrrrKKrrrKWYYYYYKdddKKdddd#
+#rrrrrdKKrKKYYYYKKKKKdddddd#
+#rrrdddddKKKKKKKKKddddddddK#
+#rrrdddddddddddddddddddddKK#
+#ddrdddddddddddddddddddKKKK#
+#dddrddddddddddddddddKKKKKK#
+#ddddrrrrrrrrrrrrrrrrKKKKKK#
+.#ddddddddddddddddKKKKKKKK#
+..########################`]
     ]
   };
   const cached = new Map(), html = new Map();
@@ -3371,7 +4215,66 @@ function warehouseView(canvas){
  let t=0,chosen='',actionEnd=0,latest=-1,leaveAt=null,owner=0,shipments=[],nextCrate=0;
  const round=Math.round,xy=(u,v,h=0)=>[round(OX+u-v),round(OY+(u+v)/2-h)];
  const ink='#352338',wood='#774037',highlight='#ffecae',q='#493344';
- let returnSpot=null;
+ let returnSpot=null,showcases=[];
+ // Each warehouse extension adds a pair of illuminated display shelves
+ // beside the purchasing desk. Furniture is static, products follow stock.
+ function displayShelf(p,u,v,level){
+    const {top,box,side,board,teal,dark,line,ao}=engine(p);
+    const w=20,d=9,y=v+d;
+    ao(u,v,w,d);
+    box(u,v,w,d,0,4,dark);
+    box(u,v,w,d,4,32,teal);
+    side(u+1,y,w-2,0,5,30,'#225060');
+    for(const z of [4,20]){
+      side(u+2,y,w-4,0,z+2,11,'#67afa6',null);
+      side(u+2,y,w-4,0,z+2,3,'#c1dcaf',null);
+      line(u+2,y,z+14,u+w-2,y,z+14,'#397477');
+      line(u+2,y,z+2,u+w-2,y,z+2,highlight);
+      side(u,y,w,0,z-1,2,'#ac5432');
+      line(u+1,y,z+1,u+w-1,y,z+1,'#ffbf5c');
+      line(u+w,v+1,z,u+w,y-1,z,'#1e4050');
+      line(u+w,v+1,z+1,u+w,y-1,z+1,'#50968b');
+      for(let i=0;i<2;i++)line(u+2+i,y,z+7,u+6+i,y,z+13,'#a4ddd2')
+    }
+    box(u,v,w,d,36,2,board);
+    top(u+1,v+1,w-2,d-2,38,'#ffd58e',null);
+    line(u+1,v+3,38,u+w-2,v+3,38,'#df995a');
+    line(u+1,v+4,38,u+w-2,v+4,38,highlight);
+    line(u+4,v+6,38,u+9,v+6,38,'#f3ad58');
+    line(u+1,y,37,u+w-1,y,37,highlight);
+    for(const a of [u+1,u+w-1]){
+       line(a,y,3,a,y,36,'#ffba56');
+       for(const z of [4,20,36])p.P(...xy(a,y,z),highlight)
+    }
+    line(u+w,v+1,6,u+w,v+1,35,'#45897f');
+    for(let k=0;k<3;k++)line(u+w,v+3,29-k*2,u+w,y-3,29-k*2,'#253d4e');
+    const [x,bottom]=xy(u+w/2,y);
+    showcases.push({x,bottom,level,pending:[],shine:[]});
+ }
+ function drawDisplays(p,s){
+   for(const {level,x,bottom,pending,shine} of showcases){
+     for(let row=0;row<2;row++){
+       const i=6+2*(level-1)+row,y=bottom-4-row*16;
+       const selling=s.active[i],listed=s.listed?.[i];
+       if(selling&&pending[row])shine[row]=t+1.25;
+       pending[row]=listed&&!selling&&s.incoming.some(o=>o.i===i&&o.launch);
+       if(selling&&s.stock[i]>0){
+         p.B(x-3,y,7,2,'#fff9ba');
+         p.E(x,y-3,6,1,'#5841446d');
+         p.image(itemSprite(sector,i),x-9,y-18,18,18);
+         if(shine[row]>t)p.star(x+(t%0.6<.3?7:-7),y-14+round(Math.sin(t*6)*3))
+       }else if(!listed){
+         p.brick(x-4,y-13,9,9,'#ffdf82','#704335','#fff6c7');
+         p.B(x-2,y-9,5,1,'#804032');p.B(x,y-11,1,5,'#804032')
+       }else if(pending[row]){
+         p.brick(x-5,y-13,11,9,'#e9883e','#5a3035','#ffbc60');
+         p.B(x-1,y-12,3,4,highlight);p.B(x+1,y-7,3,2,'#fff6c7')
+       }else if(selling){
+         p.B(x-3,y,7,2,'#f4564d')
+       }
+     }
+   }
+ }
  const compactYard=()=>innerWidth<580&&innerHeight-innerWidth<332?innerWidth+'x'+innerHeight:'';
  // The return hatch sits just beyond the lantern, on the grass by the road.
  // The platform stays fixed when the manual hatch gets an automatic scanner.
@@ -3661,7 +4564,7 @@ function warehouseView(canvas){
    const p=painter(base,3821,true),f=painter(foreground,775,true);
    const {B,L,P,E,brick,r,rand,choose,poly,tree,bush,pine,greens,flower}=p;
    const {top,box,side,shape,board,teal,dark,line,crate,plant,desk,pc,rug,shelf,shutter,studio,office,wall,beltSection,ao}=engine(p);
-   actors=[];belt=[];shipments=[];latest=s.shipped;leaveAt=null;
+   actors=[];belt=[];showcases=[];shipments=[];latest=s.shipped;leaveAt=null;
    B(0,0,W,H,'#96c657');
    for(let i=0;i<1860;i++){
       const x=r(0,W),y=r(0,H);
@@ -3755,10 +4658,9 @@ function warehouseView(canvas){
    let [x,y]=xy(packA+1,packB+7,13);B(x-3,y-3,6,4,'#fff1be');B(x-2,y-2,3,1,'#836d6c');
    if(stage>=1){
       for(let j=0;j<stage;j++){
-         const i=n-21-j*26;
-         if(i<98)continue;
-         desk(i-9,n-32,22,12);pc(i,n-32,13);crate(i+6,n-30,13,6,7,5,j%2);
-         plant(i+15,n-22)
+         const i=n-19-j*22;
+         desk(i-9,n-38,22,12);pc(i,n-38,13);crate(i+6,n-36,13,6,7,5,j%2);
+         if(j===0)plant(i+15,n-28)
       }
    }
    // Studio and office at the far wall.
@@ -3769,15 +4671,11 @@ function warehouseView(canvas){
    box(9,n-23,19,14,0,3,board);
    for(let i=0;i<2;i++){crate(10+i*9,n-22,3,8,11,8,0);if(i===0)crate(10,n-22,11,9,11,8,1)}
    desk(buyU-5,buyV-8,23,13);pc(buyU+1,buyV-8,13);crate(buyU+10,buyV-6,13,7,9,5,1);
-   for(let j=0;j<stage;j++){
-      const u=64+j*21,v=n-19;
-      box(u,v,17,13,0,2,board);
-      crate(u,v,2,8,11,7,1);crate(u+9,v,2,8,11,9,0);crate(u+6,v+1,11,9,10,7,2)
-   }
    if(s.upgrades[4])for(let i=0;i<3;i++){
       const u=19+i*18,v=n-46;
       box(u,v,13,11,0,5,teal);crate(u+1,v+1,5,10,9,8,i%2)
    }
+   for(let j=0;j<stage;j++)displayShelf(p,62+j*20,n-17,j+1);
    plant(6,n-6);plant(n-6,n-6);
    for(let k=0;k<2;k++){
       const u=78+k*16,v=n+6;
@@ -3845,6 +4743,10 @@ function warehouseView(canvas){
       const dx=x*bufW/width-ox-returnSpot.x,dy=y*bufH/height-oy-returnSpot.y;
       if(dx>=-24&&dx<=28&&dy>=-38&&dy<=12)return 'warehouse returns'
     }
+    for(const shelf of showcases){
+      const dx=x*bufW/width-ox-shelf.x,dy=y*bufH/height-oy-shelf.bottom;
+      if(Math.abs(dx)<=10&&dy>=dx*.5-44&&dy<=dx*.5+2)return 'catalog '+shelf.level
+    }
     let ans=null,dist=45;
     for(const [key,[a,b]]of Object.entries(positions())){
       const d=Math.hypot(a-x,b+scale*14-y);if(d<dist){dist=d;ans=key}
@@ -3899,9 +4801,10 @@ function warehouseView(canvas){
              let y=round((t*9)%21);p.sprite(['.r.r.','rrrrr','.rrr.','..r..'],{r:'#ff486a'},m.x+12+round(Math.sin(t*2)*3),m.y-21-y)
           }
         }
-        image(itemSprite(sector,s.featured),m.x-19,m.y-25,14,14)
+        if(s.active[s.featured])image(itemSprite(sector,s.featured),m.x-19,m.y-25,14,14)
       }
     }
+    drawDisplays(p,s);
     const xtra=stage*22,pickV=65+xtra*.45,packA=76,packB=77+xtra*.47;
     if(latest!==s.shipped&&s.shipped>0){
        if(t>=nextCrate||chosen==='pack'){
@@ -3942,7 +4845,7 @@ function warehouseView(canvas){
        person('pick',j,u,v,dir,action)
     }
     const desks=[[77,packB+19,'ne']];
-    if(stage>0)for(let j=0;j<stage;j++)desks.push([size-20-j*26,size-14,'ne']);
+    if(stage>0)for(let j=0;j<stage;j++)desks.push([size-18-j*22,size-22,'ne']);
     desks.push([97,packB-5,'sw'],[64,packB-7,'se']);
     for(let j=0;j<Math.min(desks.length,s.staff[1]);j++){
       const [u,v,dir]=desks[j];
@@ -4071,7 +4974,8 @@ function startScreen(){
 function updateChoice(){
  for(const el of lobby.querySelectorAll('.sector'))el.setAttribute('aria-pressed',el.classList.contains(selected));
  const old=stored[selected]?.data,info=Sim.sectors[selected];
- const margin=Math.round(100*(1-sum(info.products.map(p=>p.cost*p.share))/sum(info.products.map(p=>p.price*p.share))));
+ const base=info.products.filter(p=>p.level===0);
+ const margin=Math.round(100*(1-sum(base.map(p=>p.cost*p.share))/sum(base.map(p=>p.price*p.share))));
  const desc={electronics:'Mange ordrer. Lite å gå på per salg.',beauty:'Få returer. Pass på annonsekostnaden.',clothing:'Store kjøp. Mange pakker i retur.'};
  $('description').innerHTML=`<div>${desc[selected]}</div><strong>${margin} % bruttomargin <i>·</i> ${Math.round(info.returnRate*100)} % retur</strong>`;
  $('start').innerHTML=`${old?'Fortsett':'Start butikk'} ${icon('arrow',24)}`;
@@ -4178,6 +5082,7 @@ function prompt(q){
  if(!s.staff[2]&&s.warehouse>=1&&!s.liveSold)return ['Marked','Gå live på TikTok','','ads live'];
  const poor=products.findIndex((p,i)=>s.active[i]&&Sim.sku(s,i).reviewCount>=3&&Sim.sku(s,i).rating<3.2);
  if(poor>=0)return ['Omtaler','Vurder '+products[poor].name.toLowerCase(),'','sku '+poor];
+ if(s.warehouse&&pairs[s.warehouse].every(i=>!s.listed[i]))return ['Innkjøp','Utvid sortimentet','','catalog '+s.warehouse];
  if(s.warehouse<4)return ['Vekstplan',routeHint().title,'','ops path'];
  return ['Dagens drift',num(s.today.orders)+' ordrer i dag',num(s.today.lost)+' tapte salg · '+kr(s.today.profit)+' i resultat.','finance']
 }
@@ -4244,7 +5149,7 @@ const subpages={
 
 function open(key,sub){
  toast.className='';
- inspectSku=clearSku=reviewFilter=-1;chosenLevel=s.warehouse;
+ catalogLevel=0;inspectSku=clearSku=reviewFilter=-1;chosenLevel=s.warehouse;
  tab=key;section=sub||Object.keys(subpages[tab]||{})[0]||'';confirming=false;
  $('shade').hidden=panel.hidden=false;
  const title=tabs.find(t=>t[0]===key)?.[1]||(key==='help'?'Slik spiller du':'Innstillinger');
@@ -4257,7 +5162,7 @@ function open(key,sub){
 function close(){tab=section='';panel.hidden=$('shade').hidden=true;panel.innerHTML='';nav.querySelectorAll('.active').forEach(el=>el.classList.remove('active'));hud()}
 
 let qty=products.map(()=>5),autoDraft={},target=null,feature=s.featured;
-const prodIcons=['flask','band','headphones','cream','phone','lamp'];
+const prodIcons=products.map((p,i)=>'sku'+i);
 const portraits={};
 for(let name of ['pick','pack','host']){
  const c=pixels(22,22);
@@ -4294,7 +5199,7 @@ const score=r=>r?Number(r).toFixed(1).replace('.',','):'–';
 const sign=v=>(v>0?'+':'')+v;
 const impact=q=>sign(Math.round((q.organicFactor-1)*100))+' %';
 const signColor=v=>v<0?'bad':v>0?'good':'';
-let chosenLevel=0,inspectSku=-1,reviewFilter=-1,clearSku=-1,nextOpinion=0;
+let catalogLevel=0,chosenLevel=0,inspectSku=-1,reviewFilter=-1,clearSku=-1,nextOpinion=0;
 // Quantities and campaign settings are operated directly from the screen.
 function stepper(type,i,label,value,min=0,max=Infinity){
  const side=dir=>{
@@ -4322,7 +5227,7 @@ function stepValue(kind,i,dir,repeats=0){
    const change=(repeats<7?1:repeats<15?5:repeats<25?25:100)*dir;
    if(kind==='target')target=clamp(totalTarget()+change,0,limit);
    if(kind==='auto')autoDraft[i]=clamp((autoDraft[i]??s.auto[i])+change,0,limit);
-   if(kind==='buy')qty[i]=clamp(qty[i]+change,1,limit)
+   if(kind==='buy'||kind==='launch')qty[i]=clamp(qty[i]+change,1,limit)
  }
  if(!repeats)tone(dir>0?672:470,.064,0,.014);
  refresh()
@@ -4343,6 +5248,7 @@ function tasks(n){
    add('Send første pakke','Plukk varen og pakk den ved bordet.',s.shipped>0,'warehouse flow','Til lageret');
    for(let j=0;j<2;j++)add('Ansett en '+roles[j].name.toLowerCase(),(j?'Sender 24':'Plukker 26')+' ordrer om dagen.',!!s.staff[j],'ops staff','Ansett',roles[j].fee)
  }
+ if(n>0)add('Utvid sortimentet','Bestill en av de to nye varene.',pairs[n].some(i=>s.listed[i]),'catalog '+n,'Se varer');
  for(let i of kits[n]){
     const u=upgrades[i];
     add(u.name,u.desc,s.upgrades[i],'upgrade '+i,'Kjøp',u.cost);
@@ -4373,6 +5279,7 @@ function pathPage(q){
  ${buildingMap(n)}
  <div class="row chapter"><div><div class="small">${status}</div><h2>${w.name}</h2></div><div class="small">${num(w.capacity)} plasser<br>${w.staff} ansatte</div></div>
  ${!built?`<div class="movequote">${line('Leie per dag',kr(w.rent))}${n===s.warehouse+1?action('rent',n,undefined,'Flytt hit · '+kr(w.fee),'wide'):button('chapter '+(n-1),icon('lock',16)+' Se '+warehouses[n-1].name,'wide')}</div>`:''}
+ ${n?rangeLink(n):s.warehouse===0?rangeLink():''}
  <div class="trail-label">${built?'Anbefalt rekkefølge':'Dette kan du gjøre her'}</div>
  <div class="trail">${route.map((t,i)=>{
    const next=t===first&&built,ok=t.done;
@@ -4389,7 +5296,7 @@ function leasing(q){
  return `<div class="summary">${icon('warehouse')}<b>${warehouses[s.warehouse].name}</b><span class="push">${kr(s.cash)} på konto</span></div>`+
  warehouses.map((w,i)=>{
   const next=i===s.warehouse+1;
-  return `<div class="entry building ${next?'next':''}">${estateArt(i)}<div><h3>${i+1}. ${w.name}</h3><div class="small">${num(w.capacity)} plasser · ${w.staff} ansatte<br>${kr(w.rent)} i leie per dag</div></div>
+  return `<div class="entry building ${next?'next':''}">${estateArt(i)}<div><h3>${i+1}. ${w.name}</h3><div class="small">${num(w.capacity)} plasser · ${w.staff} ansatte<br>${kr(w.rent)} i leie per dag${i?'<br>+ '+shelfNames(i):''}</div></div>
   <div class="row spread">${i===s.warehouse?'<strong class="good">Her er du</strong>':i<s.warehouse?'<span class="small">Tidligere lokale</span>':next?action('rent',i,undefined,'Flytt · '+kr(w.fee)):`<span class="small">Etter ${warehouses[i-1].name}</span>`}${button('viewPath '+i,'Se nivå','tiny')}</div></div>`
  }).join('')+`<div class="note">Flytting er permanent. Du tar med varer, ansatte og utstyr. Den nye dagsleien erstatter den gamle.</div>`
 }
@@ -4455,8 +5362,8 @@ function skuDetail(q,i){
  const qtySent=Math.max(0,m.sent-(m.legacySent||0));
  const liquidation=qtySent*m.unit-m.returnLoss-m.contribution;
  const sent=qtySent,rate=sent?pct(100*m.returns/sent):'–';
- const totalShare=sum(products.map((x,j)=>s.active[j]?x.share:0));
- const removal=Math.round(100*(Math.pow((totalShare-p.share)/totalShare,.25)-1));
+ const totalShare=q.share;
+ const removal=s.active[i]?100*(1-Sim.rangeFactor(totalShare-p.share)/q.rangeFactor):0;
  return `<div class="row spread mb">${button('rangeHome','Alle varer','tiny')}<span class="pill ${s.active[i]?'good':'bad'}">${s.active[i]?'I salg':'På pause'}</span></div>
  <div class="card skuhead"><div class="row"><div class="productcell">${art(i)}</div><div><h2>${p.name}</h2>${stars(m.rating,18)}<div class="small">${m.reviewCount?score(m.rating)+' · '+num(m.reviewCount)+' omtaler':'Ingen omtaler ennå'}</div></div></div>
  ${line('Pris − varekost − frakt',kr(p.price)+' − '+num(p.cost)+' − '+num(Sim.freight))}
@@ -4468,21 +5375,106 @@ function skuDetail(q,i){
  <div class="small">Før annonser og faste kostnader. Tapet synker når du legger varer tilbake på lager.${m.legacySent?' Tallene gjelder fra oppdateringen.':''}</div></div>
  <div class="card mt"><div class="row spread"><h3>${num(s.stock[i])} på lager</h3><span class="small">${reach} % rekkevidde</span></div>
  ${alternative?line('Stjerner med / uten varen',score(q.rating)+' / '+score(alternative),alternative>q.rating+.04?'amber':''):''}
- <p>${p.quality<3.5?'Varen har høy risiko for kvalitetsklager. ':''}${s.active[i]&&totalShare>p.share?'Tar du den ut, synker rekkevidden med ca. '+Math.abs(removal)+' %. De siste 80 omtalene teller fortsatt.':'Et bredere sortiment når flere kunder.'}</p>
+ <p>${p.quality<3.5?'Varen har høy risiko for kvalitetsklager. ':''}${s.active[i]&&totalShare>p.share?'Tar du den ut, synker rekkevidden med ca. '+pct(removal)+'. De siste 80 omtalene teller fortsatt.':'Et bredere sortiment når flere kunder.'}</p>
+ ${s.active[i]?`<div class="row restock-links">${button('reorder '+i,'Bestill flere','tiny')}${button('replenish '+i,'Velg påfyll','tiny')}</div>`:''}
  ${skuControls(i)}</div>
  <div class="row spread feedtitle"><h3>Kundene sier</h3>${button('reviewsFor '+i,'Vis omtaler','tiny')}</div>${reviews.length?reviews.slice(0,3).map(reviewLine).join(''):'<div class="note">Ingen ferske anmeldelser av denne varen.</div>'}`
 }
+// Each warehouse unlocks a pair. Buying the first shipment is always optional.
+const pairs=warehouses.map((w,level)=>products.flatMap((p,i)=>p.level===level?[i]:[]));
+const firstOrder=i=>s.incoming.find(o=>o.i===i&&o.launch);
+const shelfArt=level=>`<span class="pair-art">${pairs[level].map(i=>`<span>${art(i)}</span>`).join('')}</span>`;
+const shelfNames=level=>pairs[level].map(i=>products[i].name).join(' og ');
+function nextShelf(){
+ const ready=products.filter((p,i)=>p.level<=s.warehouse&&!s.listed[i]);
+ const onWay=s.incoming.find(o=>o.launch);
+ const level=onWay?products[onWay.i].level:ready.at(-1)?.level||Math.min(warehouses.length-1,s.warehouse+1);
+ let label='Alle varer tatt inn';
+ if(onWay)label='Første levering på vei';
+ else if(ready.length)label=ready.length===1?'Én ny vare tilgjengelig':ready.length+' nye varer tilgjengelig';
+ else if(level>s.warehouse)label='To nye i '+warehouses[level].name;
+ return {level,label,complete:!onWay&&!ready.length&&level===s.warehouse}
+}
+function rangeLink(level=0){
+ const next=nextShelf(),n=level||next.level;
+ const title=level?(level>s.warehouse?'Låses opp her':'Nye varer på nivå '+(level+1)):next.complete?'Varekatalog':'Utvid sortimentet';
+ return `<button class="range-link" data-do="catalog ${n}">
+ ${shelfArt(n)}<span><strong>${title}</strong><span class="small">${level?shelfNames(n):next.label}</span></span>${icon('chevron',18)}</button>`
+}
+function offer(q,i){
+ const p=products[i],m=Sim.sku(s,i),pending=firstOrder(i),count=qty[i],locked=s.warehouse<p.level;
+ // Compare against the range that will be in stock when this shipment arrives.
+ const booked=q.share+sum(s.incoming.filter(o=>o.launch).map(o=>products[o.i].share));
+ const estimate=Sim.rangeFactor(booked+p.share)/Sim.rangeFactor(booked)-1;
+ const risk=p.quality<3.5;
+ let controls='';
+ if(!locked){
+   if(pending){
+     controls=`<div class="transit">${icon('truck',25)}${num(pending.qty)} på vei</div>
+     ${paused?button('toggle',icon('play',15)+' Fortsett','wide primary'):progress(1-pending.left/Sim.lead)}<div class="small">I salg om ${Math.ceil(pending.left)} s</div>`
+   }else if(s.listed[i]){
+     controls=`<strong class="${s.active[i]?'good':'amber'}">${s.active[i]?'I salg':'På pause'}</strong>
+       <div class="small">${num(s.stock[i])} på lager</div>${button('sku '+i,'Se vare'+icon('chevron',15),'wide')}`
+   }else{
+     const r=check(s,'launch',i,count);
+     controls=stepper('launch',i,'første bestilling av '+p.name,count,1,warehouses[s.warehouse].capacity)+
+      action('launch',i,count,'Kjøp · '+kr(count*p.cost),'wide'+(count*p.cost>=100000?' large-total':''))+
+      (r.ok?'':`<span class="small bad">${q.free<count?num(q.free)+(q.free===1?' ledig plass':' ledige plasser'):'Mangler '+kr(Math.ceil(count*p.cost-s.cash))}</span>`)
+   }
+ }
+ return `<article class="offer ${risk?'risky':''}">
+   <div class="window"><div class="showpiece">${art(i)}</div></div>
+   <h3>${p.name}</h3>
+   <div class="terms">
+    <div><span>Inn</span><strong>${kr(p.cost)}</strong></div>
+    <div><span>Ut</span><strong>${kr(p.price)}</strong></div>
+   </div>
+   <div class="prospect">
+    <strong class="good">+${kr(m.unit)}</strong><div class="small unit-hint">før retur</div>
+    <div class="small ${risk?'bad':''}">${pct(m.returnRate*100)} retur</div>
+    <div class="small ${risk?'bad':''}">${risk?'Fare for klager':p.quality>=4.5?'Høy kvalitet':'Normal kvalitet'}</div>
+   </div>
+   ${locked?'':`<div class="launch-order">
+   ${!s.listed[i]?`<div class="small">+${pct(estimate*100)} rekkevidde</div>`:''}
+   ${controls}</div>`}
+ </article>`
+}
+function catalogPage(q,n){
+ const w=warehouses[n],locked=n>s.warehouse;
+ let help='Velg antall med − og +. Salget starter ved levering om '+Sim.lead+' spillsekunder. Du velger selv om du vil ha påfyll.';
+ if(pairs[n].every(i=>s.listed[i])){
+   help=pairs[n].some(firstOrder)?'Nye varer legges automatisk ut for salg ved levering. Du velger selv om du vil ha påfyll.':
+      'Begge varene er tatt inn. Trykk på «Se vare» for å bestille flere, velge påfyll eller sette salget på pause og starte det igjen.'
+ }
+ return `<div class="catalog">
+   <div class="row spread shelf-title">${button('rangeHome','Alle varer','tiny')}
+    <div><h2>${w.name}</h2><span class="small">${locked?'Ikke låst opp':num(q.free)+(q.free===1?' ledig plass':' ledige plasser')}</span></div></div>
+   <div class="shelves">${warehouses.slice(1).map((v,j)=>{
+     const l=j+1,done=pairs[l].every(i=>s.listed[i]&&!firstOrder(i));
+     return `<button data-do="catalog ${l}" aria-label="Nivå ${l+1} · ${v.name} · ${shelfNames(l)}" aria-pressed="${l===n}">
+       ${shelfArt(l)}<span>${l>s.warehouse?icon('lock',14):done?icon('check',14):''}Nivå ${l+1}</span></button>`
+   }).join('')}</div>
+   <div class="offers">${pairs[n].map(i=>offer(q,i)).join('')}</div>
+   ${locked?`<div class="unlock-note">${button('viewPath '+n,icon('lock',17)+' Se nivå '+(n+1)+' i vekstplanen','wide')}
+     <p>Flytt til ${w.name} for å kunne kjøpe disse varene. Du velger selv hva du tar inn.</p></div>`:
+     `<div class="order-note">
+     <p>${help}</p></div>`}
+ </div>`
+}
 function assortment(q){
+ if(catalogLevel)return catalogPage(q,catalogLevel);
  if(inspectSku>=0)return skuDetail(q,inspectSku);
  return `<div class="summary">${icon('buy',24)}<b>${s.active.filter(Boolean).length} av ${products.length} i salg</b><span class="push">${pct(q.rangeFactor*100)} rekkevidde</span></div>
- <div class="small">Sammenlign bidrag per salg med returrisiko og omtaler. Trykk på en vare for å se faktisk bidrag og endre utvalget.</div>
+ ${rangeLink()}
+ <div class="small">Trykk på en vare for å se bidrag, lese omtaler eller endre utvalget.</div>
  ${products.map((p,i)=>{
+   if(!s.listed[i]||firstOrder(i))return '';
    const m=Sim.sku(s,i),flag=p.quality<3.5||m.reviewCount>=3&&m.rating<3.5;
    return `<button class="skurow ${s.active[i]?'':'off'}" data-do="sku ${i}"><div class="productcell">${art(i)}</div>
    <div class="skutext"><h3>${p.name}</h3><div class="small">${kr(m.unit)} før retur</div><div class="small ${flag?'bad':''}">${pct(m.returnRate*100)} forventet retur</div></div>
    <div class="skustar">${starIcon(!!m.rating)}${score(m.rating)}<div class="small ${flag?'bad':''}">${s.active[i]?flag?'Risiko':num(m.sent)+' solgt':'Pauset'}</div></div>${icon('chevron',15)}</button>`
  }).join('')}
- <div class="note">Et smalere utvalg reduserer rekkevidden på annonser og i organisk salg. Dårlige omtaler kan koste deg gratis trafikk på tvers av alle varene.</div>`
+ <div class="note">De seks startvarene gir 100 % rekkevidde. Flere aktive varer øker rekkevidden i annonser og organisk salg. Dårlige omtaler kan koste deg gratis trafikk på tvers av alle varene.</div>`
 }
 
 function warehouse(q,w){
@@ -4505,7 +5497,8 @@ function purchasing(q,w){
  if(section==='range')return assortment(q);
  const auto=section==='auto';
  let head=`<div class="summary"><b>${num(q.free)} ledige plasser</b><span>${num(q.stock)} på lager</span><span>${q.inbound} på vei</span><span class="push">Levering om ${Sim.lead} s</span></div>`;
- if(section==='inbound')return head+(s.incoming.map(o=>`<div class="entry">${item(prodIcons[o.i],o.qty+' × '+products[o.i].name,o.auto?'Automatisk innkjøp':'Manuell bestilling',products[o.i].color)}<b>${kr(products[o.i].cost*o.qty)}</b><div class="pill amber">${Math.ceil(o.left)} s igjen</div></div>`).join('')||'<div class="note">Ingen leveranser er på vei akkurat nå.</div>'+button('buy order','Bestill varer','primary'));
+ if(section==='inbound')return head+(s.incoming.map(o=>`<div class="entry">${item(prodIcons[o.i],o.qty+' × '+products[o.i].name,o.launch?'Ny i sortimentet':o.auto?'Automatisk innkjøp':'Manuell bestilling',products[o.i].color)}<b>${kr(products[o.i].cost*o.qty)}</b><div class="pill amber">${Math.ceil(o.left)} s igjen</div></div>`).join('')||'<div class="note">Ingen leveranser er på vei akkurat nå.</div>'+button('buy order','Bestill varer','primary'));
+ if(!auto)head+=rangeLink();
  if(auto&&!s.upgrades[0])return head+`<div class="card"><h2>Hold lageret fylt</h2><p>Angi en ønsket beholdning per vare. Når halvparten er solgt, bestiller systemet påfyll. Det tar hensyn til kontosaldo, ledige plasser og varer på vei.</p>${action('upgrade',0,undefined,'Aktiver for '+kr(upgrades[0].cost))}</div>`;
  if(auto)head=`<div class="summary fillhead"><h3>Fordel etter etterspørsel</h3><span class="push small">av ${num(w.capacity)} plasser</span>
  ${stepper('target',0,'samlet innkjøpsmål',totalTarget(),0,w.capacity)}
@@ -4601,6 +5594,7 @@ function guide(){return `<div class="card"><h2>Fra én pakke til 100 millioner</
 <p>Bestill varer i Innkjøp, og ansett én plukker og én pakker i Drift. Når du har ledig kapasitet kan du skaffe flere kunder via annonser eller TikTok Live i Marked.</p>
 <p>Trykk på flagget for å se hva du kan bygge. Under Drift finner du Vekstplan og Utstyr. Du må flytte til større lokaler for å låse opp enkelte oppgraderinger.</p>
 <p>Trykk på stjernen øverst for å lese kundenes anmeldelser. Lang ventetid, returer og dårlig kvalitet trekker ned. Et godt rykte gir mer organisk trafikk. I Innkjøp → Sortiment kan du ta en vare ut av salg eller ta den inn igjen.</p>
+<p>Hver gang du flytter til større lager får du to nye varer å velge mellom. Under <b>Innkjøp → Utvid sortimentet</b> kan du bestille det første partiet. Etter ti spillsekunder er varen i salg. Velg Påfyll for å inkludere den i automatiske innkjøp.</p>
 <p>Åpne Lager → Returer for å vurdere varene som kommer tilbake. Når du har råd, kan du kjøpe en returstasjon i nærlageret.</p>
 <p>En dag tar 60 sekunder. Du kan fortsatt kjøpe varer og sende pakker i pausen. Hold pluss eller minus inne for å justere antall og annonsebudsjett raskt.</p></div>
  <div class="card mt"><h2>Kontroller</h2>${line('Flytt kameraet','Dra med én finger')}${line('Zoom','Klyp med to fingre')}${line('Nullstill kamera','Trykk på siktekorset')}${line('Pause eller fortsett','Trykk ved klokka')}</div>`}
@@ -4647,7 +5641,9 @@ function gameAction(key,i,v,quiet=false){
     if(key==='pick'){tone(920,.08,1160);buzz(8);if(tab)tell(result.msg);else $('activity').animate([{transform:'scale(.965)'},{transform:'scale(1)'}],{duration:170})}
     else shipped(parcel,true)
  }else if(!quiet){
-   tell(result.msg);if(key==='live'||key==='rent'||key==='upgrade')chime();else tone(540,.145,850);
+   if(key!=='launch')tell(key==='rent'?warehouses[i].name+' åpnet! Se '+shelfNames(i)+' i Innkjøp.':result.msg);
+   if(key==='launch'){qty[i]=5;buzz(12);tone(622,.15,832,.025)}
+   else if(key==='live'||key==='rent'||key==='upgrade')chime();else tone(540,.145,850);
    if(key==='live'||key==='rent')close();
  }
  save();world.draw(s,0);place();hud();
@@ -4681,9 +5677,20 @@ function run(cmd){
    if(tab!=='ops'||section!=='path')open('ops','path');
    chosenLevel=i;refresh();$('body').scrollTop=0;tone(464+60*i,.121,0,.018);return
  }
+ if(k==='reorder'||k==='replenish'){
+   const auto=k==='replenish';
+   open('buy',auto?'auto':'order');
+   $((auto?'auto':'buy')+i)?.closest('.purchase-row')?.scrollIntoView({block:'center'});
+   return
+ }
+ if(k==='catalog'){
+   if(tab!=='buy'||section!=='range')open('buy','range');
+   catalogLevel=i||nextShelf().level;inspectSku=clearSku=-1;
+   refresh();$('body').scrollTop=0;tone(454+catalogLevel*85,.09,0,.016);return
+ }
  if(k==='sku'||k==='rangeHome'){
    if(tab!=='buy'||section!=='range')open('buy','range');
-   inspectSku=k==='sku'?i:-1;clearSku=-1;refresh();$('body').scrollTop=0;return
+   catalogLevel=0;inspectSku=k==='sku'?i:-1;clearSku=-1;refresh();$('body').scrollTop=0;return
  }
  if(k==='reviewsFor'||k==='allReviews'){
    $('reward').hidden=true;
@@ -4753,7 +5760,11 @@ map.addEventListener('pointermove',e=>{
 map.addEventListener('pointercancel',e=>{fingers.delete(e.pointerId);drag=null});
 map.addEventListener('pointerup',e=>{
  fingers.delete(e.pointerId);if(!drag||drag.id!==e.pointerId)return;
- if(!drag.moved&&!drag.right){const name=world.hit(e.clientX,e.clientY);if(name)run(name)}
+ if(!drag.moved&&!drag.right){const name=world.hit(e.clientX,e.clientY);if(name){
+   // Touch browsers may dispatch a second click on the newly opened panel.
+   if(e.pointerType!=='mouse')suppressClick=Date.now()+480;
+   run(name)
+ }}
  drag=null
 });
 map.addEventListener('wheel',e=>{if(!world||e.ctrlKey)return;e.preventDefault();world.magnify(Math.exp(-clamp(e.deltaY,-160,160)*.0017),e.clientX,e.clientY);world.draw(s,0);place()},{passive:false});
@@ -4775,6 +5786,7 @@ function frame(now){
  const old=s.goal,day=s.day,wasLive=s.live,prev=s.shipped,returns=s.returns,first=s.nextOrder,pre=s.packQueue[0],ret=s.pendingReturns[0];
  const running=started&&!paused&&!document.hidden;
  const lastN=s.reviewCount;
+ const arriving=running?s.incoming.filter(o=>o.launch&&o.left<=dt+.11):[];
  if(running)Sim.tick(s,dt);
  if(prev<s.shipped){
    for(let i=0;i<s.sold.length;i++)for(let j=0;j<s.sold[i]-soldSnapshot[i];j++)soldBatch.push({i});
@@ -4802,6 +5814,17 @@ function frame(now){
       notice(stars(r.stars,16)+' '+esc(r.name),esc(r.text),r.i,'opinion',2450);
       nextOpinion=now+12500;recentSignal=now+2300;lastCheers=now+2400
     }
+ }
+ const debut=arriving.filter(o=>s.active[o.i]);
+ if(debut.length){
+    const names=debut.map(o=>products[o.i].name).join(' og ');
+    if(tab){
+      const visible=tab==='buy'&&section==='range'&&debut.every(o=>products[o.i].level===catalogLevel);
+      if(!visible)tell(names+' er nå i salg!')
+    }
+    else notice(names+' er nå i salg!','Velg påfyll i Innkjøp',debut[0].i,'arrival',2600);
+    chime();buzz(16);recentSignal=now+2600;lastCheers=now+2500;nextOpinion=now+2500;
+    save();hud()
  }
  if(!paused&&!document.hidden){drawWait+=dt;if(drawWait>=(tab?.16:.041)){world.draw(s,drawWait,true);drawWait=0}}
  if(now>=next){hud();next=now+196}
