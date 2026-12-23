@@ -422,6 +422,31 @@ h3{font-size:22px}
  .prospect .small:nth-child(3){margin-top:2px}
 }
 
+/* The same two wooden tabs are available before and after opening a shop. */
+.languages{display:flex;flex:none;background:#6f3727;border:3px solid #442432;box-shadow:0 3px #5d3027,0 5px #41273844;gap:2px}
+.languages button{width:98px;min-height:41px;gap:4px;font:22px/1 var(--title);background:#f5ac4d;color:#512532;box-shadow:inset 0 3px #ffe487,inset 3px 0 #faca63,inset -3px -4px #b85d2d;padding:0 3px 2px}
+.languages [aria-pressed=true]{background:#ffedaf;box-shadow:inset 0 3px #df974b,inset 3px 0 #f5c877,inset -3px -3px #fff7ca}
+.choose .languages{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 17px)}
+.setting-lang{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;border-bottom:2px dotted var(--line);padding-bottom:13px;margin-bottom:10px}
+.setting-lang .languages button{width:90px}
+html[lang=en] .tabs button{min-width:0;font-size:clamp(15px,4.45vw,21px)}
+html[lang=en] .tabs button:first-child{flex:1.17}
+html[lang=en] .tabs button:nth-child(3){flex:1.13}
+html[lang=en] .tabs button:nth-child(4){flex:.78}
+html[lang=en] .choose h2{font-size:clamp(26px,7.6vw,42px);gap:11px}
+@media(max-width:370px){
+ .setting-lang .languages button{width:77px;font-size:20px}
+ .setting-lang h2{font-size:21px}
+ html[lang=en] .sub button{font-size:17px}
+ html[lang=en] .jobinfo b{font-size:19px}
+ html[lang=en] .jobinfo small{font-size:11px}
+}
+@media(max-height:705px),(max-width:355px){
+ .choose .languages{bottom:calc(100% + 13px)}
+ .languages button{min-height:39px;font-size:20px;width:88px}
+}
+@media(max-height:520px){.launch{gap:58px}}
+
 </style>
 </head>
 <body class="welcome">
@@ -1360,6 +1385,380 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   globalThis.Sim = { products, warehouses, channels, roles, upgrades, goals, sectors, useSector, getProducts,
     dayLength, lead, duration, freight, adCap, returnFee, returnDelay, returnWindow, remaining, sku, migrate,
     adOrders, rangeFactor, create, stats, check, act, tick };
+})();
+
+;
+// English presentation for the simulation's canonical strings. Keep saved
+// reviews, log entries, order sources and the deterministic engine untouched.
+(() => {
+  "use strict";
+  const products = {
+    electronics:["Headphones","Charging cable","Power bank","Phone case","Earbuds","Speaker",
+      "Wireless mouse","Keyboard","Controller","Smartwatch","Webcam","Camera","Mini drone","VR headset"],
+    beauty:["Glow serum","Volume shampoo","Day cream","Lip gloss","Mascara","Eau de parfum",
+      "Nail polish","Makeup brush","Sunscreen","Eye palette","Hair oil","Face mask","Hair dryer","Gift set"],
+    clothing:["Hoodie","T-shirt","Jeans","Cap","Joggers","Jacket",
+      "Socks","Beanie","Sneakers","Shirt","Dress","Backpack","Coat","Leather bag"]
+  };
+  const warehouses = ["Garage","Local Depot","Warehouse","Logistics Hub","Central Depot"];
+  const roles = ["Picker","Packer","Live host"];
+  const upgrades = [
+    {name:"Auto-restock",desc:"Set a target for each product. When stock drops to half, we order enough to reach the target."},
+    {name:"Handheld scanners",desc:"Each picker handles 40 orders a day. Pick two orders at a time yourself."},
+    {name:"Packing machine",desc:"Each packer handles 40 orders a day. Pack two orders at a time yourself."},
+    {name:"Loyalty club",desc:"Raise repeat purchases from 10% to 45%. Returned items generate no repeat orders."},
+    {name:"Warehouse robots",desc:"Triple each picker’s capacity."},
+    {name:"Sorting system",desc:"Triple each packer’s capacity."},
+    {name:"Returns station",desc:"Automatically restock items you can resell and discard damaged ones."}
+  ];
+  const phrases = new Map([
+    ["Elektronikk","Electronics"],
+    ["Skjønnhet","Beauty"],
+    ["Klær","Clothing"],
+    ["Direkte","Direct"],
+    ["Ukjent bransje.","Unknown sector."],
+    ["Tre ordrer venter. Plukk og pakk dem for å få betalt.","Three orders are waiting. Pick and pack them to get paid."],
+    ["Velg en vare.","Choose a product."],
+    ["Første levering er på vei.","The first delivery is on its way."],
+    ["Varen finnes allerede i sortimentet.","This product is already in your range."],
+    ["Ta inn varen i sortimentet først.","Add this product to your range first."],
+    ["Aktiver varen i sortimentet først.","Resume sales in Product range first."],
+    ["Velg en rolle.","Choose a role."],
+    ["Kjøp Automatisk innkjøp først.","Buy Auto-restock first."],
+    ["Vent til direktesendingen er over.","Wait for the live stream to end."],
+    ["Butikken må ha minst én aktiv vare.","Keep at least one product on sale."],
+    ["Ta varen ut av salg før du selger restlageret.","Pause sales before clearing out this stock."],
+    ["Ingen varer å selge fra restlageret.","No stock left to clear."],
+    ["Returen er allerede behandlet.","This return has already been processed."],
+    ["Varen er skadet og kan ikke selges.","This item is too damaged to resell."],
+    ["Frigjør plass på lageret først.","Make room in the warehouse first."],
+    ["Ingen returer venter.","No pending returns."],
+    ["Frigjør plass eller aktiver varene først.","Make room or resume sales of these products first."],
+    ["Velg et helt antall over null.","Choose a whole number greater than zero."],
+    ["Velg et helt antall. 0 slår av innkjøp.","Choose a whole number. Set it to 0 to stop restocking."],
+    ["Velg et mål innenfor lagerkapasiteten.","Choose a target that fits in your warehouse."],
+    ["Automatisk innkjøp er slått av.","Auto-restock is off."],
+    ["Innkjøpsmål fordelt etter etterspørsel.","Restock targets set by demand."],
+    ["Velg et lager.","Choose a warehouse."],
+    ["Velg et større lager.","Choose a larger warehouse."],
+    ["Du har allerede en live-vert.","You already have a live host."],
+    ["Ingen ledige stillinger. Lei et større lager.","No room for more staff. Rent a larger warehouse."],
+    ["Ingen ansatte i denne rollen.","Nobody is working in this role."],
+    ["Vent til sendingen er ferdig.","Wait for the live stream to end."],
+    ["Velg en annonsekanal.","Choose an ad channel."],
+    ["Send flere ordrer for å finansiere annonser.","Ship more orders to pay for ads."],
+    ["Ansett en live-vert først.","Hire a live host first."],
+    ["Du er allerede på lufta.","You’re already live."],
+    ["Fyll opp denne varen først.","Restock this product first."],
+    ["Velg en oppgradering.","Choose an upgrade."],
+    ["Allerede installert.","Already installed."],
+    ["Ingen ordrer å plukke.","No orders to pick."],
+    ["Plukk en ordre først.","Pick an order first."],
+    ["Ingen ordrer å pakke.","No orders to pack."],
+    ["Ukjent handling.","Unknown action."],
+    ["Annonsene er satt på pause fordi kontoen er tom.","Ads paused. Your account is out of funds."],
+    ["Returfristen gikk ut. Ubehandlede varer ble kassert.","Time ran out. Unprocessed returns were discarded."]
+  ]);
+
+  // Resolve exact names and fixed messages once. Using the same sequence as
+  // the engine also handles log entries saved before the current session.
+  const names = new Map();
+  for (const [sector,labels] of Object.entries(products)) {
+    Sim.sectors[sector].products.forEach(({name},i) => {
+      const label = labels[i];
+      names.set(name,label);
+      phrases.set(name,label);
+      phrases.set(`${name} er tatt ut av salg. Åpne ordrer leveres.`,`Sales paused for ${label}. Open orders will still ship.`);
+      phrases.set(`${name} er tilbake i salg.`,`Sales resumed for ${label}.`);
+      phrases.set(`${name} er tilbake på lager.`,`Restocked · ${label}`);
+      phrases.set(`${name} bestilles nå manuelt.`,`Manual restocking · ${label}`);
+      const lower = label==="VR headset" ? label : label.toLowerCase().replace("t-shirt","T-shirt");
+      phrases.set(`Jeg måtte vente altfor lenge på ${name.toLowerCase()}.`,`I waited way too long for my ${lower}.`);
+    });
+  }
+  Sim.warehouses.forEach(({name},i) => {
+    phrases.set(name,warehouses[i]);
+    phrases.set(`Krever ${name} eller større.`,`Requires ${warehouses[i]} or larger.`);
+    phrases.set(`Lei ${name} først.`,`Rent the ${warehouses[i]} first.`);
+    phrases.set(`Flyttet til ${name}. Alle varene er med.`,`Moved to the ${warehouses[i]} with all your stock.`);
+  });
+  Sim.roles.forEach(({name},i) => {
+    phrases.set(name,roles[i]);
+    phrases.set(`${name} er ansatt.`,`${roles[i]} hired.`);
+    phrases.set(`${name} har sluttet.`,`${roles[i]} left the team.`);
+  });
+  Sim.upgrades.forEach(({name,desc},i) => {
+    phrases.set(name,upgrades[i].name);
+    phrases.set(desc,upgrades[i].desc);
+    phrases.set(`${name} er på plass.`,`Installed · ${upgrades[i].name}`);
+  });
+  for (const {name} of Sim.channels) phrases.set(`${name} er satt på pause.`,`${name} paused.`);
+
+  // Customer comments and return reasons. Some entries have multiple sentences.
+  const comments = new Map([
+    // Electronics
+    ["Endelig øreputer som sitter godt over brillene!","Finally, ear cushions that fit over my glasses!"],
+    ["God lyd på bussen.","Sounds good on the bus."],
+    ["Øreputene ble for små","The ear cushions were too small"],
+    ["Ingen lyd på venstre side","No sound on the left side"],
+    ["Kontakten sitter stødig, selv i bilen.","The plug stays put, even in the car."],
+    ["Passe lang til skrivebordet.","Just the right length for my desk."],
+    ["Trengte en annen kontakt","I needed a different plug"],
+    ["Brudd ved kontakten","The cable broke near the plug"],
+    ["Holdt mobilen i gang hele hytteturen.","Kept my phone going all weekend at the cabin."],
+    ["Litt tung, men den lader fort.","A little heavy, but it charges fast."],
+    ["For stor til veska","Too big for my bag"],
+    ["Ladeporten er løs","The charging port is loose"],
+    ["Dekselet ligger stødig i hånda.","The case feels secure in my hand."],
+    ["Knappene er lette å bruke.","The buttons are easy to press."],
+    ["Passet ikke telefonen min","It didn’t fit my phone"],
+    ["Sprekk i hjørnet","There’s a crack in the corner"],
+    ["Proppene satt på plass hele løpeturen.","They stayed put my whole run."],
+    ["Enkle å koble til mobilen.","Easy to pair with my phone."],
+    ["Fant ingen puter som passet","None of the ear tips fit"],
+    ["Den ene proppen lader ikke","One earbud won’t charge"],
+    ["Litt skurring når jeg skrur opp lyden.","A little crackle when I turn it up."],
+    ["Bassen overdøver vokalen.","The bass drowns out the vocals."],
+    ["Lyden skurrer på høyt volum","The sound breaks up at high volume"],
+    ["Høyttaleren slår seg av","The speaker shuts itself off"],
+    ["Helt stille klikk. Perfekt på lesesalen!","Silent clicks. Perfect for the library!"],
+    ["Musa ligger fint i hånda.","The mouse fits my hand nicely."],
+    ["Ville ha en mindre mus","I wanted a smaller mouse"],
+    ["Rullehjulet står fast","The scroll wheel is stuck"],
+    ["Nydelig motstand i tastene.","Love the feel of the keys."],
+    ["Litt høy lyd fra mellomromstasten.","The space bar is a little loud."],
+    ["Trengte talltaster på siden","I needed a number pad"],
+    ["Enter-tasten har løsnet","The Enter key came loose"],
+    ["Godt grep selv etter en hel kveld med spilling.","Still comfortable after a whole evening of gaming."],
+    ["Koblet seg til med en gang.","It connected right away."],
+    ["Passet ikke til konsollen min","It didn’t work with my console"],
+    ["Venstre spak henger seg opp","The left thumbstick gets stuck"],
+    ["Fin skjerm, men må lade hver kveld.","Nice screen, but I have to charge it every night."],
+    ["Skrittelleren teller mens jeg sitter stille.","It counts steps while I’m sitting still."],
+    ["Batteriet varer for kort","The battery doesn’t last long enough"],
+    ["Skjermen lyser ikke","The screen won’t turn on"],
+    ["Endelig klart bilde på morgenmøtene.","Finally a clear picture in my morning meetings."],
+    ["Enkel å feste på skjermen.","Easy to clip onto my screen."],
+    ["For vid bildevinkel","The field of view was too wide"],
+    ["Festeklypen er knekt","The mounting clip is broken"],
+    ["Skarpe bilder selv i skumringen!","Sharp photos even at dusk!"],
+    ["Fint lite kamera til turbruk.","Handy little camera for hikes."],
+    ["Trengte mer zoom","I needed more zoom"],
+    ["Lukkerknappen sitter fast","The shutter button is stuck"],
+    ["Artig å fly, men kort tid i lufta.","Fun to fly, but it doesn’t stay up for long."],
+    ["Driver sidelengs selv i vindstille.","It drifts sideways even with no wind."],
+    ["For vanskelig å styre","Too hard to control"],
+    ["Den ene motoren står stille","One motor won’t spin"],
+    ["Glemte helt at jeg sto i stua!","I forgot I was in my living room!"],
+    ["Enkelt å justere stroppene.","The straps are easy to adjust."],
+    ["Brillene ble for tunge","The headset felt too heavy"],
+    ["Mørk flekk i venstre linse","There’s a dark spot on the left lens"],
+    // Beauty
+    ["Serumet trekker fort inn. Bruker det hver morgen!","This serum sinks in fast. I use it every morning!"],
+    ["Liker flasken og den lette konsistensen.","I like the bottle and the light texture."],
+    ["Bestilte feil variant","I ordered the wrong version"],
+    ["Serum har lekket ut av flasken","The serum leaked out of the bottle"],
+    ["Håret fikk skikkelig løft ved røttene.","It gave my roots a real lift."],
+    ["Lett å skylle ut.","Easy to rinse out."],
+    ["Ville ha den uten parfyme","I wanted the fragrance-free version"],
+    ["Korken er sprukket","The cap is cracked"],
+    ["Kremen er lett og sitter fint under sminken.","Light enough to wear under makeup."],
+    ["Fin konsistens og praktisk krukke.","Nice texture and a handy jar."],
+    ["Valgte feil krem","I chose the wrong cream"],
+    ["Forseglingen er brutt","The seal is broken"],
+    ["Fin glans som holder gjennom kaffepausen.","Still glossy after my coffee break."],
+    ["Fargen er litt lysere enn på bildet.","A bit lighter than in the photo."],
+    ["Feil nyanse","Wrong shade"],
+    ["Applikatoren er knekt","The applicator is broken"],
+    ["Vippene holder hele dagen uten at det drysser.","My lashes last all day without flaking."],
+    ["Børsten når også de korte vippene.","The brush even reaches my shortest lashes."],
+    ["Bestilte brun i stedet for svart","I ordered brown instead of black"],
+    ["Hylsen er skadet","The tube is damaged"],
+    ["Fin først, men duften forsvinner etter en time.","Nice at first, but the scent fades within an hour."],
+    ["Duften er mye søtere enn beskrevet.","Much sweeter than the description suggested."],
+    ["Ville ha en annen duft","I wanted a different scent"],
+    ["Spraypumpen virker ikke","The spray pump doesn’t work"],
+    ["Dekket helt etter ett strøk!","Full coverage in one coat!"],
+    ["Lakken tørker ganske fort.","The polish dries pretty quickly."],
+    ["Valgte feil farge","I picked the wrong color"],
+    ["Lakk har lekket ut under korken","Polish leaked under the cap"],
+    ["Fløyelsmyk kost som fordeler pudderet jevnt.","So soft, and it spreads the powder evenly."],
+    ["God lengde på skaftet.","The handle is a good length."],
+    ["Ville ha en smalere kost","I wanted a narrower brush"],
+    ["Busten har løsnet fra skaftet","The bristles came loose"],
+    ["Lett å smøre ut, selv over skjeggstubbene.","Easy to spread, even over stubble."],
+    ["Praktisk tube til strandveska.","Handy tube for my beach bag."],
+    ["Bestilte feil faktor","I ordered the wrong SPF"],
+    ["Tuben har sprukket","The tube split"],
+    ["Fine farger, men de drysser ned på kinnene.","Pretty colors, but I get powder all over my cheeks."],
+    ["Skyggene er mye svakere enn på bildet.","The shades look much fainter than in the photo."],
+    ["Paletten er for glitrende","Too much glitter for me"],
+    ["To av skyggene er knust","Two of the shadows are broken"],
+    ["Glans i tuppene uten at håret blir tungt.","My ends look shiny without feeling heavy."],
+    ["Et par dråper holder lenge.","A few drops go a long way."],
+    ["Valgte feil type hårolje","I chose the wrong hair oil"],
+    ["Pumpen lekker","The pump leaks"],
+    ["Sitter godt mens jeg lager frokost!","Stays put while I make breakfast!"],
+    ["Lett å brette ut.","Easy to unfold."],
+    ["Ville ha maske uten duft","I wanted an unscented mask"],
+    ["Posen er revnet","The pouch is torn"],
+    ["Tørker det tykke håret mitt på noen minutter!","Dries my thick hair in minutes!"],
+    ["Litt varm på høyeste trinn.","A bit hot on the highest setting."],
+    ["For stor til reisebruk","Too bulky for travel"],
+    ["Vifta skrangler","The fan rattles"],
+    ["Pen eske, men nesten bare vareprøver.","Pretty box, but it’s mostly samples."],
+    ["Flaskene er mye mindre enn de ser ut.","The bottles are much smaller than they look."],
+    ["For lite innhold i settet","There wasn’t enough in the set"],
+    ["Gaveesken er knust i hjørnet","One corner of the gift box is crushed"],
+    // Clothing
+    ["Myk innside og god plass i hetta!","Soft on the inside with a roomy hood!"],
+    ["Ermene har passe lengde.","The sleeves are just the right length."],
+    ["Genseren ble for stor","The hoodie was too big"],
+    ["Hettebåndet er revet av","The drawstring ripped out"],
+    ["Sitter fint over skuldrene og holder fasongen.","Fits well across the shoulders and keeps its shape."],
+    ["Behagelig stoff til hverdags.","Comfortable fabric for everyday wear."],
+    ["Trengte en størrelse større","I needed a size up"],
+    ["Hull ved halsen","There’s a hole near the neck"],
+    ["Endelig jeans som passer både i livet og over hoftene!","Finally, jeans that fit my waist and hips!"],
+    ["Fin vask, litt lange i beina.","Nice wash, but a bit long in the leg."],
+    ["For trang i livet","Too tight at the waist"],
+    ["Glidelåsen sitter fast","The zipper is stuck"],
+    ["Enkel å justere og fin skygge i sola.","Easy to adjust and keeps the sun out of my eyes."],
+    ["Fargen stemmer med bildet.","The color matches the photo."],
+    ["Capsen satt for høyt","The cap sat too high"],
+    ["Spennen er knekt","The buckle is broken"],
+    ["Skikkelig dype lommer og mykt stoff.","Really deep pockets and soft fabric."],
+    ["God strikk i livet.","The waistband has a good stretch."],
+    ["For korte bein","The legs were too short"],
+    ["Sømmen har gått opp","A seam came apart"],
+    ["Pen jakke, men foret klumper seg i ermene.","Nice jacket, but the lining bunches up in the sleeves."],
+    ["Ermene er mye kortere enn i størrelsesguiden.","The sleeves are much shorter than the size chart says."],
+    ["Jakken strammer over skuldrene","Too tight across the shoulders"],
+    ["Glidelåsen har røket","The zipper broke"],
+    ["Sokkene glir ikke ned i støvlene!","These socks stay up inside my boots!"],
+    ["Fin tykkelse til joggesko.","Just the right thickness for sneakers."],
+    ["Trengte lengre skaft","I needed taller socks"],
+    ["Tåsømmen er raknet","The toe seam came apart"],
+    ["Varm over ørene uten at det klør.","Keeps my ears warm without itching."],
+    ["God strekk i ribbestrikken.","The ribbing has a nice stretch."],
+    ["Lua ble for stram","The beanie was too tight"],
+    ["Sømmen har løsnet på toppen","The top seam came loose"],
+    ["Gikk hele byen rundt uten et eneste gnagsår.","Walked all over town without a single blister."],
+    ["God demping, litt smale i tåa.","Good cushioning, a little narrow at the toe."],
+    ["Skoene var et nummer for små","They were a size too small"],
+    ["Sålen har løsnet ved hælen","The sole came loose at the heel"],
+    ["Fin fasong, men knappene sitter løst.","Nice cut, but the buttons feel loose."],
+    ["Trang over brystet i vanlig størrelse.","My usual size is tight across the chest."],
+    ["For kort i ermene","The sleeves were too short"],
+    ["Mansjetten er revnet","The cuff is torn"],
+    ["En kjole med ordentlige lommer!","A dress with real pockets!"],
+    ["Stoffet faller fint.","The fabric drapes nicely."],
+    ["Kjolen var for lang","The dress was too long"],
+    ["Sømmen i livet har raknet","The waist seam came apart"],
+    ["Fikk plass til både matpakke og stor laptop!","Fits my lunch and my big laptop!"],
+    ["Myke skulderstropper.","Soft shoulder straps."],
+    ["Sekken ble for stor","The backpack was too big"],
+    ["Bærestroppen har løsnet","A strap came loose"],
+    ["Varm kåpe, men stoffet nupper med en gang.","Warm coat, but the fabric started pilling right away."],
+    ["Foret synes under kanten.","The lining hangs below the hem."],
+    ["For trang med genser under","Too tight over a sweater"],
+    ["Lomma er revnet","The pocket is torn"],
+    ["Mykt skinn og akkurat plass til en bok.","Soft leather and just enough space for a book."],
+    ["Fin innvendig lomme til nøklene.","Handy inside pocket for my keys."],
+    ["Skulderremmen ble for kort","The shoulder strap was too short"],
+    ["Spennen på remmen er ødelagt","The strap buckle is broken"]
+  ]);
+  const endings = new Map([
+    ["Skuffet, selv om jeg fikk pengene igjen.","I’m disappointed even though I got a refund."],
+    ["Måtte sende den tilbake.","I had to send it back."],
+    ["Bra at refusjonen kom så fort.","Glad the refund came through so quickly."],
+    ["Fikk pengene raskt tilbake.","I got my money back quickly."],
+    ["Enkelt å ordne returen.","It was easy to return."],
+    ["Returen gikk greit.","The return went smoothly."],
+    ["Hadde ventet mer til den prisen.","I expected more for the price."],
+    ["Sendt med én gang.","Shipped right away."],
+    ["Rask levering!","Fast delivery!"],
+    ["Godt pakket.","Well packed."],
+    ["Lett å bestille.","Easy to order."],
+    ["Ventet lenge på at pakken skulle sendes.","I waited ages for my order to ship."],
+    ["Savnet en oppdatering mens ordren sto i kø.","I wish I’d had an update while I waited."],
+    ["Det tok for lang tid før pakken var på vei.","It took too long to ship my order."],
+    ["Fikk hele beløpet tilbake.","I got a full refund."],
+    ["Raskt sendt, men jeg ville valgt en annen neste gang.","Quick shipping, but I’d pick something else next time."],
+    ["Akkurat det jeg var ute etter.","Just what I was looking for."]
+  ]);
+
+  const fmt = new Intl.NumberFormat("en-US");
+  const num = x => fmt.format(Number(x.replace(/[ \u00a0\u202f]/g,"").replace("−","-")));
+  const units = n => num(n)+(n==="1"?" unit":" units");
+  const orders = n => num(n)+(n==="1"?" order":" orders");
+  const lost = n => n ? " · "+num(n)+(n==="1"?" lost sale":" lost sales") : "";
+
+  // Match complete engine messages, never substrings of arbitrary UI text.
+  // Norwegian currency can use a Unicode minus and non-breaking group spaces.
+  const patterns = [
+    [/^Du mangler ([\d ]+) kr\.$/, n=>`You need ${num(n)} kr more.`],
+    [/^Solgte (\d+) stk\. for ([\d ]+) kr\.$/, (n,v)=>`Cleared ${units(n)} for ${num(v)} kr.`],
+    [/^Retur #(\d+) er kassert\.$/, id=>`Return #${id} discarded.`],
+    [/^(\d+) på lager · (\d+) skadde kassert\.$/, (n,k)=>`${num(n)} restocked · ${num(k)} damaged and discarded`],
+    [/^Du har bare (\d+) ledige lagerplasser\.$/, n=>`Space left for ${units(n)}.`],
+    [/^For lite penger\. Du kan kjøpe (\d+) stk\. på kreditt\.$/, n=>`Low funds. You can buy ${units(n)} on credit.`],
+    [/^Maks (\d+) stk\. med de andre innkjøpsmålene\.$/, n=>`Limit with your other targets · ${units(n)}`],
+    [/^Velg 0–([\d ]+) kr per dag\.$/, n=>`Choose 0–${num(n)} kr per day.`],
+    [/^(Google Ads|TikTok Ads|Meta Ads) bruker nå ([\d ]+) kr per dag\.$/, (channel,n)=>`${channel} · ${num(n)} kr per day`],
+    [/^Verten er klar om (\d+) s\.$/, n=>`Your host will be ready in ${n} s.`],
+    [/^Plukket (\d+) stk\.$/, n=>`Picked ${orders(n)}.`],
+    [/^Sendt (\d+) stk\. · ([\d ]+) kr i salg\.$/, (n,v)=>`Shipped ${orders(n)} · ${num(v)} kr in sales`],
+    [/^Dag (\d+) · (\d+) sendt(?: · (\d+) i retur)? · ([−-]?[\d ]+) kr i resultat(?: · (\d+) tapte salg)?$/,
+      (day,n,r,profit,k)=>`Day ${num(day)} · ${num(n)} shipped${r?" · "+num(r)+" returned":""} · ${num(profit)} kr profit${lost(k)}`],
+    [/^Mål nådd! (\d+) mill\. i årstakt og minst (\d+) % margin\.$/,
+      (m,p)=>`Goal reached! ${m}M kr in annualized revenue and at least ${p}% margin.`]
+  ];
+  // Use only names in the game when resolving messages involving a product.
+  const productPatterns = [
+    [/^(.+?) fylles opp til (\d+) stk\.$/, (name,n)=>`${name} · Restock to ${units(n)}`],
+    [/^(?:Bestilt på kreditt\. )?(\d+) × (.+?) kommer( i salg)? om (\d+) s\.$/,
+      (n,name,sale,secs,text)=>`${text.startsWith("Bestilt")?"On credit · ":""}${num(n)} × ${name} · ${sale?"Available":"Delivery"} in ${secs} s`],
+    [/^På lufta med (.+?) i (\d+) s\.$/, (name,n)=>`Live for ${n} s · ${name}`],
+    [/^Retur #(\d+) · (.+?) · ([\d ]+) kr refundert(\.|\s· fullt lager)?$/,
+      (id,name,price,full)=>`Return #${id} · ${name} · ${num(price)} kr refunded${full&&full!=="."?" · Warehouse full":""}`],
+    [/^(.+?) er nå i salg\. Mottatt (\d+) stk\.$/, (name,n)=>`Now available · ${name} · ${units(n)} received`],
+    [/^Mottatt (\d+) × (.+?)\.$/, (n,name)=>`Received ${num(n)} × ${name}`],
+    [/^TikTok LIVE · (\d+) ordrer på (.+?)(?: · (\d+) tapte salg)?$/,
+      (n,name,k)=>`TikTok LIVE · ${orders(n)} for ${name}${lost(k)}`]
+  ];
+  function message(text) {
+    if (typeof text!=="string" || text.length>512) return text;
+    const exact=phrases.get(text) ?? comments.get(text) ?? endings.get(text);
+    if (exact!==undefined) return exact;
+
+    // A review can contain both a product-specific comment and a service note.
+    const split=Math.max(text.lastIndexOf(". "),text.lastIndexOf("! "));
+    if (split>=0) {
+      const ending=endings.get(text.slice(split+2));
+      if (ending) {
+        const prefix=text.slice(0,split+1);
+        const translated=comments.get(prefix) ?? comments.get(prefix.slice(0,-1));
+        if (translated) return translated+(/[.!]$/.test(translated)?" ":". ")+ending;
+      }
+    }
+    const normalized=text.replace(/[\u00a0\u202f]/g," ");
+    for (const [pattern,render] of patterns) {
+      const match=pattern.exec(normalized);
+      if (match) return render(...match.slice(1));
+    }
+    for (const [pattern,render] of productPatterns) {
+      const match=pattern.exec(normalized);
+      if (!match) continue;
+      const args=match.slice(1);
+      const i=args.findIndex(arg=>names.has(arg));
+      if (i<0) return text;
+      args[i]=names.get(args[i]);
+      return render(...args,normalized);
+    }
+    return text;
+  }
+  globalThis.English={products,warehouses,roles,upgrades,message};
 })();
 
 ;
@@ -4335,10 +4734,7 @@ function warehouseView(canvas){
       brick(x+12,y-36,5,8,'#326d78',ink,'#cee3a9');
       B(x+13,y-35,3,3,'#88dc6c');B(x+13,y-30,3,1,'#163d52')
     }
-    // Legible five-pixel lettering, independent of the browser's text rasterizer.
-    brick(x-17,y-35,27,11,auto?'#245e68':'#813c39',ink,'#ffcd71');
-    sprite(['##..###.###.#.#.##.','#.#.#....#..#.#.#.#','##..##...#..#.#.##.','#.#.#....#..#.#.#.#','#.#.###..#..###.#.#'],{'#':cream},x-13,y-32);
-    B(x-15,y-30,1,1,'#ffce76');B(x+7,y-30,1,1,'#ffce76')
+
  }
  function drawReturn(p,s){
     const {x,y}=returnSpot,queue=s.returnQueue||[],auto=!!s.upgrades?.[6];
@@ -4348,6 +4744,13 @@ function warehouseView(canvas){
       if(phase<.22)P(x+14,y-38,'#faffc0');
       B(x+7,y-13+Math.floor(phase*4),4,1,'#abfff5')
     }
+    // Draw the label with the moving layer so a language change preserves the camera and parcels.
+    const en=document.documentElement.lang==='en',left=en?x-24:x-17;
+    brick(left,y-35,en?34:27,11,auto?'#245e68':'#813c39',ink,'#ffcd71');
+    const sign=['##..###.###.#.#.##.','#.#.#....#..#.#.#.#','##..##...#..#.#.##.','#.#.#....#..#.#.#.#','#.#.###..#..###.#.#'];
+    const suffix=['.##..###','.#.#.#..','.#.#.###','.#.#...#','.#.#.###'];
+    p.sprite(en?sign.map((row,i)=>row+suffix[i]):sign,{'#':'#fff1bb'},left+(en?3:4),y-32);
+    B(left+(en?1:2),y-30,1,1,'#ffce76');B(x+7,y-30,1,1,'#ffce76');
     if(!queue.length)return;
     // A parcel bobs above the hatch until the waiting return is processed.
     const u=x+18,v=y-24+round(Math.sin(t*4)*1.5);
@@ -4873,15 +5276,35 @@ function warehouseView(canvas){
 'use strict';
 (async function(){
 const $=id=>document.getElementById(id), storeKey='ecom.mobile.store.v2.';
-const {products,warehouses,roles,channels,upgrades,goals,stats,check}=Sim;
-const fmt=new Intl.NumberFormat('nb-NO',{maximumFractionDigits:0}), num=x=>fmt.format(Math.round(x)||0), kr=x=>num(x)+' kr', dec=x=>Number(x.toFixed(1)).toLocaleString('nb-NO'), pct=x=>dec(x)+' %';
-const compact=x=>x>=1e6?dec(x/1e6)+' mill. kr':x>=1e5?num(x/1000)+'k kr':kr(x);
+const {channels,goals,stats,check}=Sim;
+const languageKey='ecom.mobile.language';
+let lang='nb';
+try{if(localStorage.getItem(languageKey)==='en')lang='en'}catch{}
+const tr=(nb,en)=>lang==='en'?en:nb, msg=text=>lang==='en'?English.message(text):text;
+const formats={nb:new Intl.NumberFormat('nb-NO'),en:new Intl.NumberFormat('en-US')};
+const num=x=>formats[lang].format(Math.round(x)||0), kr=x=>num(x)+' kr';
+const dec=x=>formats[lang].format(Number(x.toFixed(1))), pct=x=>dec(x)+tr(' %','%');
+const chartLabel=x=>Math.abs(x)>=1e6?dec(x/1e6)+'M':Math.abs(x)>=1e5?num(x/1000)+'k':num(x);
+const compact=x=>x>=1e6?dec(x/1e6)+tr(' mill. kr','M kr'):x>=1e5?num(x/1000)+'k kr':kr(x);
+
 const pad=x=>('0'+x).slice(-2),sum=a=>a.reduce((t,n)=>t+n,0),clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let s,canSave=true,started=false,paused=false,sound=true,world,tab='',section='',confirming=false,audio;
 
 let pregame=true,vibrate=true,selected='electronics',loading=false;
+let products,warehouses,roles,upgrades;
 const sectorNames={electronics:'Elektronikk',beauty:'Beauty',clothing:'Klær'};
+// The simulation, order queues and saved history stay in their original format.
+// Only the view uses localized copies, so switching language never changes a shop.
+function syncCatalog(){
+ const en=lang==='en';
+ products=en?Sim.products.map((p,i)=>({...p,name:English.products[s.sector][i]})):Sim.products;
+ warehouses=en?Sim.warehouses.map((w,i)=>({...w,name:English.warehouses[i]})):Sim.warehouses;
+ roles=en?Sim.roles.map((r,i)=>({...r,name:English.roles[i]})):Sim.roles;
+ upgrades=en?Sim.upgrades.map((u,i)=>({...u,...English.upgrades[i]})):Sim.upgrades;
+ sectorNames.electronics=tr('Elektronikk','Electronics');
+ sectorNames.clothing=tr('Klær','Clothing')
+}
 const stored={};
 try{
  for(const k of Object.keys(sectorNames)){
@@ -4890,7 +5313,7 @@ try{
  }
  const prev=localStorage.getItem(storeKey+'last');if(stored[prev])selected=prev
 }catch{canSave=false}
-s=Sim.create(undefined,selected);
+s=Sim.create(undefined,selected);syncCatalog();
 function save(){
  if(pregame)return;
  const record={data:s,sound,vibrate,started};
@@ -4913,7 +5336,8 @@ function tell(msg,bad=false){
  toast.innerHTML=icon(bad?'alert':'check',18)+'<span>'+esc(msg)+'</span>';toast.className='show'+(bad?' bad':'');
  clearTimeout(timeout);timeout=setTimeout(()=>toast.className='',bad?3750:2550)
 }
-const tabs=[['warehouse','Lager'],['buy','Innkjøp'],['ads','Markedsføring'],['ops','Drift'],['finance','Økonomi']];
+let tabs,subpages,pinNodes;
+const pinKeys=['pick','pack','buy','ads','ops'];
 const ico=(name,action,title,size=19)=>`<button class="ico" data-do="${action}" title="${title}" aria-label="${title}">${icon(name,size)}</button>`;
 const button=(a,text,style='',title='')=>`<button class="btn ${style}" data-do="${a}" title="${esc(title)}">${text}</button>`;
 const metric=(t,id,l,a)=>`<button class="metric" data-do="${a}">${icon(t,24)}<span><small>${l}</small><strong id="${id}"></strong></span></button>`;
@@ -4954,12 +5378,33 @@ function skin(){
   document.documentElement.style.setProperty('--plank','url('+c.toDataURL()+')')
 }
 skin();
+function languagePicker(){
+ return `<div class="languages" role="group" aria-label="${tr('Språk','Language')}">
+ ${[['nb','Norsk'],['en','English']].map(([id,label])=>`<button lang="${id}" data-do="language ${id}" aria-pressed="${id===lang}">${id===lang?icon('check',16):''}${label}</button>`).join('')}</div>`
+}
+function chooseLanguage(id){
+ if(loading||!['nb','en'].includes(id)||lang===id)return;
+ const fromKeyboard=document.activeElement?.matches('.languages button');
+ lang=id;
+ try{localStorage.setItem(languageKey,lang)}catch{}
+ syncCatalog();renderShell();
+ lastPrompt=lastGoals=lastBody='';
+ toast.className='';toast.textContent='';$('reward').hidden=true;
+ document.querySelectorAll('.achievement').forEach(n=>n.remove());
+ if(pregame)startScreen();
+ else{
+    open('settings');
+    world.draw(s,0);place();hud()
+ }
+ if(fromKeyboard)(pregame?lobby:panel).querySelector('.languages [aria-pressed="true"]')?.focus({preventScroll:true})
+}
 function startScreen(){
  lobby.innerHTML=`<canvas id="harbor" width="512" height="480" aria-hidden="true"></canvas>
    <div class="launch">
     <h1><img alt="Ecom Simulator" src="${logoArt()}"><em>Cuz dropshipping is boring</em></h1>
     <section class="choose frame">
-      <h2>Hva vil du selge?</h2>
+      ${languagePicker()}
+      <h2>${tr('Hva vil du selge?','What will you sell?')}</h2>
       <div class="sectors">${Object.entries(sectorNames).map(([id,title])=>
         `<button data-do="choose ${id}" class="sector ${id}" aria-pressed="${id===selected}">
          <div class="heroproduct">${art(0,id)}</div><div class="tick">${icon("check",18)}</div><strong>${title}</strong>
@@ -4976,23 +5421,24 @@ function updateChoice(){
  const old=stored[selected]?.data,info=Sim.sectors[selected];
  const base=info.products.filter(p=>p.level===0);
  const margin=Math.round(100*(1-sum(base.map(p=>p.cost*p.share))/sum(base.map(p=>p.price*p.share))));
- const desc={electronics:'Mange ordrer. Lite å gå på per salg.',beauty:'Få returer. Pass på annonsekostnaden.',clothing:'Store kjøp. Mange pakker i retur.'};
- $('description').innerHTML=`<div>${desc[selected]}</div><strong>${margin} % bruttomargin <i>·</i> ${Math.round(info.returnRate*100)} % retur</strong>`;
- $('start').innerHTML=`${old?'Fortsett':'Start butikk'} ${icon('arrow',24)}`;
- $('start-cash').innerHTML=icon('coin',18)+(old?'Dag '+old.day+' · '+kr(old.cash)+' på konto':'14 500 kr på konto · 3 ordrer i kø')
+ const desc={electronics:tr('Mange ordrer. Lite å gå på per salg.','High volume. Thin margins.'),beauty:tr('Få returer. Pass på annonsekostnaden.','Few returns. Watch your ad spend.'),clothing:tr('Store kjøp. Mange pakker i retur.','Big orders. Lots of returns.')};
+ $('description').innerHTML=`<div>${desc[selected]}</div><strong>${pct(margin)} ${tr('bruttomargin','gross margin')} <i>·</i> ${pct(Math.round(info.returnRate*100))} ${tr('retur','returns')}</strong>`;
+ $('start').innerHTML=`${old?tr('Fortsett','Continue'):tr('Start butikk','Open store')} ${icon('arrow',24)}`;
+ $('start-cash').innerHTML=icon('coin',18)+(old?tr('Dag ','Day ')+old.day+' · '+kr(old.cash)+tr(' på konto',' in cash'):tr('14 500 kr på konto · 3 ordrer i kø','14,500 kr in cash · 3 orders waiting'))
+
 }
 function chooseStore(fresh=false){
  if(loading)return;
  loading=true;
  const old=fresh?null:stored[selected];
- s=old?.data||Sim.create(undefined,selected);Sim.useSector(selected);Sim.migrate(s);chosenLevel=s.warehouse;inspectSku=reviewFilter=clearSku=-1;nextOpinion=0;
+ s=old?.data||Sim.create(undefined,selected);Sim.useSector(selected);Sim.migrate(s);syncCatalog();chosenLevel=s.warehouse;inspectSku=reviewFilter=clearSku=-1;nextOpinion=0;
  sound=old?.sound??sound;vibrate=old?.vibrate??vibrate;
  started=!!old?.started;paused=started;
  lastPrompt=lastGoals=lastBody='';qty=products.map(()=>5);autoDraft={};target=null;feature=s.active[s.featured]?s.featured:s.active.indexOf(true);
  $('reward').hidden=true;
  manualReward=0;lastCheers=0;
  tone(440,.15,660,.04);tone(880,.18,0,.024,.09);buzz(9);
- $('start').innerHTML='Åpner lageret …';
+ $('start').innerHTML=tr('Åpner lageret …','Opening warehouse …');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
    $('game').hidden=false;if(!world)world=warehouseView(map);
    world.reset();world.draw(s,0);
@@ -5000,19 +5446,41 @@ function chooseStore(fresh=false){
    lobby.hidden=true;loading=false;$('game').hidden=false;
    document.body.dataset.sector=s.sector;document.body.classList.remove('welcome');
    place();hud();save();
-   if(old&&started)tell('På pause. Trykk på ▶ for å fortsette.');
+   if(old&&started)tell(tr('På pause. Trykk på ▶ for å fortsette.','Paused. Tap ▶ to resume.'));
  }))
 }
-$('header').innerHTML=`<div class="headline">
- <button class="identity" data-do="settings" aria-label="Innstillinger og butikker"><span id="sectorpic"></span><div><b id="shop"></b><small id="day"></small></div>${icon('settings',22)}</button>
- <div class="controls-time">${icon('clock',24)}<span id="time"></span><button data-do="toggle" id="pauser" aria-label="Pause"></button><button data-do="ads reviews" id="rating" aria-label="Anmeldelser">${starIcon(true,19)}<span id="score">–</span></button></div>
- </div>
- <div class="data">${metric('wallet','cash','Saldo','finance')}${metric('box','orders','Ordrer','warehouse queue')}${metric('truck','out','Sendt','warehouse')}${metric('trend','net','Resultat','finance')}</div>`;
-nav.innerHTML=`<div class="tabs">${tabs.map(([key,name])=>`<button data-tab="${key}" data-do="${key}">${icon(key,32)}<span>${name==='Markedsføring'?'Marked':name}</span></button>`).join('')}</div>`;
-$('tools').innerHTML=ico('focus','resetview','Sentrer lageret');
-const pinKeys=['pick','pack','buy','ads','ops'],pinNames=['Plukk','Pakk','Innkjøp','Marked','Drift'];
-$('pins').innerHTML=pinKeys.map((k,i)=>`<button class="pin" aria-label="${pinNames[i]}" id="pin${k}" data-do="${k}">${icon(k==='pack'?'box':k,22)}<span>${pinNames[i]}</span>${i<2?'<b id="n'+k+'">0</b>':''}</button>`).join('');
-const pinNodes=pinKeys.map(k=>$('pin'+k));
+function renderShell(){
+ document.documentElement.lang=lang;
+ document.querySelector('meta[name="description"]').content=tr('Velg bransje og bygg en nettbutikk fra første pakke til 100 millioner i året.','Choose a market and grow your online store from your first shipment to 100 million kr a year.');
+ map.setAttribute('aria-label',tr('Lager sett ovenfra. Dra for å flytte bildet og klyp for å zoome.','Warehouse from above. Drag to pan and pinch to zoom.'));
+ panel.setAttribute('aria-label',tr('Avdeling','Department'));
+ tabs=[['warehouse',tr('Lager','Warehouse')],['buy',tr('Innkjøp','Stock')],['ads',tr('Markedsføring','Marketing')],['ops',tr('Drift','Ops')],['finance',tr('Økonomi','Finance')]];
+ subpages=lang==='en'?{
+  warehouse:{flow:'Flow',returns:'Returns',rent:'Lease',queue:'Orders'},
+  buy:{order:'Order',range:'Product range',auto:'Restock',inbound:'Inbound'},
+  ads:{campaign:'Ads',live:'TikTok Live',reviews:'Reviews'},
+  ops:{staff:'Staff',path:'Growth plan',upgrades:'Equipment'},
+  finance:{report:'Profit',returns:'Returns',goals:'Milestones',history:'History'}
+ }:{
+ warehouse:{flow:'Flyt',returns:'Returer',rent:'Lei lager',queue:'Ordrekø'},
+ buy:{order:'Bestill',range:'Sortiment',auto:'Påfyll',inbound:'På vei'},
+ ads:{campaign:'Annonser',live:'TikTok Live',reviews:'Anmeldelser'},
+ ops:{staff:'Ansatte',path:'Vekstplan',upgrades:'Utstyr'},
+ finance:{report:'Resultat',returns:'Returer',goals:'Milepæler',history:'Historikk'}
+};
+ $('header').innerHTML=`<div class="headline">
+  <button class="identity" data-do="settings" aria-label="${tr('Innstillinger og butikker','Settings and stores')}"><span id="sectorpic"></span><div><b id="shop"></b><small id="day"></small></div>${icon('settings',22)}</button>
+  <div class="controls-time">${icon('clock',24)}<span id="time"></span><button data-do="toggle" id="pauser" aria-label="Pause"></button><button data-do="ads reviews" id="rating" aria-label="${tr('Anmeldelser','Reviews')}">${starIcon(true,19)}<span id="score">–</span></button></div>
+  </div>
+  <div class="data">${metric('wallet','cash',tr('Saldo','Cash'),'finance')}${metric('box','orders',tr('Ordrer','Orders'),'warehouse queue')}${metric('truck','out',tr('Sendt','Shipped'),'warehouse')}${metric('trend','net',tr('Resultat','Profit'),'finance')}</div>`;
+ nav.innerHTML=`<div class="tabs">${tabs.map(([key,name])=>`<button data-tab="${key}" data-do="${key}">${icon(key,32)}<span>${key==='ads'?tr('Marked','Marketing'):name}</span></button>`).join('')}</div>`;
+ $('tools').innerHTML=ico('focus','resetview',tr('Sentrer lageret','Center warehouse'));
+ const pinNames=tr(['Plukk','Pakk','Innkjøp','Marked','Drift'],['Pick','Pack','Stock','Marketing','Ops']);
+ $('pins').innerHTML=pinKeys.map((k,i)=>`<button class="pin" aria-label="${pinNames[i]}" id="pin${k}" data-do="${k}">${icon(k==='pack'?'box':k,22)}<span>${pinNames[i]}</span>${i<2?'<b id="n'+k+'">0</b>':''}</button>`).join('');
+ pinNodes=pinKeys.map(k=>$('pin'+k))
+}
+renderShell();
+
 let coords={},lastPrompt='',lastGoals='',manualReward=0,noticeTimeout;
 function place(){
  if(!world||pregame)return;
@@ -5044,16 +5512,16 @@ function shipped(orders,manual){
  if(manual)buzz([12,24,10]);
  const hit=[3,10,50,100,500,1000,5000,10000,50000,100000].find(n=>s.shipped>=n&&s.shipped-orders.length<n);
  if(hit&&!tab){
-   const tick=document.createElement('div');tick.className='achievement';tick.innerHTML=icon('medal',34)+'<div><div class="cap">Ny rekord</div><strong>'+num(hit)+' pakker sendt!</strong></div>';document.body.append(tick);
+   const tick=document.createElement('div');tick.className='achievement';tick.innerHTML=icon('medal',34)+'<div><div class="cap">'+tr('Ny rekord','New record')+'</div><strong>'+num(hit)+tr(' pakker sendt!',' packages shipped!')+'</strong></div>';document.body.append(tick);
    tick.style.animationDuration='2.6s';setTimeout(()=>tick.remove(),2680);tone(1318,.24,0,.028,.265);
  }
- const name=orders.length===1?p.name:num(orders.length)+' pakker';
+ const name=orders.length===1?p.name:num(orders.length)+tr(' pakker',' packages');
  if(!tab){
    const recent=manual&&orders.length===1?s.reviews.find(r=>r.id===o.id):null;
-   const response=recent?`<button class="sale-review" data-do="reviewsFor ${o.i}" aria-label="Les anmeldelsen av ${p.name}">${stars(recent.stars,15)}${esc(recent.name)}${icon('chevron',13)}</button>`:'';
-   notice(name+' · +'+kr(gross),kr(earned)+' igjen etter vare og frakt'+response,o.i,'sale',recent?2400:1850)
+   const response=recent?`<button class="sale-review" data-do="reviewsFor ${o.i}" aria-label="${tr('Les anmeldelsen av ','Read the review of ')}${p.name}">${stars(recent.stars,15)}${esc(recent.name)}${icon('chevron',13)}</button>`:'';
+   notice(name+' · +'+kr(gross),kr(earned)+tr(' igjen etter vare og frakt',' after cost and shipping')+response,o.i,'sale',recent?2400:1850)
  }
- else if(manual)tell(name+' sendt · '+kr(gross)+' i salg');
+ else if(manual)tell(name+tr(' sendt · ',' shipped · ')+kr(gross)+tr(' i salg',' in sales'));
  const el=$('cash');el.animate([{color:'#00ad71',transform:'scale(1.14)'},{color:'#582c2a',transform:'scale(1)'}],{duration:460});
  if(manual&&!tab){
     manualReward=performance.now()+1950;
@@ -5068,30 +5536,36 @@ function shipped(orders,manual){
 }
 function prompt(q){
  const low=s.stock.findIndex((v,i)=>s.active[i]&&v<2&&!s.incoming.some(o=>o.i===i));
- if(!s.shipped&&!s.pack&&s.pick)return ['Første ordre','Plukk '+products[s.pickQueue[0].i].name.toLowerCase(),'Hent første vare.','pick'];
- if(!s.shipped&&s.pack)return ['Første ordre','Send pakken','Trykk på Pakk og send for å få betalt.','pack'];
- if(paused)return ['Pause','Fortsett spillet','Trykk for å fortsette.','toggle'];
- if(s.returnQueue.length)return ['Returer',s.returnQueue.length+' venter på kontroll','','warehouse returns'];
- if(s.cash<0)return ['Kassekreditt','Få penger på konto','Send ordrer. Du kan kjøpe opptil 10 per vare på kreditt.','buy'];
- if(low>=0)return ['Lite på lager',products[low].name+' · '+s.stock[low]+' igjen','Kjøp flere før du taper salg.','buy'];
- if(!s.staff[0]||!s.staff[1])return ['Drift','Ansett en '+(!s.staff[0]?'plukker':'pakker'),'La ansatte håndtere ordrene mens du bygger butikken.','ops'];
- if(q.demand>q.throughput*1.12&&s.pick+s.pack>4)return ['Flaskehals',q.pickRate<q.packRate?'Kø ved hyllene':'Kø ved pakkebordet',num(q.demand)+' ordrer per dag mot kapasitet på '+num(q.throughput)+'.',q.totalStaff<warehouses[s.warehouse].staff?'ops':'warehouse rent'];
- if(!s.upgrades[0])return ['Neste steg','Automatiser innkjøp','Bestill automatisk når varene går tomme.','ops upgrades'];
- if(!sum(s.auto))return ['Neste steg','Sett innkjøpsmål','Fordel lagerplass etter etterspørselen.','buy auto'];
- if(!q.ads)return ['Neste steg','Skaff flere kunder','Prøv et lite dagsbudsjett på Google Ads.','ads'];
- if(!s.staff[2]&&s.warehouse>=1&&!s.liveSold)return ['Marked','Gå live på TikTok','','ads live'];
+ const next=tr('Neste steg','Next step');
+ if(s.returnQueue.length)return [tr('Returer','Returns'),num(s.returnQueue.length)+tr(' venter på kontroll',' to inspect'),'warehouse returns'];
+ if(s.cash<0)return [tr('Kassekreditt','Overdraft'),tr('Få penger på konto','Get cash back in the bank'),'buy'];
+ if(low>=0)return [tr('Lite på lager','Low stock'),products[low].name+' · '+s.stock[low]+tr(' igjen',' left'),'buy'];
+ if(!s.staff[0]||!s.staff[1])return [tr('Drift','Ops'),tr('Ansett en ','Hire a ')+roles[s.staff[0]?1:0].name.toLowerCase(),'ops'];
+ if(q.demand>q.throughput*1.12&&s.pick+s.pack>4)return [tr('Flaskehals','Bottleneck'),q.pickRate<q.packRate?tr('Kø ved hyllene','Picking queue'):tr('Kø ved pakkebordet','Packing queue'),q.totalStaff<warehouses[s.warehouse].staff?'ops':'warehouse rent'];
+ if(!s.upgrades[0])return [next,tr('Automatiser innkjøp','Automate restocking'),'ops upgrades'];
+ if(!sum(s.auto))return [next,tr('Sett innkjøpsmål','Set stock targets'),'buy auto'];
+ if(!q.ads)return [next,tr('Skaff flere kunder','Attract more customers'),'ads'];
+ if(!s.staff[2]&&s.warehouse>=1&&!s.liveSold)return [tr('Marked','Marketing'),tr('Gå live på TikTok','Go live on TikTok'),'ads live'];
  const poor=products.findIndex((p,i)=>s.active[i]&&Sim.sku(s,i).reviewCount>=3&&Sim.sku(s,i).rating<3.2);
- if(poor>=0)return ['Omtaler','Vurder '+products[poor].name.toLowerCase(),'','sku '+poor];
- if(s.warehouse&&pairs[s.warehouse].every(i=>!s.listed[i]))return ['Innkjøp','Utvid sortimentet','','catalog '+s.warehouse];
- if(s.warehouse<4)return ['Vekstplan',routeHint().title,'','ops path'];
- return ['Dagens drift',num(s.today.orders)+' ordrer i dag',num(s.today.lost)+' tapte salg · '+kr(s.today.profit)+' i resultat.','finance']
+ if(poor>=0)return [tr('Omtaler','Reviews'),tr('Vurder ','Review ')+products[poor].name.toLowerCase(),'sku '+poor];
+ if(s.warehouse&&pairs[s.warehouse].every(i=>!s.listed[i]))return [tr('Innkjøp','Stock'),tr('Utvid sortimentet','Expand range'),'catalog '+s.warehouse];
+ if(s.warehouse<4)return [tr('Vekstplan','Growth plan'),routeHint().title,'ops path'];
+ return [tr('Dagens drift','Today'),num(s.today.orders)+tr(' ordrer i dag',s.today.orders===1?' order':' orders'),'finance']
 }
 
 function hud(){
  if(pregame)return;
  const q=stats(s),w=warehouses[s.warehouse],g=goals[s.goal],day=s.today,t=compact;
  if($('shop').textContent!==sectorNames[s.sector])$('sectorpic').innerHTML=art(0);
- set('shop',sectorNames[s.sector]);set('day','Dag '+s.day+' · '+w.name);
+ set('shop',sectorNames[s.sector]);
+ const location=$('day'),date=tr('Dag ','Day ')+s.day+' · ',full=date+w.name;
+ if(location.title!==full||location.dataset.width!==String(innerWidth)){
+   location.title=full;location.dataset.width=innerWidth;
+   location.textContent=full;
+   if(location.scrollWidth>location.clientWidth)location.textContent=date+tr('Nivå ','Lv. ')+(s.warehouse+1);
+   if(location.scrollWidth>location.clientWidth)location.textContent=date+(s.warehouse+1)+'/'+warehouses.length;
+   location.closest('button').setAttribute('aria-label',tr('Innstillinger og butikker','Settings and stores')+' · '+full)
+ }
  set('time',pad(8+Math.floor(s.time/6))+':'+pad(Math.floor(s.time*10+.0001)%60));
  set('cash',s.cash>=1e6?compact(s.cash):kr(s.cash));$('cash').className=s.cash<0?'bad':'';
  set('net',day.profit>=100000?compact(day.profit):kr(day.profit));$('net').className=day.profit<0?'bad':'good';
@@ -5100,63 +5574,58 @@ function hud(){
  $('pinpick').classList.toggle('hot',!!s.pick&&!s.pack);
  $('pinpack').classList.toggle('hot',!!s.pack);
  $('pinads').classList.toggle('broadcast',s.live>0);
- const label=s.live?'LIVE '+Math.ceil(s.live)+' s':'Marked';
+ const label=s.live?'LIVE '+Math.ceil(s.live)+' s':tr('Marked','Marketing');
  if($('pinads').querySelector('span').textContent!==label){$('pinads').querySelector('span').textContent=label;place()}
  if($('pauser').dataset.value!==String(+!paused)){
    $('pauser').dataset.value=String(+!paused);$('pauser').innerHTML=icon(paused?'play':'pause',20);
-   $('pauser').setAttribute('aria-label',paused?'Fortsett':'Pause')
+   $('pauser').setAttribute('aria-label',paused?tr('Fortsett','Resume'):'Pause')
  }
 
  const stage=s.pack?'pack':s.pick?'pick':'',order=(s.pack?s.packQueue:s.pickQueue)[0],p=order&&products[order.i];
- const help=prompt(q),showAlert=paused;
- const info=s.live&&!showAlert?['TikTok Live · '+Math.ceil(s.live)+' s',s.liveSold+' ordrer · '+s.liveLost+' tapt','ads live']:
- showAlert?['Pause','Trykk her for å fortsette','toggle']:
- s.shipped<1?['Første ordre',stage==='pick'?'Hent varen fra hylla':'Pakk varen og få betalt',stage]:
- [help[0],help[1],help[3]];
+ const showAlert=paused;
+ const info=s.live&&!showAlert?['TikTok Live · '+Math.ceil(s.live)+' s',s.liveSold+tr(' ordrer · ',s.liveSold===1?' order · ':' orders · ')+s.liveLost+tr(' tapt',' lost'),'ads live']:
+ showAlert?[tr('Pause','Paused'),tr('Trykk her for å fortsette','Tap here to resume'),'toggle']:
+ s.shipped<1?[tr('Første ordre','First order'),stage==='pick'?tr('Hent varen fra hylla','Pick the item from the shelf'):tr('Pakk varen og få betalt','Pack it to get paid'),stage]:
+ prompt(q);
+
  const sig=[s.sector,stage,order?.id,s.pick,s.pack,info.join('_'),day.returns,q.totalStaff,day.shipped].join('/');
  if(lastPrompt!==sig){
   lastPrompt=sig;
-  const cta=stage==='pack'?'Pakk og send':'Plukk vare',pay=stage==='pack'?' · '+kr(p.price):'';
+  const cta=stage==='pack'?tr('Pakk og send','Pack & ship'):tr('Plukk vare','Pick item');
   const html=`<button id="hint" data-do="${info[2]}">${icon(s.live?'live':showAlert?'play':'lightning',15)} <b>${info[0]}</b><span>${info[1]}</span>${icon('chevron',16)}</button>
-    <div class="job">${p?`<div class="productcell">${art(order.i)}</div><div class="jobinfo"><span>${order.source} · #${order.id}</span><b>${p.name}</b><small>${kr(p.price)} · ${s.pick+s.pack} i kø</small></div>
+    <div class="job">${p?`<div class="productcell">${art(order.i)}</div><div class="jobinfo"><span>${esc(msg(order.source))} · #${order.id}</span><b>${p.name}</b><small>${kr(p.price)} · ${s.pick+s.pack}${tr(' i kø',' queued')}</small></div>
     <button id="handle" class="${stage}" data-do="${stage}">${icon(stage==='pick'?'pick':'box',26)}${cta}</button>`:
-    `<div class="productcell">${icon('check',30)}</div><div class="jobinfo"><span>${day.shipped} sendt i dag</span><b>Tom ordrekø</b><small>${num(q.demand)} forventet per dag</small></div><button id="handle" class="next" data-do="${info[2]}">${icon('arrow',19)}${showAlert?'Fortsett':'Neste steg'}</button>`}</div>`;
+    `<div class="productcell">${icon('check',30)}</div><div class="jobinfo"><span>${day.shipped}${tr(' sendt i dag',' shipped today')}</span><b>${tr('Tom ordrekø','No orders waiting')}</b><small>${num(q.demand)}${tr(' forventet per dag',' expected daily')}</small></div><button id="handle" class="next" data-do="${info[2]}">${icon('arrow',19)}${showAlert?tr('Fortsett','Resume'):tr('Neste steg','Next step')}</button>`}</div>`;
   $('activity').innerHTML=html;
  }
  const ready=routeHint(),due=s.returnQueue.length;
  const k=[s.goal,s.warehouse,ready.title,ready.ratio,compact(q.revenue),pct(q.margin),due,day.returns].join('/');
  if(k!==lastGoals){
    lastGoals=k;
-   $('mission').innerHTML=`<button class="missionroute" data-do="ops path" aria-label="Vekstplan. ${ready.title}"><div class="row">${icon('flag',18)}<b>${s.warehouse+1}/5</b><span>${ready.title}</span></div>${progress(ready.ratio)}</button>
-   <button class="moneyroute" data-do="finance goals" aria-label="Årstakt ${compact(q.revenue)} og ${pct(q.margin)} margin"><div class="row">${icon('medal',18)}<span>${q.revenue>=1e6?dec(q.revenue/1e6)+' mill.':q.revenue>=1e4?num(q.revenue/1000)+'k':kr(q.revenue)}</span><strong class="push ${q.margin<0?'negative':''}">${pct(q.margin)}</strong></div>${progress(g?q.revenue/g.revenue:1)}</button>`;
-   $('returns').innerHTML=due?`${icon('rotate',19)} ${num(due)} ${due===1?'retur':'returer'}`:'';
+   $('mission').innerHTML=`<button class="missionroute" data-do="ops path" aria-label="${tr('Vekstplan','Growth plan')}. ${ready.title}"><div class="row">${icon('flag',18)}<b>${s.warehouse+1}/5</b><span>${ready.title}</span></div>${progress(ready.ratio)}</button>
+   <button class="moneyroute" data-do="finance goals" aria-label="${tr('Årstakt ','Annualized revenue ')}${compact(q.revenue)}${tr(' og ',' and ')}${pct(q.margin)} margin"><div class="row">${icon('medal',18)}<span>${q.revenue>=1e6?dec(q.revenue/1e6)+tr(' mill.','M'):q.revenue>=1e4?num(q.revenue/1000)+'k':kr(q.revenue)}</span><strong class="push ${q.margin<0?'negative':''}">${pct(q.margin)}</strong></div>${progress(g?q.revenue/g.revenue:1)}</button>`;
+   $('returns').innerHTML=due?`${icon('rotate',19)} ${num(due)} ${due===1?tr('retur','return'):tr('returer','returns')}`:'';
    $('returns').hidden=!due
  }
  set('score',score(q.rating));
  $('rating').classList.toggle('favorite',q.favorite);
  $('rating').classList.toggle('new',s.reviewCount>(s.readReviews||0)&&section!=='reviews');
- $('rating').setAttribute('aria-label','Anmeldelser · '+(q.rating?score(q.rating)+' av 5':'Ingen ennå'));
+ $('rating').setAttribute('aria-label',tr('Anmeldelser · ','Reviews · ')+(q.rating?score(q.rating)+tr(' av 5',' out of 5'):tr('Ingen ennå','None yet')));
  if(tab==='ads'&&section==='reviews')s.readReviews=s.reviewCount;
  if(tab)refresh()
 }
-const subpages={
- warehouse:{flow:'Flyt',returns:'Returer',rent:'Lei lager',queue:'Ordrekø'},
- buy:{order:'Bestill',range:'Sortiment',auto:'Påfyll',inbound:'På vei'},
- ads:{campaign:'Annonser',live:'TikTok Live',reviews:'Anmeldelser'},
- ops:{staff:'Ansatte',path:'Vekstplan',upgrades:'Utstyr'},
- finance:{report:'Resultat',returns:'Returer',goals:'Milepæler',history:'Historikk'}
-};
 
 function open(key,sub){
  toast.className='';
  catalogLevel=0;inspectSku=clearSku=reviewFilter=-1;chosenLevel=s.warehouse;
  tab=key;section=sub||Object.keys(subpages[tab]||{})[0]||'';confirming=false;
  $('shade').hidden=panel.hidden=false;
- const title=tabs.find(t=>t[0]===key)?.[1]||(key==='help'?'Slik spiller du':'Innstillinger');
+ const title=tabs.find(t=>t[0]===key)?.[1]||(key==='help'?tr('Slik spiller du','How to play'):tr('Innstillinger','Settings'));
  panel.classList.toggle('compact',key==='settings'||key==='help');
- panel.innerHTML=`<div class="panel-head"><h1>${icon(key,32)}${title}</h1>${ico('close','close','Tilbake til lageret (Esc)',21)}</div>
+ panel.innerHTML=`<div class="panel-head"><h1>${icon(key,32)}${title}</h1>${ico('close','close',tr('Tilbake til lageret (Esc)','Back to warehouse (Esc)'),21)}</div>
  ${subpages[tab]?'<div class="sub">'+Object.entries(subpages[tab]).map(([k,t])=>`<button data-do="${tab} ${k}" class="${k===section?'selected':''}">${t}</button>`).join('')+'</div>':''}<div id="body" class="panel-body"></div>`;
  nav.querySelectorAll('[data-tab]').forEach(el=>el.classList.toggle('active',el.dataset.tab===tab));
+ if(tab==='ads'&&section==='reviews'){s.readReviews=s.reviewCount;$('rating').classList.remove('new')}
  $('reward').hidden=true;refresh();const el=panel.querySelector('.sub .selected');if(el)el.parentElement.scrollLeft=Math.max(el.offsetLeft-120,0)
 }
 function close(){tab=section='';panel.hidden=$('shade').hidden=true;panel.innerHTML='';nav.querySelectorAll('.active').forEach(el=>el.classList.remove('active'));hud()}
@@ -5184,7 +5653,7 @@ function starIcon(full=true,size=18){
  }
  return `<img src="${starIcon[src]}" alt="" width="${size}" height="${size}" draggable="false">`
 }
-const stars=(n,size=19)=>`<span class="stars" aria-label="${n} av 5 stjerner">${Array.from({length:5},(_,i)=>starIcon(i<Math.round(n),size)).join('')}</span>`;
+const stars=(n,size=19)=>`<span class="stars" aria-label="${dec(n)} ${tr('av 5 stjerner','out of 5 stars')}">${Array.from({length:5},(_,i)=>starIcon(i<Math.round(n),size)).join('')}</span>`;
 const faceCache={};
 function customer(name){
  const n=[...name].reduce((x,k)=>(x*31+k.charCodeAt(0))%12,0);
@@ -5195,16 +5664,16 @@ function customer(name){
  }
  return `<div class="avatar tone${n%3}"><img src="${faceCache[n]}" alt="" width="42" height="42"></div>`
 }
-const score=r=>r?Number(r).toFixed(1).replace('.',','):'–';
+const score=r=>r?Number(r).toFixed(1).replace('.',tr(',','.')):'–';
 const sign=v=>(v>0?'+':'')+v;
-const impact=q=>sign(Math.round((q.organicFactor-1)*100))+' %';
+const impact=q=>sign(Math.round((q.organicFactor-1)*100))+tr(' %','%');
 const signColor=v=>v<0?'bad':v>0?'good':'';
 let catalogLevel=0,chosenLevel=0,inspectSku=-1,reviewFilter=-1,clearSku=-1,nextOpinion=0;
 // Quantities and campaign settings are operated directly from the screen.
 function stepper(type,i,label,value,min=0,max=Infinity){
  const side=dir=>{
    const less=dir<0,stop=less?value<=min:value>=max;
-   const title=(less?'Reduser ':'Øk ')+label;
+   const title=(less?tr('Reduser ','Decrease '):tr('Øk ','Increase '))+label;
    return `<button class="btn" data-do="step ${type} ${i} ${dir}" aria-label="${esc(title)}" ${stop?'disabled':''}>${icon(less?'minus':'plus',18)}</button>`
  };
  return `<div class="step ${type}-step">${side(-1)}<output id="${type}${i}" aria-label="${esc(label)}">${type==='ad'?kr(value):num(value)}</output>${side(1)}</div>`
@@ -5235,7 +5704,7 @@ function stepValue(kind,i,dir,repeats=0){
 
 const action=(key,i,v,text,cls='')=>{
  let r=check(s,key,i,v);
- return button([key,i,v].filter(a=>a!==undefined).join(' '),text,(r.ok?'primary ':'dim ')+cls,r.msg)
+ return button([key,i,v].filter(a=>a!==undefined).join(' '),text,(r.ok?'primary ':'dim ')+cls,msg(r.msg))
 };
 // The five warehouse chapters are the spine of the upgrade path. Optional
 // tools stay available, even when a player moves earlier than suggested.
@@ -5245,42 +5714,42 @@ function tasks(n){
  const route=[];
  const add=(name,detail,done,cmd,label,qty=0)=>route.push({name,detail,done,cmd,label,qty});
  if(n===0){
-   add('Send første pakke','Plukk varen og pakk den ved bordet.',s.shipped>0,'warehouse flow','Til lageret');
-   for(let j=0;j<2;j++)add('Ansett en '+roles[j].name.toLowerCase(),(j?'Sender 24':'Plukker 26')+' ordrer om dagen.',!!s.staff[j],'ops staff','Ansett',roles[j].fee)
+   add(tr('Send første pakke','Ship first order'),tr('Plukk varen og pakk den ved bordet.','Pick the item and pack it at the table.'),s.shipped>0,'warehouse flow',tr('Til lageret','Warehouse'));
+   for(let j=0;j<2;j++)add(tr('Ansett en ','Hire a ')+roles[j].name.toLowerCase(),(j?tr('Sender 24','Ships 24'):tr('Plukker 26','Picks 26'))+tr(' ordrer om dagen.',' orders a day.'),!!s.staff[j],'ops staff',tr('Ansett','Hire'),roles[j].fee)
  }
- if(n>0)add('Utvid sortimentet','Bestill en av de to nye varene.',pairs[n].some(i=>s.listed[i]),'catalog '+n,'Se varer');
+ if(n>0)add(tr('Utvid sortimentet','Expand range'),tr('Bestill en av de to nye varene.','Order one of the two new products.'),pairs[n].some(i=>s.listed[i]),'catalog '+n,tr('Se varer','View products'));
  for(let i of kits[n]){
     const u=upgrades[i];
-    add(u.name,u.desc,s.upgrades[i],'upgrade '+i,'Kjøp',u.cost);
-    if(i===0)add('Sett innkjøpsmål','Fordel plass mellom varene du selger.',sum(s.auto)>0,'buy auto','Fordel')
+    add(u.name,u.desc,s.upgrades[i],'upgrade '+i,tr('Kjøp','Buy'),u.cost);
+    if(i===0)add(tr('Sett innkjøpsmål','Set stock targets'),tr('Fordel plass mellom varene du selger.','Divide storage space among your products.'),sum(s.auto)>0,'buy auto',tr('Fordel','Allocate'))
  }
- if(n===0)add('Start en kampanje','Få flere ordrer når lageret har kapasitet.',sum(s.ads)>0||s.today.ads>0||s.history.some(d=>d.ads>0),'ads','Til Marked');
- if(n===1)add('Hold en livesending','Ansett en vert og vis frem en vare.',!!s.live||!!s.cooldown||s.liveSold>0||s.liveLost>0,'ads live','Til studio');
- if(n===4)add('Nå 100 millioner','Minst 10 % driftsmargin ved dagens slutt.',s.goal>=goals.length,'finance goals','Se mål');
+ if(n===0)add(tr('Start en kampanje','Launch a campaign'),tr('Få flere ordrer når lageret har kapasitet.','Attract more orders when your team can handle them.'),sum(s.ads)>0||s.today.ads>0||s.history.some(d=>d.ads>0),'ads',tr('Til Marked','Marketing'));
+ if(n===1)add(tr('Hold en livesending','Go live on TikTok'),tr('Ansett en vert og vis frem en vare.','Hire a host and show off a product.'),!!s.live||!!s.cooldown||s.liveSold>0||s.liveLost>0,'ads live',tr('Til studio','Open studio'));
+ if(n===4)add(tr('Nå 100 millioner','Reach 100M kr'),tr('Minst 10 % driftsmargin ved dagens slutt.','Finish the day with an operating margin of at least 10%.'),s.goal>=goals.length,'finance goals',tr('Se mål','View goals'));
  if(n<4){
     const w=warehouses[n+1];
-    add('Flytt til '+w.name,num(w.capacity)+' plasser · '+w.staff+' ansatte · '+kr(w.rent)+'/dag',s.warehouse>n,'warehouse rent','Se lokaler',w.fee)
+    add(tr('Flytt til ','Move to ')+w.name,num(w.capacity)+tr(' plasser · ',' slots · ')+w.staff+tr(' ansatte · ',' staff · ')+kr(w.rent)+tr('/dag','/day'),s.warehouse>n,'warehouse rent',tr('Se lokaler','View leases'),w.fee)
  }
  return route
 }
 function routeHint(){
  const path=tasks(s.warehouse),step=path.find(x=>!x.done);
- return {title:step?.name||'Alle trinn nådd',ratio:path.filter(x=>x.done).length/path.length}
+ return {title:step?.name||tr('Alle trinn nådd','All steps done'),ratio:path.filter(x=>x.done).length/path.length}
 }
 function buildingMap(n){
- return `<div class="townmap">${warehouses.map((w,i)=>`<button class="town ${i===n?'chosen':''} ${i<=s.warehouse?'built':'future'}" aria-pressed="${i===n}" aria-label="Nivå ${i+1} · ${w.name}" data-do="chapter ${i}">${estateArt(i)}<span>${i+1}</span></button>`).join('')}</div>`
+ return `<div class="townmap">${warehouses.map((w,i)=>`<button class="town ${i===n?'chosen':''} ${i<=s.warehouse?'built':'future'}" aria-pressed="${i===n}" aria-label="${tr('Nivå','Level')} ${i+1} · ${w.name}" data-do="chapter ${i}">${estateArt(i)}<span>${i+1}</span></button>`).join('')}</div>`
 }
 function pathPage(q){
  const n=chosenLevel,w=warehouses[n],built=n<=s.warehouse;
  const route=tasks(n),first=route.find(t=>!t.done);
- const status=n===s.warehouse?'Du er her':n<s.warehouse?'Tidligere lager':n===s.warehouse+1?'Neste lokale':'Krever '+warehouses[n-1].name;
+ const status=n===s.warehouse?tr('Du er her','You are here'):n<s.warehouse?tr('Tidligere lager','Previous site'):n===s.warehouse+1?tr('Neste lokale','Next site'):tr('Krever ','Requires ')+warehouses[n-1].name;
  return `<div class="growth">
- <div class="row spread"><h2>Fra garasje til sentrallager</h2><span class="pill">${n+1} / 5</span></div>
+ <div class="row spread"><h2>${tr('Fra garasje til sentrallager','From garage to central depot')}</h2><span class="pill">${n+1} / 5</span></div>
  ${buildingMap(n)}
- <div class="row chapter"><div><div class="small">${status}</div><h2>${w.name}</h2></div><div class="small">${num(w.capacity)} plasser<br>${w.staff} ansatte</div></div>
- ${!built?`<div class="movequote">${line('Leie per dag',kr(w.rent))}${n===s.warehouse+1?action('rent',n,undefined,'Flytt hit · '+kr(w.fee),'wide'):button('chapter '+(n-1),icon('lock',16)+' Se '+warehouses[n-1].name,'wide')}</div>`:''}
+ <div class="row chapter"><div><div class="small">${status}</div><h2>${w.name}</h2></div><div class="small">${num(w.capacity)} ${tr('plasser','slots')}<br>${w.staff} ${tr('ansatte','staff')}</div></div>
+ ${!built?`<div class="movequote">${line(tr('Leie per dag','Daily rent'),kr(w.rent))}${n===s.warehouse+1?action('rent',n,undefined,tr('Flytt hit · ','Move here · ')+kr(w.fee),'wide'):button('chapter '+(n-1),icon('lock',16)+tr(' Se ',' View ')+warehouses[n-1].name,'wide')}</div>`:''}
  ${n?rangeLink(n):s.warehouse===0?rangeLink():''}
- <div class="trail-label">${built?'Anbefalt rekkefølge':'Dette kan du gjøre her'}</div>
+ <div class="trail-label">${built?tr('Anbefalt rekkefølge','Suggested steps'):tr('Dette kan du gjøre her','Available here')}</div>
  <div class="trail">${route.map((t,i)=>{
    const next=t===first&&built,ok=t.done;
    const enabled=built&&!ok,instant=t.cmd.startsWith('upgrade '),afford=s.cash>=t.qty;
@@ -5288,70 +5757,70 @@ function pathPage(q){
    <div class="stepnum">${ok?icon('check',16):!built?icon('lock',16):i+1}</div>
    <div><h3>${t.name}</h3><div class="small">${t.detail}</div>
    ${enabled?`<div class="row spread taskact">${t.qty?`<b>${kr(t.qty)}</b>`:''}${button(t.cmd,t.label+icon('chevron',14),(!instant||afford?(next?'primary':''):'dim')+' tiny')}</div>`:!ok&&t.qty?`<strong>${kr(t.qty)}</strong>`:''}
-   ${next&&t.qty&&!afford?progress(s.cash/t.qty)+'<div class="small">Mangler '+kr(t.qty-s.cash)+'</div>':''}</div></article>`
+   ${next&&t.qty&&!afford?progress(s.cash/t.qty)+'<div class="small">'+tr('Mangler '+kr(t.qty-s.cash),kr(t.qty-s.cash)+' short')+'</div>':''}</div></article>`
  }).join('')}</div></div>
- <div class="note">Du kan velge utstyret i den rekkefølgen du vil. Lokalene leies i rekkefølge. Målet er 100 mill. kr i årstakt og 10 % driftsmargin.</div>${button('finance goals',icon('medal',23)+' Se økonomiske mål','wide')}`
+ <div class="note">${tr('Du kan velge utstyret i den rekkefølgen du vil. Lokalene leies i rekkefølge. Målet er 100 mill. kr i årstakt og 10 % driftsmargin.','Lease each site in order and buy equipment whenever you like. Aim for 100 million kr in annualized revenue and a 10% operating margin.')}</div>${button('finance goals',icon('medal',23)+tr(' Se økonomiske mål',' View financial goals'),'wide')}`
 }
 function leasing(q){
- return `<div class="summary">${icon('warehouse')}<b>${warehouses[s.warehouse].name}</b><span class="push">${kr(s.cash)} på konto</span></div>`+
+ return `<div class="summary">${icon('warehouse')}<b>${warehouses[s.warehouse].name}</b><span class="push">${kr(s.cash)} ${tr('på konto','available')}</span></div>`+
  warehouses.map((w,i)=>{
   const next=i===s.warehouse+1;
-  return `<div class="entry building ${next?'next':''}">${estateArt(i)}<div><h3>${i+1}. ${w.name}</h3><div class="small">${num(w.capacity)} plasser · ${w.staff} ansatte<br>${kr(w.rent)} i leie per dag${i?'<br>+ '+shelfNames(i):''}</div></div>
-  <div class="row spread">${i===s.warehouse?'<strong class="good">Her er du</strong>':i<s.warehouse?'<span class="small">Tidligere lokale</span>':next?action('rent',i,undefined,'Flytt · '+kr(w.fee)):`<span class="small">Etter ${warehouses[i-1].name}</span>`}${button('viewPath '+i,'Se nivå','tiny')}</div></div>`
- }).join('')+`<div class="note">Flytting er permanent. Du tar med varer, ansatte og utstyr. Den nye dagsleien erstatter den gamle.</div>`
+  return `<div class="entry building ${next?'next':''}">${estateArt(i)}<div><h3>${i+1}. ${w.name}</h3><div class="small">${num(w.capacity)} ${tr('plasser','slots')} · ${w.staff} ${tr('ansatte','staff')}<br>${kr(w.rent)} ${tr('i leie per dag','daily rent')}${i?'<br>+ '+shelfNames(i):''}</div></div>
+  <div class="row spread">${i===s.warehouse?'<strong class="good">'+tr('Her er du','You are here')+'</strong>':i<s.warehouse?'<span class="small">'+tr('Tidligere lokale','Previous site')+'</span>':next?action('rent',i,undefined,tr('Flytt · ','Move · ')+kr(w.fee)):`<span class="small">${tr('Etter','After')} ${warehouses[i-1].name}</span>`}${button('viewPath '+i,tr('Se nivå','View level'),'tiny')}</div></div>`
+ }).join('')+`<div class="note">${tr('Flytting er permanent. Du tar med varer, ansatte og utstyr. Den nye dagsleien erstatter den gamle.','Moves are permanent. You keep your stock, staff and equipment. The new daily rent replaces the old one.')}</div>`
 }
 
 function inbox(q){
  const items=s.returnQueue,t=s.today;
  const auto=s.upgrades[6],u=upgrades[6];
  const tally=items.filter(o=>o.resellable&&s.active[o.i]).length,canBatch=items.some(o=>!o.resellable)||(q.free&&tally);
- return `<div class="summary returnhead">${icon('rotate',28)}<div><h3>${items.length?num(items.length)+' til kontroll':'Ingen i kø'}</h3><div class="small">${num(q.free)} ledige plasser</div></div>
- ${items.length>1&&canBatch?button('processAll','Sorter alle','primary push'):'<div class="push small">'+(auto?'Automatisk':'Manuell kontroll')+'</div>'}</div>
- ${items.length?`<div class="small">Refusjonen er betalt. Salgbare varer kan legges på lager. Skadede varer må kasseres innen fristen.</div>`:''}
+ return `<div class="summary returnhead">${icon('rotate',28)}<div><h3>${items.length?num(items.length)+tr(' til kontroll',' to check'):tr('Ingen i kø','No returns')}</h3><div class="small">${num(q.free)} ${tr('ledige plasser',q.free===1?'free slot':'free slots')}</div></div>
+ ${items.length>1&&canBatch?button('processAll',tr('Sorter alle','Sort all'),'primary push'):'<div class="push small">'+(auto?tr('Automatisk','Automatic'):tr('Manuell kontroll','Manual check'))+'</div>'}</div>
+ ${items.length?`<div class="small">${tr('Refusjonen er betalt. Salgbare varer kan legges på lager. Skadede varer må kasseres innen fristen.','Customers have been refunded. Restock items you can resell and discard damaged ones before time runs out.')}</div>`:''}
  ${items.slice(0,12).map(o=>{
   const p=products[o.i],secs=Sim.remaining(s,o);
-  const blocked=!s.active[o.i]?'Ute av sortimentet':!q.free?'Lageret er fullt':'';
-  return `<div class="entry returncard"><div class="row">${item(prodIcons[o.i],p.name,'#'+o.id+' · '+kr(p.price)+' refundert')}<b class="pill ${secs<30?'bad':''}">${secs} s</b></div>
-  <div class="reason">${esc(o.reason)}</div>
-  <div class="small ${o.resellable&&!blocked?'good':'bad'}">${o.resellable?blocked||'Kan selges igjen · vareverdi '+kr(p.cost):'Kan ikke selges igjen'}</div>
+  const blocked=!s.active[o.i]?tr('Ute av sortimentet','Product paused'):!q.free?tr('Lageret er fullt','Warehouse full'):'';
+  return `<div class="entry returncard"><div class="row">${item(prodIcons[o.i],p.name,'#'+o.id+' · '+kr(p.price)+tr(' refundert',' refunded'))}<b class="pill ${secs<30?'bad':''}">${secs} s</b></div>
+  <div class="reason">${esc(msg(o.reason))}</div>
+  <div class="small ${o.resellable&&!blocked?'good':'bad'}">${o.resellable?blocked||tr('Kan selges igjen · vareverdi ','Resalable · value ')+kr(p.cost):tr('Kan ikke selges igjen','Cannot be resold')}</div>
   <div class="row spread">
-  ${button('discard '+o.id,'Kasser',o.resellable?'':'primary')}
-  ${!o.resellable||!s.active[o.i]?button('sku '+o.i,'Se varen'):!q.free?button('warehouse rent','Se lokaler'):action('restock',o.id,undefined,'Legg på lager')}
+  ${button('discard '+o.id,tr('Kasser','Discard'),o.resellable?'':'primary')}
+  ${!o.resellable||!s.active[o.i]?button('sku '+o.i,tr('Se varen','View item')):!q.free?button('warehouse rent',tr('Se lokaler','View leases')):action('restock',o.id,undefined,tr('Legg på lager','Restock'))}
   </div></div>`
  }).join('')}
- ${items.length>12?`<div class="note">Viser de 12 eldste returene.</div>`:''}
- <div class="card mt"><div class="row spread"><h2>Returstasjon</h2>${auto?'<span class="pill good">I drift</span>':icon('lock',20)}</div>
- <p>${auto?'Stasjonen sorterer fortløpende.':'Automatisk kontroll og sortering fra nærlageret.'} Varer uten plass eller ute av sortimentet blir liggende. Etter ${Sim.returnWindow} sekunder kasseres ubehandlede varer.</p>
- ${auto?'':s.warehouse<u.level?button('viewPath 1','Se neste nivå · '+kr(u.cost),'wide'):action('upgrade',6,undefined,'Kjøp stasjon · '+kr(u.cost),'wide')}</div>
- <div class="card mt"><h2>Returer i dag</h2>${line('Mottatt',num(t.returns))}${line('Tilbake på lager',t.restocked)}${line('Kassert',t.discarded)}${line('Refusjoner og gebyr',kr(t.refunds+t.returnCost))}${button('finance returns','Til returregnskapet','wide')}</div>`
+ ${items.length>12?`<div class="note">${tr('Viser de 12 eldste returene.','Showing the 12 oldest returns.')}</div>`:''}
+ <div class="card mt"><div class="row spread"><h2>${tr('Returstasjon','Returns station')}</h2>${auto?'<span class="pill good">'+tr('I drift','Active')+'</span>':icon('lock',20)}</div>
+ <p>${auto?tr('Stasjonen sorterer fortløpende.','The station sorts returns automatically.'):tr('Automatisk kontroll og sortering fra nærlageret.','Automatic sorting unlocks at the Local Depot.')} ${tr(`Varer uten plass eller ute av sortimentet blir liggende. Etter ${Sim.returnWindow} sekunder kasseres ubehandlede varer.`,`Items wait if the warehouse is full or sales are paused. Unprocessed returns are discarded after ${Sim.returnWindow} seconds.`)}</p>
+ ${auto?'':s.warehouse<u.level?button('viewPath 1',tr('Se neste nivå · ','View next level · ')+kr(u.cost),'wide'):action('upgrade',6,undefined,tr('Kjøp stasjon · ','Buy station · ')+kr(u.cost),'wide')}</div>
+ <div class="card mt"><h2>${tr('Returer i dag','Returns today')}</h2>${line(tr('Mottatt','Received'),num(t.returns))}${line(tr('Tilbake på lager','Restocked'),t.restocked)}${line(tr('Kassert','Discarded'),t.discarded)}${line(tr('Refusjoner og gebyr','Refunds and fees'),kr(t.refunds+t.returnCost))}${button('finance returns',tr('Til returregnskapet','View return costs'),'wide')}</div>`
 }
 function reviewLine(r){
- return `<div class="card review"><div class="row">${customer(r.name)}<div><h3>${esc(r.name)}</h3>${stars(r.stars,16)}</div><div class="small push">Dag ${r.day}<br>#${r.id}</div></div>
- <p>«${esc(r.text)}»</p>
+ return `<div class="card review"><div class="row">${customer(r.name)}<div><h3>${esc(r.name)}</h3>${stars(r.stars,16)}</div><div class="small push">${tr('Dag','Day')} ${r.day}<br>#${r.id}</div></div>
+ <p>${tr('«','“')}${esc(msg(r.text))}${tr('»','”')}</p>
  <button class="reviewlink" data-do="sku ${r.i}"><div class="mini-art">${art(r.i)}</div>${products[r.i].name}${icon('chevron',16)}</button></div>`
 }
 function feedback(q){
  const filtered=reviewFilter>=0,list=s.reviews.filter(r=>!filtered||r.i===reviewFilter);
- const diff=q.organic-q.organicBase;
- const status=q.favorite?'Kundefavoritt':s.reviewCount<24?num(s.reviewCount)+' / 24 omtaler':'Mål · 4,30 stjerner';
- const precision=q.rating?q.rating.toLocaleString('nb-NO',{minimumFractionDigits:2,maximumFractionDigits:2}):'–';
+ const diff=q.organic-q.organicBase,bonus=q.favorite?dec(.14*q.organicBase):'';
+ const status=q.favorite?tr('Kundefavoritt','Customer favorite'):s.reviewCount<24?num(s.reviewCount)+tr(' / 24 omtaler',' / 24 reviews'):tr('Mål · 4,30 stjerner','Goal · 4.30 stars');
+ const precision=q.rating?q.rating.toLocaleString(tr('nb-NO','en-US'),{minimumFractionDigits:2,maximumFractionDigits:2}):'–';
  return `<div class="card ratingcard"><div class="row spread">
  <div><strong>${precision}<small> / 5</small></strong>${stars(q.rating,21)}</div>
- <div class="scorestat"><h3 class="${signColor(diff)}">${impact(q)} fra omtaler</h3><div class="small">${num(s.reviewCount)} anmeldelser</div></div></div>
- ${line('Organiske ordrer per dag',dec(q.organicBase)+' → '+dec(q.organic),signColor(diff))}
- <div class="small">${s.reviewCount?'De siste 80 omtalene påvirker butikkens gratis trafikk. Kundene vurderer ventetid, varekvalitet og retur.':'De første omtalene kommer etter levering. God kvalitet og raske sendinger gir flere kunder uten annonser.'}</div></div>
- <div class="fanclub ${q.favorite?'active':''}">${icon('medal',30)}<div><h3>${status}</h3><div class="small">${q.favorite?'Du får '+dec(.14*q.organicBase)+' ekstra organiske ordrer per dag. Effekten er med i tallene over.':'Få merket Kundefavoritt med minst 24 omtaler og 4,30 stjerner. Da får du 14 % av grunntrafikken i bonus.'}</div></div></div>
- <div class="row spread feedtitle"><h3>${filtered?products[reviewFilter].name:'Siste anmeldelser'}</h3>
- ${filtered?button('allReviews','Vis alle','tiny'):button('buy range','Se sortiment','tiny')}</div>
- <div class="feed">${list.length?list.slice(0,18).map(reviewLine).join(''):'<div class="note">Ingen ferske anmeldelser ennå.</div>'}</div>`
+ <div class="scorestat"><h3 class="${signColor(diff)}">${impact(q)} ${tr('fra omtaler','from reviews')}</h3><div class="small">${num(s.reviewCount)} ${tr('anmeldelser',s.reviewCount===1?'review':'reviews')}</div></div></div>
+ ${line(tr('Organiske ordrer per dag','Organic orders per day'),dec(q.organicBase)+' → '+dec(q.organic),signColor(diff))}
+ <div class="small">${s.reviewCount?tr('De siste 80 omtalene påvirker butikkens gratis trafikk. Kundene vurderer ventetid, varekvalitet og retur.','Your last 80 reviews affect organic traffic. Customers rate wait times, product quality and returns.'):tr('De første omtalene kommer etter levering. God kvalitet og raske sendinger gir flere kunder uten annonser.','Reviews arrive after delivery. Good products and fast shipping bring in more customers without ads.')}</div></div>
+ <div class="fanclub ${q.favorite?'active':''}">${icon('medal',30)}<div><h3>${status}</h3><div class="small">${q.favorite?tr(`Du får ${bonus} ekstra organiske ordrer per dag. Effekten er med i tallene over.`,`The figures above include your bonus of ${bonus} extra organic ${bonus==='1'?'order':'orders'} per day.`):tr('Få merket Kundefavoritt med minst 24 omtaler og 4,30 stjerner. Da får du 14 % av grunntrafikken i bonus.','Earn the Customer favorite badge with at least 24 reviews and a 4.30 rating. It adds a bonus of 14% of your base organic traffic.')}</div></div></div>
+ <div class="row spread feedtitle"><h3>${filtered?products[reviewFilter].name:tr('Siste anmeldelser','Latest reviews')}</h3>
+ ${filtered?button('allReviews',tr('Vis alle','Show all'),'tiny'):button('buy range',tr('Se sortiment','View range'),'tiny')}</div>
+ <div class="feed">${list.length?list.slice(0,18).map(reviewLine).join(''):'<div class="note">'+tr('Ingen ferske anmeldelser ennå.','No recent reviews yet.')+'</div>'}</div>`
 }
 function skuControls(i){
  const off=!s.active[i],empty=!s.stock[i];
  const can=check(s,'toggleSku',i);
  return `<div class="skuactions">
- ${action('toggleSku',i,undefined,off?'Ta inn igjen':'Ta ut av sortimentet','wide')}
- <div class="small">${!can.ok?esc(can.msg):off?'Salget er satt på pause. Varene tar fortsatt plass på lageret.':'Stopper nye ordrer og påfyll. Allerede bestilte varer og ordrer blir levert.'}</div>
- ${off&&!empty?clearSku===i?`<div class="card"><h3>Selge ${s.stock[i]} stk. til restlager?</h3><p>Du får 60 % av innkjøpsprisen. Salget kan ikke angres.</p><div class="row spread">${button('unmark','Avbryt')}${action('clearance',i,undefined,'Selg alle')}</div></div>`:button('mark '+i,'Selg restlager · '+kr(s.stock[i]*products[i].cost*.6),'wide'):''}</div>`
+ ${action('toggleSku',i,undefined,off?tr('Ta inn igjen','Resume sales'):tr('Ta ut av sortimentet','Pause sales'),'wide')}
+ <div class="small">${!can.ok?esc(msg(can.msg)):off?tr('Salget er satt på pause. Varene tar fortsatt plass på lageret.','Sales are paused. These items still take up space.'):tr('Stopper nye ordrer og påfyll. Allerede bestilte varer og ordrer blir levert.','Stops new orders and restocking. Existing orders and deliveries still go through.')}</div>
+ ${off&&!empty?clearSku===i?`<div class="card"><h3>${tr(`Selge ${s.stock[i]} stk. til restlager?`,`Clear ${num(s.stock[i])} remaining ${s.stock[i]===1?'unit':'units'}?`)}</h3><p>${tr('Du får 60 % av innkjøpsprisen. Salget kan ikke angres.','You get 60% of the purchase cost. This sale is final.')}</p><div class="row spread">${button('unmark',tr('Avbryt','Cancel'))}${action('clearance',i,undefined,tr('Selg alle','Sell all'))}</div></div>`:button('mark '+i,tr('Selg restlager · ','Clear stock · ')+kr(s.stock[i]*products[i].cost*.6),'wide'):''}</div>`
 }
 function skuDetail(q,i){
  const p=products[i],m=Sim.sku(s,i);
@@ -5364,40 +5833,40 @@ function skuDetail(q,i){
  const sent=qtySent,rate=sent?pct(100*m.returns/sent):'–';
  const totalShare=q.share;
  const removal=s.active[i]?100*(1-Sim.rangeFactor(totalShare-p.share)/q.rangeFactor):0;
- return `<div class="row spread mb">${button('rangeHome','Alle varer','tiny')}<span class="pill ${s.active[i]?'good':'bad'}">${s.active[i]?'I salg':'På pause'}</span></div>
- <div class="card skuhead"><div class="row"><div class="productcell">${art(i)}</div><div><h2>${p.name}</h2>${stars(m.rating,18)}<div class="small">${m.reviewCount?score(m.rating)+' · '+num(m.reviewCount)+' omtaler':'Ingen omtaler ennå'}</div></div></div>
- ${line('Pris − varekost − frakt',kr(p.price)+' − '+num(p.cost)+' − '+num(Sim.freight))}
- ${line('Bidrag før retur',kr(m.unit)+' per stk.','good')}
- ${line('Anslått returandel',pct(m.returnRate*100),p.quality<3.5?'bad':'')}
- ${line('Returer / sendt',sent?num(m.returns)+' / '+num(sent)+' · '+rate:'Ingen nye salg')}
- ${line('Tapt på returer',kr(m.returnLoss),m.returnLoss?'bad':'')}${liquidation>0?line('Tap på restlager',kr(liquidation),'bad'):''}
- ${line('Samlet bidrag',kr(m.contribution),signColor(m.contribution))}
- <div class="small">Før annonser og faste kostnader. Tapet synker når du legger varer tilbake på lager.${m.legacySent?' Tallene gjelder fra oppdateringen.':''}</div></div>
- <div class="card mt"><div class="row spread"><h3>${num(s.stock[i])} på lager</h3><span class="small">${reach} % rekkevidde</span></div>
- ${alternative?line('Stjerner med / uten varen',score(q.rating)+' / '+score(alternative),alternative>q.rating+.04?'amber':''):''}
- <p>${p.quality<3.5?'Varen har høy risiko for kvalitetsklager. ':''}${s.active[i]&&totalShare>p.share?'Tar du den ut, synker rekkevidden med ca. '+pct(removal)+'. De siste 80 omtalene teller fortsatt.':'Et bredere sortiment når flere kunder.'}</p>
- ${s.active[i]?`<div class="row restock-links">${button('reorder '+i,'Bestill flere','tiny')}${button('replenish '+i,'Velg påfyll','tiny')}</div>`:''}
+ return `<div class="row spread mb">${button('rangeHome',tr('Alle varer','All products'),'tiny')}<span class="pill ${s.active[i]?'good':'bad'}">${s.active[i]?tr('I salg','Active'):tr('På pause','Paused')}</span></div>
+ <div class="card skuhead"><div class="row"><div class="productcell">${art(i)}</div><div><h2>${p.name}</h2>${stars(m.rating,18)}<div class="small">${m.reviewCount?score(m.rating)+' · '+num(m.reviewCount)+tr(' omtaler',m.reviewCount===1?' review':' reviews'):tr('Ingen omtaler ennå','No reviews yet')}</div></div></div>
+ ${line(tr('Pris − varekost − frakt','Price − cost − shipping'),kr(p.price)+' − '+num(p.cost)+' − '+num(Sim.freight))}
+ ${line(tr('Bidrag før retur','Before returns'),kr(m.unit)+tr(' per stk.',' per unit'),'good')}
+ ${line(tr('Anslått returandel','Expected return rate'),pct(m.returnRate*100),p.quality<3.5?'bad':'')}
+ ${line(tr('Returer / sendt','Returned / shipped'),sent?num(m.returns)+' / '+num(sent)+' · '+rate:tr('Ingen nye salg','No new sales'))}
+ ${line(tr('Tapt på returer','Loss on returns'),kr(m.returnLoss),m.returnLoss?'bad':'')}${liquidation>0?line(tr('Tap på restlager','Clearance loss'),kr(liquidation),'bad'):''}
+ ${line(tr('Samlet bidrag','Total contribution'),kr(m.contribution),signColor(m.contribution))}
+ <div class="small">${tr('Før annonser og faste kostnader. Tapet synker når du legger varer tilbake på lager.','Excludes ads and fixed costs. Restocking returns reduces your losses.')}${m.legacySent?tr(' Tallene gjelder fra oppdateringen.',' Figures start from the update.'):''}</div></div>
+ <div class="card mt"><div class="row spread"><h3>${num(s.stock[i])} ${tr('på lager','in stock')}</h3><span class="small">${reach}${tr(' % rekkevidde','% reach')}</span></div>
+ ${alternative?line(tr('Stjerner med / uten varen','Stars with / without item'),score(q.rating)+' / '+score(alternative),alternative>q.rating+.04?'amber':''):''}
+ <p>${p.quality<3.5?tr('Varen har høy risiko for kvalitetsklager. ','Customers may complain about the quality. '):''}${s.active[i]&&totalShare>p.share?tr('Tar du den ut, synker rekkevidden med ca. ','Pausing sales cuts reach by about ')+pct(removal)+tr('. De siste 80 omtalene teller fortsatt.','. The last 80 reviews still count.'):tr('Et bredere sortiment når flere kunder.','A wider range reaches more customers.')}</p>
+ ${s.active[i]?`<div class="row restock-links">${button('reorder '+i,tr('Bestill flere','Order more'),'tiny')}${button('replenish '+i,tr('Velg påfyll','Auto-restock'),'tiny')}</div>`:''}
  ${skuControls(i)}</div>
- <div class="row spread feedtitle"><h3>Kundene sier</h3>${button('reviewsFor '+i,'Vis omtaler','tiny')}</div>${reviews.length?reviews.slice(0,3).map(reviewLine).join(''):'<div class="note">Ingen ferske anmeldelser av denne varen.</div>'}`
+ <div class="row spread feedtitle"><h3>${tr('Kundene sier','Reviews')}</h3>${button('reviewsFor '+i,tr('Vis omtaler','See reviews'),'tiny')}</div>${reviews.length?reviews.slice(0,3).map(reviewLine).join(''):'<div class="note">'+tr('Ingen ferske anmeldelser av denne varen.','No recent reviews for this product.')+'</div>'}`
 }
 // Each warehouse unlocks a pair. Buying the first shipment is always optional.
 const pairs=warehouses.map((w,level)=>products.flatMap((p,i)=>p.level===level?[i]:[]));
 const firstOrder=i=>s.incoming.find(o=>o.i===i&&o.launch);
 const shelfArt=level=>`<span class="pair-art">${pairs[level].map(i=>`<span>${art(i)}</span>`).join('')}</span>`;
-const shelfNames=level=>pairs[level].map(i=>products[i].name).join(' og ');
+const shelfNames=level=>pairs[level].map(i=>products[i].name).join(tr(' og ',' and '));
 function nextShelf(){
  const ready=products.filter((p,i)=>p.level<=s.warehouse&&!s.listed[i]);
  const onWay=s.incoming.find(o=>o.launch);
  const level=onWay?products[onWay.i].level:ready.at(-1)?.level||Math.min(warehouses.length-1,s.warehouse+1);
- let label='Alle varer tatt inn';
- if(onWay)label='Første levering på vei';
- else if(ready.length)label=ready.length===1?'Én ny vare tilgjengelig':ready.length+' nye varer tilgjengelig';
- else if(level>s.warehouse)label='To nye i '+warehouses[level].name;
+ let label=tr('Alle varer tatt inn','All products added');
+ if(onWay)label=tr('Første levering på vei','First batch on the way');
+ else if(ready.length)label=ready.length===1?tr('Én ny vare tilgjengelig','1 new product available'):ready.length+tr(' nye varer tilgjengelig',' new products available');
+ else if(level>s.warehouse)label=tr('To nye i ','Two new items at ')+warehouses[level].name;
  return {level,label,complete:!onWay&&!ready.length&&level===s.warehouse}
 }
 function rangeLink(level=0){
  const next=nextShelf(),n=level||next.level;
- const title=level?(level>s.warehouse?'Låses opp her':'Nye varer på nivå '+(level+1)):next.complete?'Varekatalog':'Utvid sortimentet';
+ const title=level?(level>s.warehouse?tr('Låses opp her','Unlocks here'):tr('Nye varer på nivå ','New at level ')+(level+1)):next.complete?tr('Varekatalog','Catalog'):tr('Utvid sortimentet','Expand range');
  return `<button class="range-link" data-do="catalog ${n}">
  ${shelfArt(n)}<span><strong>${title}</strong><span class="small">${level?shelfNames(n):next.label}</span></span>${icon('chevron',18)}</button>`
 }
@@ -5410,53 +5879,53 @@ function offer(q,i){
  let controls='';
  if(!locked){
    if(pending){
-     controls=`<div class="transit">${icon('truck',25)}${num(pending.qty)} på vei</div>
-     ${paused?button('toggle',icon('play',15)+' Fortsett','wide primary'):progress(1-pending.left/Sim.lead)}<div class="small">I salg om ${Math.ceil(pending.left)} s</div>`
+     controls=`<div class="transit">${icon('truck',25)}${num(pending.qty)} ${tr('på vei','inbound')}</div>
+     ${paused?button('toggle',icon('play',15)+tr(' Fortsett',' Resume'),'wide primary'):progress(1-pending.left/Sim.lead)}<div class="small">${tr('I salg om','Active in')} ${Math.ceil(pending.left)} s</div>`
    }else if(s.listed[i]){
-     controls=`<strong class="${s.active[i]?'good':'amber'}">${s.active[i]?'I salg':'På pause'}</strong>
-       <div class="small">${num(s.stock[i])} på lager</div>${button('sku '+i,'Se vare'+icon('chevron',15),'wide')}`
+     controls=`<strong class="${s.active[i]?'good':'amber'}">${s.active[i]?tr('I salg','Active'):tr('På pause','Paused')}</strong>
+       <div class="small">${num(s.stock[i])} ${tr('på lager','in stock')}</div>${button('sku '+i,tr('Se vare','View item')+icon('chevron',15),'wide')}`
    }else{
      const r=check(s,'launch',i,count);
-     controls=stepper('launch',i,'første bestilling av '+p.name,count,1,warehouses[s.warehouse].capacity)+
-      action('launch',i,count,'Kjøp · '+kr(count*p.cost),'wide'+(count*p.cost>=100000?' large-total':''))+
-      (r.ok?'':`<span class="small bad">${q.free<count?num(q.free)+(q.free===1?' ledig plass':' ledige plasser'):'Mangler '+kr(Math.ceil(count*p.cost-s.cash))}</span>`)
+     controls=stepper('launch',i,tr('første bestilling av ','first order of ')+p.name,count,1,warehouses[s.warehouse].capacity)+
+      action('launch',i,count,tr('Kjøp · ','Buy · ')+kr(count*p.cost),'wide'+(count*p.cost>=100000?' large-total':''))+
+      (r.ok?'':`<span class="small bad">${q.free<count?num(q.free)+(q.free===1?tr(' ledig plass',' free slot'):tr(' ledige plasser',' free slots')):tr('Mangler '+kr(Math.ceil(count*p.cost-s.cash)),kr(Math.ceil(count*p.cost-s.cash))+' short')}</span>`)
    }
  }
  return `<article class="offer ${risk?'risky':''}">
    <div class="window"><div class="showpiece">${art(i)}</div></div>
    <h3>${p.name}</h3>
    <div class="terms">
-    <div><span>Inn</span><strong>${kr(p.cost)}</strong></div>
-    <div><span>Ut</span><strong>${kr(p.price)}</strong></div>
+    <div><span>${tr('Inn','Cost')}</span><strong>${kr(p.cost)}</strong></div>
+    <div><span>${tr('Ut','Price')}</span><strong>${kr(p.price)}</strong></div>
    </div>
    <div class="prospect">
-    <strong class="good">+${kr(m.unit)}</strong><div class="small unit-hint">før retur</div>
-    <div class="small ${risk?'bad':''}">${pct(m.returnRate*100)} retur</div>
-    <div class="small ${risk?'bad':''}">${risk?'Fare for klager':p.quality>=4.5?'Høy kvalitet':'Normal kvalitet'}</div>
+    <strong class="good">+${kr(m.unit)}</strong><div class="small unit-hint">${tr('før retur','before returns')}</div>
+    <div class="small ${risk?'bad':''}">${pct(m.returnRate*100)} ${tr('retur','returns')}</div>
+    <div class="small ${risk?'bad':''}">${risk?tr('Fare for klager','Risk of complaints'):p.quality>=4.5?tr('Høy kvalitet','High quality'):tr('Normal kvalitet','Standard quality')}</div>
    </div>
    ${locked?'':`<div class="launch-order">
-   ${!s.listed[i]?`<div class="small">+${pct(estimate*100)} rekkevidde</div>`:''}
+   ${!s.listed[i]?`<div class="small">+${pct(estimate*100)} ${tr('rekkevidde','reach')}</div>`:''}
    ${controls}</div>`}
  </article>`
 }
 function catalogPage(q,n){
  const w=warehouses[n],locked=n>s.warehouse;
- let help='Velg antall med − og +. Salget starter ved levering om '+Sim.lead+' spillsekunder. Du velger selv om du vil ha påfyll.';
+ let help=tr(`Velg antall med − og +. Salget starter ved levering om ${Sim.lead} spillsekunder. Du velger selv om du vil ha påfyll.`,`Choose a quantity with − and +. Sales start when the stock arrives in ${Sim.lead} game seconds. Restocking is optional.`);
  if(pairs[n].every(i=>s.listed[i])){
-   help=pairs[n].some(firstOrder)?'Nye varer legges automatisk ut for salg ved levering. Du velger selv om du vil ha påfyll.':
-      'Begge varene er tatt inn. Trykk på «Se vare» for å bestille flere, velge påfyll eller sette salget på pause og starte det igjen.'
+   help=pairs[n].some(firstOrder)?tr('Nye varer legges automatisk ut for salg ved levering. Du velger selv om du vil ha påfyll.','Sales begin automatically on delivery. Restocking is optional.'):
+      tr('Begge varene er tatt inn. Trykk på «Se vare» for å bestille flere, velge påfyll eller sette salget på pause og starte det igjen.','Both products have been added. Tap “View item” to order more, set up restocking or pause and resume sales.')
  }
  return `<div class="catalog">
-   <div class="row spread shelf-title">${button('rangeHome','Alle varer','tiny')}
-    <div><h2>${w.name}</h2><span class="small">${locked?'Ikke låst opp':num(q.free)+(q.free===1?' ledig plass':' ledige plasser')}</span></div></div>
+   <div class="row spread shelf-title">${button('rangeHome',tr('Alle varer','All products'),'tiny')}
+    <div><h2>${w.name}</h2><span class="small">${locked?tr('Ikke låst opp','Locked'):num(q.free)+(q.free===1?tr(' ledig plass',' free slot'):tr(' ledige plasser',' free slots'))}</span></div></div>
    <div class="shelves">${warehouses.slice(1).map((v,j)=>{
      const l=j+1,done=pairs[l].every(i=>s.listed[i]&&!firstOrder(i));
-     return `<button data-do="catalog ${l}" aria-label="Nivå ${l+1} · ${v.name} · ${shelfNames(l)}" aria-pressed="${l===n}">
-       ${shelfArt(l)}<span>${l>s.warehouse?icon('lock',14):done?icon('check',14):''}Nivå ${l+1}</span></button>`
+     return `<button data-do="catalog ${l}" aria-label="${tr('Nivå','Level')} ${l+1} · ${v.name} · ${shelfNames(l)}" aria-pressed="${l===n}">
+       ${shelfArt(l)}<span>${l>s.warehouse?icon('lock',14):done?icon('check',14):''}${tr('Nivå','Level')} ${l+1}</span></button>`
    }).join('')}</div>
    <div class="offers">${pairs[n].map(i=>offer(q,i)).join('')}</div>
-   ${locked?`<div class="unlock-note">${button('viewPath '+n,icon('lock',17)+' Se nivå '+(n+1)+' i vekstplanen','wide')}
-     <p>Flytt til ${w.name} for å kunne kjøpe disse varene. Du velger selv hva du tar inn.</p></div>`:
+   ${locked?`<div class="unlock-note">${button('viewPath '+n,icon('lock',17)+tr(' Se nivå ',' View level ')+(n+1)+tr(' i vekstplanen',' in the growth plan'),'wide')}
+     <p>${tr(`Flytt til ${w.name} for å kunne kjøpe disse varene. Du velger selv hva du tar inn.`,`Move to ${w.name} to unlock these products. You choose which ones to stock.`)}</p></div>`:
      `<div class="order-note">
      <p>${help}</p></div>`}
  </div>`
@@ -5464,148 +5933,153 @@ function catalogPage(q,n){
 function assortment(q){
  if(catalogLevel)return catalogPage(q,catalogLevel);
  if(inspectSku>=0)return skuDetail(q,inspectSku);
- return `<div class="summary">${icon('buy',24)}<b>${s.active.filter(Boolean).length} av ${products.length} i salg</b><span class="push">${pct(q.rangeFactor*100)} rekkevidde</span></div>
+ return `<div class="summary">${icon('buy',24)}<b>${s.active.filter(Boolean).length} ${tr('av','of')} ${products.length} ${tr('i salg','active')}</b><span class="push">${pct(q.rangeFactor*100)} ${tr('rekkevidde','reach')}</span></div>
  ${rangeLink()}
- <div class="small">Trykk på en vare for å se bidrag, lese omtaler eller endre utvalget.</div>
+ <div class="small">${tr('Trykk på en vare for å se bidrag, lese omtaler eller endre utvalget.','Tap a product to see its contribution, read reviews or change your range.')}</div>
  ${products.map((p,i)=>{
    if(!s.listed[i]||firstOrder(i))return '';
    const m=Sim.sku(s,i),flag=p.quality<3.5||m.reviewCount>=3&&m.rating<3.5;
    return `<button class="skurow ${s.active[i]?'':'off'}" data-do="sku ${i}"><div class="productcell">${art(i)}</div>
-   <div class="skutext"><h3>${p.name}</h3><div class="small">${kr(m.unit)} før retur</div><div class="small ${flag?'bad':''}">${pct(m.returnRate*100)} forventet retur</div></div>
-   <div class="skustar">${starIcon(!!m.rating)}${score(m.rating)}<div class="small ${flag?'bad':''}">${s.active[i]?flag?'Risiko':num(m.sent)+' solgt':'Pauset'}</div></div>${icon('chevron',15)}</button>`
+   <div class="skutext"><h3>${p.name}</h3><div class="small">${kr(m.unit)} ${tr('før retur','before returns')}</div><div class="small ${flag?'bad':''}">${pct(m.returnRate*100)} ${tr('forventet retur','expected returns')}</div></div>
+   <div class="skustar">${starIcon(!!m.rating)}${score(m.rating)}<div class="small ${flag?'bad':''}">${s.active[i]?flag?tr('Risiko','Risk'):num(m.sent)+tr(' solgt',' sold'):tr('Pauset','Paused')}</div></div>${icon('chevron',15)}</button>`
  }).join('')}
- <div class="note">De seks startvarene gir 100 % rekkevidde. Flere aktive varer øker rekkevidden i annonser og organisk salg. Dårlige omtaler kan koste deg gratis trafikk på tvers av alle varene.</div>`
+ <div class="note">${tr('De seks startvarene gir 100 % rekkevidde. Flere aktive varer øker rekkevidden i annonser og organisk salg. Dårlige omtaler kan koste deg gratis trafikk på tvers av alle varene.','Your six starting products give you 100% reach. More active products increase paid and organic reach. Bad reviews can reduce organic traffic across your store.')}</div>`
 }
 
 function warehouse(q,w){
  if(section==='rent')return leasing(q);
  if(section==='returns')return inbox(q);
 
-
  if(section==='queue'){
    let orders=s.packQueue.concat(s.pickQueue).slice(0,20);
-   return `<div class="summary"><b>${num(s.pick+s.pack)} ordrer</b> Maks ${q.backlogCap} i kø · Varen er reservert når kunden bestiller.</div>`+
-   (orders.map((o,i)=>`<div class="entry">${item(prodIcons[o.i],'#'+o.id+' · '+products[o.i].name,'Dag '+o.day+' · '+o.source,products[o.i].color)}<b>${kr(products[o.i].price)}</b><span class="pill ${i<s.pack?'good':'amber'}">${i<s.pack?'Klar for pakk':'Venter på plukk'}</span></div>`).join('')||'<div class="note">Ingen ordrer venter. Øk markedsføringen for å hente flere kunder.</div>')+(s.pick+s.pack>20?'<p>Viser de første 20 ordrene i køen.</p>':'')
+   return `<div class="summary"><b>${tr(num(s.pick+s.pack)+' ordrer',enCount(s.pick+s.pack,'order'))}</b> ${tr(`Maks ${q.backlogCap} i kø · Varen er reservert når kunden bestiller.`,`Queue limit ${num(q.backlogCap)} · Items are reserved at checkout.`)}</div>`+
+   (orders.map((o,i)=>`<div class="entry">${item(prodIcons[o.i],'#'+o.id+' · '+products[o.i].name,tr('Dag ','Day ')+o.day+' · '+esc(msg(o.source)),products[o.i].color)}<b>${kr(products[o.i].price)}</b><span class="pill ${i<s.pack?'good':'amber'}">${i<s.pack?tr('Klar for pakk','Ready to pack'):tr('Venter på plukk','Waiting for pick')}</span></div>`).join('')||tr('<div class="note">Ingen ordrer venter. Øk markedsføringen for å hente flere kunder.</div>','<div class="note">No orders in the queue. Try running an ad to attract more customers.</div>'))+(s.pick+s.pack>20?tr('<p>Viser de første 20 ordrene i køen.</p>','<p>Showing the first 20 orders in the queue.</p>'):'')
  }
- return `<div class="grid three mb">${card('Ordrer i dag',s.today.orders,s.today.lost+' tapte salg')}${card('Plukket',s.pack,'Klar til å sende')}${card('Sendt i dag',s.today.shipped,kr(s.today.revenue)+' i omsetning','good')}</div>
- <div class="grid two">${['pick','pack'].map((a,i)=>{let o=(i?s.packQueue:s.pickQueue)[0];return `<div class="card stack"><h2>${i?'02  /  Pakk og send':'01  /  Plukk varer'}</h2><div class="small">${s[a]} venter · ${s.staff[i]} ansatte · ${i?q.packRate:q.pickRate} per dag</div><div class="line">${o?'<b>#'+o.id+' · '+products[o.i].name+'</b><span>'+kr(products[o.i].price)+'</span>':'<span>Køen er tom.</span>'}</div>${action(a,undefined,undefined,i?'Pakk og send':'Plukk','wide')}</div>`}).join('')}</div>
- <div class="card mt"><div class="row spread"><h2>${w.name}</h2>${button('warehouse rent','Lei større lager '+icon('chevron',14),'tiny')}</div>${progress(q.used/w.capacity)}
- <div class="small">${q.stock} varer på lager + ${q.inbound} på vei · ${num(q.free)} ledige plasser</div></div>
- <div class="note">Forventet etterspørsel er <strong>${num(q.demand)} ordrer per dag</strong>. De ansatte kan plukke og pakke ${q.throughput} per dag. Du kan alltid hjelpe til selv.</div>`
+ return `<div class="grid three mb">${card(tr('Ordrer i dag','Orders today'),tr(s.today.orders,num(s.today.orders)),tr(s.today.lost+' tapte salg',enCount(s.today.lost,'lost sale')))}${card(tr('Plukket','Picked'),tr(s.pack,num(s.pack)),tr('Klar til å sende','Ready to pack'))}${card(tr('Sendt i dag','Shipped today'),tr(s.today.shipped,num(s.today.shipped)),kr(s.today.revenue)+tr(' i omsetning',' in revenue'),'good')}</div>
+ <div class="grid two">${['pick','pack'].map((a,i)=>{let o=(i?s.packQueue:s.pickQueue)[0];return `<div class="card stack"><h2>${i?tr('02  /  Pakk og send','02  /  Pack & ship'):tr('01  /  Plukk varer','01  /  Pick items')}</h2><div class="small">${tr(s[a],num(s[a]))}${tr(' venter · ',' waiting · ')}${s.staff[i]}${tr(' ansatte · ',' staff · ')}${tr(i?q.packRate:q.pickRate,num(i?q.packRate:q.pickRate))}${tr(' per dag',' per day')}</div><div class="line">${o?'<b>#'+o.id+' · '+products[o.i].name+'</b><span>'+kr(products[o.i].price)+'</span>':tr('<span>Køen er tom.</span>','<span>Queue empty.</span>')}</div>${action(a,undefined,undefined,i?tr('Pakk og send','Pack & ship'):tr('Plukk','Pick item'),'wide')}</div>`}).join('')}</div>
+ <div class="card mt"><div class="row spread"><h2>${w.name}</h2>${button('warehouse rent',tr('Lei større lager ','Expand ')+icon('chevron',14),'tiny')}</div>${progress(q.used/w.capacity)}
+ <div class="small">${tr(`${q.stock} varer på lager + ${q.inbound} på vei · ${num(q.free)} ledige plasser`,`${num(q.stock)} in stock + ${num(q.inbound)} inbound · ${enCount(q.free,'free slot')}`)}</div></div>
+ <div class="note">${tr(`Forventet etterspørsel er <strong>${num(q.demand)} ordrer per dag</strong>. De ansatte kan plukke og pakke ${q.throughput} per dag. Du kan alltid hjelpe til selv.`,`Expect <strong>${enCount(Math.round(q.demand),'order')} per day</strong>. Your team can pick and pack ${num(q.throughput)} per day. You can always pitch in.`)}</div>`
 }
+function enCount(n,noun){return num(n)+' '+noun+(n===1?'':'s')}
 function purchasing(q,w){
  if(section==='range')return assortment(q);
  const auto=section==='auto';
- let head=`<div class="summary"><b>${num(q.free)} ledige plasser</b><span>${num(q.stock)} på lager</span><span>${q.inbound} på vei</span><span class="push">Levering om ${Sim.lead} s</span></div>`;
- if(section==='inbound')return head+(s.incoming.map(o=>`<div class="entry">${item(prodIcons[o.i],o.qty+' × '+products[o.i].name,o.launch?'Ny i sortimentet':o.auto?'Automatisk innkjøp':'Manuell bestilling',products[o.i].color)}<b>${kr(products[o.i].cost*o.qty)}</b><div class="pill amber">${Math.ceil(o.left)} s igjen</div></div>`).join('')||'<div class="note">Ingen leveranser er på vei akkurat nå.</div>'+button('buy order','Bestill varer','primary'));
+ let head=`<div class="summary"><b>${tr(num(q.free)+' ledige plasser',enCount(q.free,'free slot'))}</b><span>${num(q.stock)}${tr(' på lager',' in stock')}</span><span>${tr(q.inbound+' på vei',num(q.inbound)+' inbound')}</span><span class="push">${tr('Levering om ','Delivery in ')}${Sim.lead} s</span></div>`;
+ if(section==='inbound')return head+(s.incoming.map(o=>`<div class="entry">${item(prodIcons[o.i],tr(o.qty,num(o.qty))+' × '+products[o.i].name,o.launch?tr('Ny i sortimentet','New product'):o.auto?tr('Automatisk innkjøp','Auto-restock'):tr('Manuell bestilling','Manual order'),products[o.i].color)}<b>${kr(products[o.i].cost*o.qty)}</b><div class="pill amber">${Math.ceil(o.left)}${tr(' s igjen',' s left')}</div></div>`).join('')||tr('<div class="note">Ingen leveranser er på vei akkurat nå.</div>','<div class="note">No deliveries on the way.</div>')+button('buy order',tr('Bestill varer','Order stock'),'primary'));
  if(!auto)head+=rangeLink();
- if(auto&&!s.upgrades[0])return head+`<div class="card"><h2>Hold lageret fylt</h2><p>Angi en ønsket beholdning per vare. Når halvparten er solgt, bestiller systemet påfyll. Det tar hensyn til kontosaldo, ledige plasser og varer på vei.</p>${action('upgrade',0,undefined,'Aktiver for '+kr(upgrades[0].cost))}</div>`;
- if(auto)head=`<div class="summary fillhead"><h3>Fordel etter etterspørsel</h3><span class="push small">av ${num(w.capacity)} plasser</span>
- ${stepper('target',0,'samlet innkjøpsmål',totalTarget(),0,w.capacity)}
- <div class="row spread">${button('autofill 0','Slå av')}${button('spread','Fordel','primary')}</div></div>`;
+ if(auto&&!s.upgrades[0])return head+`<div class="card"><h2>${tr('Hold lageret fylt','Keep your shelves stocked')}</h2><p>${tr('Angi en ønsket beholdning per vare. Når halvparten er solgt, bestiller systemet påfyll. Det tar hensyn til kontosaldo, ledige plasser og varer på vei.','Set a stock target for each product. At half the target, auto-restock orders more based on available cash, free space and incoming deliveries.')}</p>${action('upgrade',0,undefined,tr('Aktiver for ','Enable for ')+kr(upgrades[0].cost))}</div>`;
+ if(auto)head=`<div class="summary fillhead"><h3>${tr('Fordel etter etterspørsel','Split by demand')}</h3><span class="push small">${tr(`av ${num(w.capacity)} plasser`,`of ${num(w.capacity)} slots`)}</span>
+ ${stepper('target',0,tr('samlet innkjøpsmål','total stock target'),totalTarget(),0,w.capacity)}
+ <div class="row spread">${button('autofill 0',tr('Slå av','Turn off'))}${button('spread',tr('Fordel','Allocate'),'primary')}</div></div>`;
  return head+products.map((p,i)=>{
    if(!s.active[i])return '';
    const pending=s.incoming.filter(o=>o.i===i),inc=sum(pending.map(o=>o.qty));
    const v=auto?(autoDraft[i]??s.auto[i]):qty[i],key=auto?'auto':'buy';
-   return `<div class="entry purchase-row">${item(prodIcons[i],p.name,kr(p.cost)+' inn · '+kr(p.price)+' ut<br>'+num(100*(1-p.cost/p.price))+' % brutto',p.color)}
-   <div class="stock"><b class="${s.stock[i]<3?'amber':''}">${s.stock[i]} stk.</b><div class="small">${auto?'Mål '+s.auto[i]:inc?'+'+inc+' om '+Math.ceil(pending[0].left)+' s':num(p.share/q.share*100)+' % av ordrene'}</div></div>
-   <div class="row controls">${stepper(key,i,p.name+' antall',v,auto?0:1,w.capacity)}
-   ${action(key,i,v,auto?'Lagre mål':'Kjøp · '+kr(p.cost*v),'purchase')}</div></div>`
- }).join('')+`<div class="note">${auto?'Ved halv beholdning bestilles påfyll. Velg 0 for å stoppe påfyll av én vare. Husk å øke målene når du leier større lager.':'En ordre inneholder én vare. Frakt koster '+kr(Sim.freight)+' per ordre. Beholdningen er fratrukket reserverte varer.'}</div>`
+   return `<div class="entry purchase-row">${item(prodIcons[i],p.name,tr(kr(p.cost)+' inn · '+kr(p.price)+' ut<br>'+num(100*(1-p.cost/p.price))+' % brutto',kr(p.cost)+' cost · '+kr(p.price)+' retail<br>'+num(100*(1-p.cost/p.price))+'% gross margin'),p.color)}
+   <div class="stock"><b class="${s.stock[i]<3?'amber':''}">${tr(s.stock[i]+' stk.',enCount(s.stock[i],'unit'))}</b><div class="small">${auto?tr('Mål '+s.auto[i],'Target '+num(s.auto[i])):inc?tr('+'+inc+' om '+Math.ceil(pending[0].left)+' s','+'+num(inc)+' in '+Math.ceil(pending[0].left)+' s'):num(p.share/q.share*100)+tr(' % av ordrene','% of orders')}</div></div>
+   <div class="row controls">${stepper(key,i,p.name+tr(' antall',' quantity'),v,auto?0:1,w.capacity)}
+   ${action(key,i,v,auto?tr('Lagre mål','Save target'):tr('Kjøp · ','Buy · ')+kr(p.cost*v),'purchase')}</div></div>`
+ }).join('')+`<div class="note">${auto?tr('Ved halv beholdning bestilles påfyll. Velg 0 for å stoppe påfyll av én vare. Husk å øke målene når du leier større lager.','Auto-restock orders more when stock falls to half the target. Set a target to 0 to stop reordering that item. Raise your targets when you move to a larger warehouse.'):tr('En ordre inneholder én vare. Frakt koster '+kr(Sim.freight)+' per ordre. Beholdningen er fratrukket reserverte varer.','Each order contains one item. Shipping costs '+kr(Sim.freight)+' per order. Stock counts exclude reserved items.')}</div>`
 }
 
 function marketing(q){
  if(section==='reviews')return feedback(q);
  if(section==='live'){
   const id=s.live?s.featured:feature,p=products[id],host=s.staff[2];
-  return `<div class="grid two"><div class="card stack"><div class="row spread"><h2>${portraits.host}TikTok Live</h2><span class="pill ${s.live?'bad':'amber'}">${s.live?'● LIVE · '+Math.ceil(s.live)+' s':host?s.cooldown?'Pause · '+Math.ceil(s.cooldown)+' s':'Klar':'Mangler vert'}</span></div>
-  <p>Vis fram én vare i ${Sim.duration} sekunder. Flere TikTok-annonser gir flere seere. Verten kan starte én sending per spillminutt.</p>
-  <div class="live-product"><div class="productcell">${art(id)}</div><div><div class="small">Produkt i sendingen</div><h3>${p.name}</h3></div></div>
-  ${s.live?'':`<div class="step feature-step"><button class="btn" data-do="step feature 0 -1" aria-label="Forrige produkt">${icon('minus',18)}</button><output id="feature">Vare ${s.active.slice(0,id+1).filter(Boolean).length} av ${s.active.filter(Boolean).length}</output><button class="btn" data-do="step feature 0 1" aria-label="Neste produkt">${icon('plus',18)}</button></div>`}
+  return `<div class="grid two"><div class="card stack"><div class="row spread"><h2>${portraits.host}TikTok Live</h2><span class="pill ${s.live?'bad':'amber'}">${s.live?'● LIVE · '+Math.ceil(s.live)+' s':host?s.cooldown?tr('Pause · ','Break · ')+Math.ceil(s.cooldown)+' s':tr('Klar','Ready'):tr('Mangler vert','No host')}</span></div>
+  <p>${tr(`Vis fram én vare i ${Sim.duration} sekunder. Flere TikTok-annonser gir flere seere. Verten kan starte én sending per spillminutt.`,`Showcase one product for ${Sim.duration} seconds. TikTok ads attract more viewers. Your host can go live once per game minute.`)}</p>
+  <div class="live-product"><div class="productcell">${art(id)}</div><div><div class="small">${tr('Produkt i sendingen','Featured product')}</div><h3>${p.name}</h3></div></div>
+  ${s.live?'':`<div class="step feature-step"><button class="btn" data-do="step feature 0 -1" aria-label="${tr('Forrige produkt','Previous product')}">${icon('minus',18)}</button><output id="feature">${tr('Vare ','Item ')}${s.active.slice(0,id+1).filter(Boolean).length}${tr(' av ',' of ')}${s.active.filter(Boolean).length}</output><button class="btn" data-do="step feature 0 1" aria-label="${tr('Neste produkt','Next product')}">${icon('plus',18)}</button></div>`}
 
-  <div class="small">${s.stock[id]} på lager · ${kr(p.price-p.cost-Sim.freight)} igjen per salg før lønn og annonser</div>
-  <div class="foot">${host?action('live',id,undefined,s.live?'Sending pågår':s.cooldown?'Klar om '+Math.ceil(s.cooldown)+' s':'Start sending','wide'):action('hire',2,undefined,'Ansett live-vert · '+kr(roles[2].fee),'wide')}</div></div>
-  <div class="card"><h2>${s.live?'På lufta':'Før sendingen'}</h2><p>${host?'Verten er ansatt og får '+kr(roles[2].wage)+' per dag.':'Verten koster '+kr(roles[2].wage)+' per dag etter ansettelse.'}</p>
-  ${line('Forventet ekstra etterspørsel','≈ '+num(q.liveRate*Sim.duration/60)+' stk.')}
-  ${line('På lager',s.stock[id]+' stk.',s.stock[id]<q.liveRate/3?'amber':'good')}
-  ${line(s.live?'Nye liveordrer':'Forrige sending',s.liveSold+' ordrer')}
-  ${line('Tapte salg',s.liveLost,s.liveLost?'bad':'')}
-  <div class="mt">${button('buy','Bestill flere varer','wide')}</div></div></div>
-  <div class="note">Liveordrer går inn i den vanlige køen. Du får betalt når pakken er sendt.</div>`
+  <div class="small">${tr(`${s.stock[id]} på lager · ${kr(p.price-p.cost-Sim.freight)} igjen per salg før lønn og annonser`,`${num(s.stock[id])} in stock · ${kr(p.price-p.cost-Sim.freight)} per sale before wages and ads`)}</div>
+  <div class="foot">${host?action('live',id,undefined,s.live?tr('Sending pågår','Live now'):s.cooldown?tr('Klar om ','Ready in ')+Math.ceil(s.cooldown)+' s':tr('Start sending','Go live'),'wide'):action('hire',2,undefined,tr('Ansett live-vert · ','Hire host · ')+kr(roles[2].fee),'wide')}</div></div>
+  <div class="card"><h2>${s.live?tr('På lufta','On air'):tr('Før sendingen','Before you go live')}</h2><p>${host?tr('Verten er ansatt og får '+kr(roles[2].wage)+' per dag.','Your host earns '+kr(roles[2].wage)+' per day.'):tr('Verten koster '+kr(roles[2].wage)+' per dag etter ansettelse.','Once hired, a host costs '+kr(roles[2].wage)+' per day.')}</p>
+  ${line(tr('Forventet ekstra etterspørsel','Expected extra orders'),tr('≈ '+num(q.liveRate*Sim.duration/60)+' stk.','≈ '+num(q.liveRate*Sim.duration/60)))}
+  ${line(tr('På lager','In stock'),tr(s.stock[id]+' stk.',enCount(s.stock[id],'unit')),s.stock[id]<q.liveRate/3?'amber':'good')}
+  ${line(s.live?tr('Nye liveordrer','Live orders'):tr('Forrige sending','Last stream'),tr(s.liveSold+' ordrer',enCount(s.liveSold,'order')))}
+  ${line(tr('Tapte salg','Lost sales'),s.liveLost,s.liveLost?'bad':'')}
+  <div class="mt">${button('buy',tr('Bestill flere varer','Order more stock'),'wide')}</div></div></div>
+  <div class="note">${tr('Liveordrer går inn i den vanlige køen. Du får betalt når pakken er sendt.','Live orders join the regular queue. You get paid when you ship.')}</div>`
  }
  const excess=Math.max(0,Math.round(q.demand-q.throughput));
- const hint=q.throughput===0?'Du må plukke eller pakke selv.':excess?excess+' ekstra ordrer må håndteres manuelt.':'Plass til ca. '+num(q.throughput-q.demand)+' flere per dag.';
+ const hint=q.throughput===0?tr('Du må plukke eller pakke selv.','You need to pick or pack orders yourself.'):excess?tr(excess+' ekstra ordrer må håndteres manuelt.','Handle '+enCount(excess,'extra order')+' yourself each day.'):tr('Plass til ca. '+num(q.throughput-q.demand)+' flere per dag.','Room for about '+num(q.throughput-q.demand)+' more per day.');
  return `<div class="card adhead">
- <div class="row spread"><div><div class="small">Budsjett per dag</div><strong>${kr(q.ads)}</strong></div>
- <div><div class="small">Etterspørsel</div><strong>${num(q.demand)} / dag</strong></div>
- <div><div class="small">Kapasitet</div><strong class="${excess?'bad':'good'}">${q.throughput} / dag</strong></div></div>
- <button class="trafficlink" data-do="ads reviews">${starIcon(true)} ${dec(q.organic)} organiske per dag <b>${impact(q)}</b>${icon('chevron',14)}</button>
+ <div class="row spread"><div><div class="small">${tr('Budsjett per dag','Daily budget')}</div><strong>${kr(q.ads)}</strong></div>
+ <div><div class="small">${tr('Etterspørsel','Demand')}</div><strong>${num(q.demand)}${tr(' / dag',' / day')}</strong></div>
+ <div><div class="small">${tr('Kapasitet','Capacity')}</div><strong class="${excess?'bad':'good'}">${tr(q.throughput,num(q.throughput))}${tr(' / dag',' / day')}</strong></div></div>
+ <button class="trafficlink" data-do="ads reviews">${starIcon(true)} ${dec(q.organic)}${tr(' organiske per dag ',' organic per day ')}<b>${impact(q)}</b>${icon('chevron',14)}</button>
  <div class="small ${excess?'amber':''}">${hint}</div></div>
- <div class="setting-tip">50 kr per trykk. Hold inne for større steg.</div>`+
+ <div class="setting-tip">${tr('50 kr per trykk. Hold inne for større steg.','50 kr per tap. Hold for bigger steps.')}</div>`+
  channels.map((a,i)=>{
-   const v=s.ads[i],orders=q.adOrders[i];
-   return `<div class="entry marketing">${item(['trend','live','ads'][i],a.name,'Kroner per dag')}
-   <div class="forecast"><b>≈ ${dec(orders)} ordrer</b><div class="small">${orders?kr(v/orders)+' per ordre':'Av'}</div></div>
-   ${stepper('ad',i,a.name+' per dag',v,0,Sim.adCap)}</div>`
+   const v=s.ads[i],orders=q.adOrders[i],forecast=dec(orders);
+   return `<div class="entry marketing">${item(['trend','live','ads'][i],a.name,tr('Kroner per dag','Daily budget'))}
+   <div class="forecast"><b>≈ ${forecast}${tr(' ordrer',forecast==='1'?' order':' orders')}</b><div class="small">${orders?kr(v/orders)+tr(' per ordre',' per order'):tr('Av','Off')}</div></div>
+   ${stepper('ad',i,a.name+tr(' per dag',' per day'),v,0,Sim.adCap)}</div>`
  }).join('')+
- `<div class="note">Endringer gjelder med én gang. Prøv ${{beauty:400,electronics:50,clothing:300}[s.sector]} kr på Google med én plukker og én pakker. Beløpet trekkes selv om lageret er tomt. Ved tom konto stopper annonsene.</div>`
+ `<div class="note">${tr(`Endringer gjelder med én gang. Prøv ${{beauty:400,electronics:50,clothing:300}[s.sector]} kr på Google med én plukker og én pakker. Beløpet trekkes selv om lageret er tomt. Ved tom konto stopper annonsene.`,`Changes take effect immediately. With one picker and one packer, try ${{beauty:400,electronics:50,clothing:300}[s.sector]} kr a day on Google Ads. Ads cost money even when you’re out of stock. They stop if you run out of cash.`)}</div>`
 }
 function operations(q,w){
  if(section==='path')return pathPage(q);
- if(section==='upgrades')return `<div class="summary">${icon('flag',24)}<b>Utstyr etter nivå</b>${button('ops path','Vekstplan','tiny push')}</div><div class="grid">${kits.flat().map(i=>{
+ if(section==='upgrades')return `<div class="summary">${icon('flag',24)}<b>${tr('Utstyr etter nivå','Equipment by level')}</b>${button('ops path',tr('Vekstplan','Growth plan'),'tiny push')}</div><div class="grid">${kits.flat().map(i=>{
   const u=upgrades[i],locked=s.warehouse<u.level;
-  return `<div class="card stack equipment"><div class="row">${badge(equipmentIcons[i])}<div><h2>${u.name}</h2><div class="small">Nivå ${u.level+1} · ${warehouses[u.level].name} · ${kr(u.cost)}</div></div></div><p>${u.desc}</p>
-  <div class="foot">${s.upgrades[i]?i===0?button('buy auto','Sett innkjøpsmål','wide'):'<span class="good pill">Installert</span>':locked?button('viewPath '+u.level,icon('lock',15)+' Se nivå '+(u.level+1),'wide'):action('upgrade',i,undefined,'Kjøp · '+kr(u.cost),'wide')}</div></div>`
+  return `<div class="card stack equipment"><div class="row">${badge(equipmentIcons[i])}<div><h2>${u.name}</h2><div class="small">${tr('Nivå ','Level ')}${u.level+1} · ${warehouses[u.level].name} · ${kr(u.cost)}</div></div></div><p>${u.desc}</p>
+  <div class="foot">${s.upgrades[i]?i===0?button('buy auto',tr('Sett innkjøpsmål','Set stock targets'),'wide'):tr('<span class="good pill">Installert</span>','<span class="good pill">Installed</span>'):locked?button('viewPath '+u.level,icon('lock',15)+tr(' Se nivå ',' View level ')+(u.level+1),'wide'):action('upgrade',i,undefined,tr('Kjøp · ','Buy · ')+kr(u.cost),'wide')}</div></div>`
  }).join('')}</div>`;
- return `<div class="summary"><b>${q.totalStaff} av ${w.staff} ansatte</b><span>Lønn <b>${kr(q.wages)} / dag</b></span>${button('ops path','Se vekstplan','tiny push')}</div>`+
+ return `<div class="summary"><b>${tr(`${q.totalStaff} av ${w.staff} ansatte`,`${q.totalStaff} of ${w.staff} staff`)}</b><span>${tr('Lønn ','Wages ')}<b>${kr(q.wages)}${tr(' / dag',' / day')}</b></span>${button('ops path',tr('Se vekstplan','Growth plan'),'tiny push')}</div>`+
  roles.map((r,i)=>{
    const n=s.staff[i],per=i===0?(s.upgrades[1]?40:26)*(s.upgrades[4]?3:1):(s.upgrades[2]?40:24)*(s.upgrades[5]?3:1);
    const hire=check(s,'hire',i),fire=check(s,'fire',i);
-   return `<div class="entry staff">${item(['pick','pack','host'][i],r.name,i===2?'Viser frem produkter':per+' ordrer per dag')}<div class="money"><b>${kr(r.wage)} / dag</b><div class="small">per ansatt</div></div>
+   return `<div class="entry staff">${item(['pick','pack','host'][i],r.name,i===2?tr('Viser frem produkter','Showcases products'):per+tr(' ordrer per dag',' orders per day'))}<div class="money"><b>${kr(r.wage)}${tr(' / dag',' / day')}</b><div class="small">${tr('per ansatt','per employee')}</div></div>
    <div class="row controls"><div class="step staff-step">
-   <button class="btn" aria-label="Si opp ${r.name}" data-do="fire ${i}" ${!n?'disabled':''} title="${esc(fire.msg)}">${icon('minus',18)}</button><output>${n}</output>
-   <button class="btn ${!hire.ok?'dim':''}" aria-label="Ansett ${r.name}" data-do="hire ${i}" title="${esc(hire.msg)}" ${i===2&&n?'disabled':''}>${icon('plus',18)}</button></div>
-   ${i===2&&n?button('ads live','Åpne studio','tiny'):q.totalStaff>=w.staff?button('warehouse rent','Lei større','tiny'):'<div class="small">Ansettelse<br><b>'+kr(r.fee)+'</b></div>'}</div></div>`
- }).join('')+`<div class="note">Pluss ansetter én person, minus sier opp én. Hver ansettelse koster en engangssum. Med dagens bemanning plukker dere ${num(q.pickRate)} og pakker ${num(q.packRate)} per dag.</div>`
+   <button class="btn" aria-label="${tr('Si opp ','Dismiss ')}${r.name}" data-do="fire ${i}" ${!n?'disabled':''} title="${esc(msg(fire.msg))}">${icon('minus',18)}</button><output>${n}</output>
+   <button class="btn ${!hire.ok?'dim':''}" aria-label="${tr('Ansett ','Hire ')}${r.name}" data-do="hire ${i}" title="${esc(msg(hire.msg))}" ${i===2&&n?'disabled':''}>${icon('plus',18)}</button></div>
+   ${i===2&&n?button('ads live',tr('Åpne studio','Open studio'),'tiny'):q.totalStaff>=w.staff?button('warehouse rent',tr('Lei større','Expand'),'tiny'):'<div class="small">'+tr('Ansettelse','Hiring fee')+'<br><b>'+kr(r.fee)+'</b></div>'}</div></div>`
+ }).join('')+`<div class="note">${tr(`Pluss ansetter én person, minus sier opp én. Hver ansettelse koster en engangssum. Med dagens bemanning plukker dere ${num(q.pickRate)} og pakker ${num(q.packRate)} per dag.`,`Tap + to hire or − to dismiss one employee. Each hire has a one-time fee. Your team can pick ${num(q.pickRate)} and pack ${num(q.packRate)} orders per day.`)}</div>`
 }
 
 function finance(q){
- if(section==='goals')return `<div class="grid two mb">${card('Omsetning i årstakt',kr(q.revenue),'Basert på opptil sju spilldager')}${card('Driftsmargin',pct(q.margin),'Driftsresultat delt på omsetning')}</div>`+goals.map((g,i)=>{
+ if(section==='goals')return `<div class="grid two mb">${card(tr('Omsetning i årstakt','Annualized revenue'),kr(q.revenue),tr('Basert på opptil sju spilldager','Based on up to 7 game days'))}${card(tr('Driftsmargin','Operating margin'),pct(q.margin),tr('Driftsresultat delt på omsetning','Operating profit divided by revenue'))}</div>`+goals.map((g,i)=>{
   const done=s.goal>i;
-  return `<div class="entry">${item(done?'check':i===s.goal?'flag':'medal',g.revenue/1e6+' mill. kr i årstakt','Minst '+g.margin+' % driftsmargin',done?'var(--green)':i===s.goal?'var(--gold)':'#849199')}<div style="width:25%">${progress(done?1:q.revenue/g.revenue)}</div><b class="${done?'good':'amber'}">${done?'Nådd':Math.min(100,Math.floor(q.revenue/g.revenue*100))+' %'}</b></div>`
- }).join('')+'<div class="note">Begge krav må være oppfylt ved dagens slutt. Årstakten er gjennomsnittlig salg per spilldag ganger 365. På dag én brukes det du faktisk har sendt. Etter 100 millioner kan du fortsette å vokse.</div>';
+  return `<div class="entry">${item(done?'check':i===s.goal?'flag':'medal',g.revenue/1e6+tr(' mill. kr i årstakt','M kr annualized'),tr('Minst '+g.margin+' % driftsmargin','At least '+pct(g.margin)+' operating margin'),done?'var(--green)':i===s.goal?'var(--gold)':'#849199')}<div style="width:25%">${progress(done?1:q.revenue/g.revenue)}</div><b class="${done?'good':'amber'}">${done?tr('Nådd','Reached'):Math.min(100,Math.floor(q.revenue/g.revenue*100))+tr(' %','%')}</b></div>`
+ }).join('')+tr('<div class="note">Begge krav må være oppfylt ved dagens slutt. Årstakten er gjennomsnittlig salg per spilldag ganger 365. På dag én brukes det du faktisk har sendt. Etter 100 millioner kan du fortsette å vokse.</div>','<div class="note">Meet both targets by the end of the day. Annualized revenue is average daily net sales times 365. Day one counts only orders already shipped, less refunds. Keep growing after you reach 100 million kr.</div>');
  if(section==='history'){
   const h=s.history.slice(-7),max=Math.max(1,...h.map(x=>x.revenue));
-  return (h.length?`<div class="card"><h2>Omsetning per dag</h2><div class="chart">${h.map(x=>`<div title="Dag ${x.day} · ${kr(x.revenue)}" class="bar" style="height:${x.revenue*100/max}%"><span>${num(x.revenue)}</span></div>`).join('')}</div><div class="row spread small"><span>Dag ${h[0].day}</span><span>Dag ${h.at(-1).day}</span></div></div>`:'<div class="note">Første dagsrapport er klar kl. 18.00 i spillet.</div>')+`<div class="card mt"><h2>Hendelser</h2>${s.log.map(l=>'<div class="line">'+esc(l)+'</div>').join('')}</div>`
+  return (h.length?`<div class="card"><h2>${tr('Omsetning per dag','Daily revenue')}</h2><div class="chart">${h.map(x=>`<div title="${tr('Dag ','Day ')}${x.day} · ${kr(x.revenue)}" class="bar" style="height:${x.revenue*100/max}%"><span>${chartLabel(x.revenue)}</span></div>`).join('')}</div><div class="row spread small"><span>${tr('Dag ','Day ')}${h[0].day}</span><span>${tr('Dag ','Day ')}${h.at(-1).day}</span></div></div>`:tr('<div class="note">Første dagsrapport er klar kl. 18.00 i spillet.</div>','<div class="note">Your first daily report is ready at 6 PM in the game.</div>'))+`<div class="card mt"><h2>${tr('Hendelser','Activity log')}</h2>${s.log.map(l=>'<div class="line">'+esc(msg(l))+'</div>').join('')}</div>`
  }
  const t=s.today,prev=s.history.at(-1);
- if(section==='returns')return `<div class="summary"><b>${sectorNames[s.sector]}</b> Anslått returandel ${pct(q.returnRate*100)}</div>
- <div class="mb">${button('warehouse returns',icon('rotate',22)+' Behandle returer · '+num(s.returnQueue.length)+' i kø','primary wide')}</div>
- <div class="grid two mb">${card('Returer i dag',t.returns,num(t.restocked)+' lagt tilbake · '+num(t.discarded)+' kassert')}${card('Refundert i dag',kr(t.refunds),kr(t.returnCost)+' i returhåndtering','bad')}</div>
- <div class="card"><h2>Returer totalt</h2>${line('Pakker sendt',num(s.shipped))}${line('Mottatt i retur',num(s.returns))}${line('Andel hittil',s.shipped?pct(s.returns*100/s.shipped):'–')}${line('Gebyr per retur',kr(Sim.returnFee))}</div>
- <div class="note">Kunden får igjen kjøpesummen etter ${Sim.returnDelay} sekunder. Frakt og gebyr betaler du uansett. Varekostnaden reverseres først når du legger varen tilbake på lager. Etter ${Sim.returnWindow} sekunder kasseres ubehandlede varer.</div>`;
- return `<div class="grid three mb">${card('Omsetning i dag',kr(t.revenue),t.shipped+' pakker sendt')}${card('Driftsresultat',kr(t.profit),t.revenue?pct(100*t.profit/t.revenue)+' margin i dag':'Ingen salg ennå',t.profit<0?'bad':'good')}${card('Saldo',kr(s.cash),'Faste utgifter og annonser · '+kr(q.fixed)+'/dag')}</div>
- <div class="grid two"><div class="card"><h2>Dag ${s.day}</h2>${line('Sendt for',kr(t.gross))}${line('Refusjoner',kr(-t.refunds))}${line('Omsetning',kr(t.revenue))}${line('Returgebyr',kr(-t.returnCost))}${line('Varekostnad',kr(-t.cogs))}${line('Bruttomargin',t.revenue>0?pct(100*(t.revenue-t.cogs)/t.revenue):'–')}${line('Frakt',kr(-t.freight))}${line('Husleie',kr(-t.rent))}${line('Lønn',kr(-t.wages))}${line('Annonser',kr(-t.ads))}${t.clearanceCost?line('Tap på restlager',kr(t.clearance-t.clearanceCost),'bad'):''}${line('Driftsresultat',kr(t.profit),t.profit<0?'bad':'good')}</div>
- <div class="card"><h2>Kontantstrøm i dag</h2>${line('Etter returer og frakt',kr(t.revenue-t.freight-t.returnCost))}${line('Betalte varekjøp',kr(-t.purchases))}${line('Lønn, leie og annonser',kr(-t.wages-t.rent-t.ads))}${line('Engangskostnader',kr(-t.invest))}${t.clearance?line('Salg av restlager',kr(t.clearance)):''}${line('Endring i saldo',kr(t.clearance+t.revenue-t.freight-t.returnCost-t.purchases-t.wages-t.rent-t.ads-t.invest))}
- <p>${prev?'I går ble '+num(prev.shipped)+' ordrer sendt. Resultatet ble '+kr(prev.profit)+'.':'Du betaler for nye varer ved bestilling. Varekostnaden føres i driftsresultatet når du sender pakken.'}</p></div></div>
- <div class="note">Årstakt og margin i toppfeltet følger opptil sju spilldager. Salg av restlager påvirker resultatet og saldoen, men teller ikke mot omsetningsmålene. Flytting, ansettelse og oppgraderinger påvirker saldoen og holdes utenfor driftsmarginen.</div>`
+ if(section==='returns')return `<div class="summary"><b>${sectorNames[s.sector]}</b> ${tr('Anslått returandel','Estimated return rate')} ${pct(q.returnRate*100)}</div>
+ <div class="mb">${button('warehouse returns',icon('rotate',22)+tr(' Behandle returer · ',' Review returns · ')+num(s.returnQueue.length)+tr(' i kø',' waiting'),'primary wide')}</div>
+ <div class="grid two mb">${card(tr('Returer i dag','Returns today'),tr(t.returns,num(t.returns)),num(t.restocked)+tr(' lagt tilbake · ',' restocked · ')+num(t.discarded)+tr(' kassert',' discarded'))}${card(tr('Refundert i dag','Refunds today'),kr(t.refunds),kr(t.returnCost)+tr(' i returhåndtering',' in return fees'),'bad')}</div>
+ <div class="card"><h2>${tr('Returer totalt','All-time returns')}</h2>${line(tr('Pakker sendt','Packages shipped'),num(s.shipped))}${line(tr('Mottatt i retur','Items returned'),num(s.returns))}${line(tr('Andel hittil','Return rate'),s.shipped?pct(s.returns*100/s.shipped):'–')}${line(tr('Gebyr per retur','Fee per return'),kr(Sim.returnFee))}</div>
+ <div class="note">${tr(`Kunden får igjen kjøpesummen etter ${Sim.returnDelay} sekunder. Frakt og gebyr betaler du uansett. Varekostnaden reverseres først når du legger varen tilbake på lager. Etter ${Sim.returnWindow} sekunder kasseres ubehandlede varer.`,`Customers get a full refund after ${Sim.returnDelay} seconds. You still pay shipping and the return fee. The cost of goods sold is reversed when you restock the item. Unprocessed returns are discarded after ${Sim.returnWindow} seconds.`)}</div>`;
+ return `<div class="grid three mb">${card(tr('Omsetning i dag','Revenue today'),kr(t.revenue),tr(t.shipped+' pakker sendt',enCount(t.shipped,'package')+' shipped'))}${card(tr('Driftsresultat','Operating profit'),kr(t.profit),t.revenue?pct(100*t.profit/t.revenue)+tr(' margin i dag',' margin today'):tr('Ingen salg ennå','No sales yet'),t.profit<0?'bad':'good')}${card(tr('Saldo','Cash'),kr(s.cash),tr('Faste utgifter og annonser · ','Fixed costs and ads · ')+kr(q.fixed)+tr('/dag','/day'))}</div>
+ <div class="grid two"><div class="card"><h2>${tr('Dag ','Day ')}${s.day}</h2>${line(tr('Sendt for','Gross sales'),kr(t.gross))}${line(tr('Refusjoner','Refunds'),kr(-t.refunds))}${line(tr('Omsetning','Net revenue'),kr(t.revenue))}${line(tr('Returgebyr','Return fees'),kr(-t.returnCost))}${line(tr('Varekostnad','Cost of goods sold'),kr(-t.cogs))}${line(tr('Bruttomargin','Gross margin'),t.revenue>0?pct(100*(t.revenue-t.cogs)/t.revenue):'–')}${line(tr('Frakt','Shipping'),kr(-t.freight))}${line(tr('Husleie','Rent'),kr(-t.rent))}${line(tr('Lønn','Wages'),kr(-t.wages))}${line(tr('Annonser','Ads'),kr(-t.ads))}${t.clearanceCost?line(tr('Tap på restlager','Clearance loss'),kr(t.clearance-t.clearanceCost),'bad'):''}${line(tr('Driftsresultat','Operating profit'),kr(t.profit),t.profit<0?'bad':'good')}</div>
+ <div class="card"><h2>${tr('Kontantstrøm i dag','Cash flow today')}</h2>${line(tr('Etter returer og frakt','After returns and shipping'),kr(t.revenue-t.freight-t.returnCost))}${line(tr('Betalte varekjøp','Stock purchases'),kr(-t.purchases))}${line(tr('Lønn, leie og annonser','Wages, rent and ads'),kr(-t.wages-t.rent-t.ads))}${line(tr('Engangskostnader','One-time costs'),kr(-t.invest))}${t.clearance?line(tr('Salg av restlager','Clearance sales'),kr(t.clearance)):''}${line(tr('Endring i saldo','Net cash flow'),kr(t.clearance+t.revenue-t.freight-t.returnCost-t.purchases-t.wages-t.rent-t.ads-t.invest))}
+ <p>${prev?tr('I går ble '+num(prev.shipped)+' ordrer sendt. Resultatet ble '+kr(prev.profit)+'.','Yesterday you shipped '+enCount(prev.shipped,'order')+'. Operating profit was '+kr(prev.profit)+'.'):tr('Du betaler for nye varer ved bestilling. Varekostnaden føres i driftsresultatet når du sender pakken.','You pay for stock when you order it. The cost counts against profit when you ship the order.')}</p></div></div>
+ <div class="note">${tr('Årstakt og margin i toppfeltet følger opptil sju spilldager. Salg av restlager påvirker resultatet og saldoen, men teller ikke mot omsetningsmålene. Flytting, ansettelse og oppgraderinger påvirker saldoen og holdes utenfor driftsmarginen.','The run rate and margin at the top cover up to seven game days. Clearance sales affect profit and cash but do not count toward revenue targets. Moving, hiring and upgrades use cash and are excluded from operating margin.')}</div>`
 }
-function guide(){return `<div class="card"><h2>Fra én pakke til 100 millioner</h2><p>Trykk på <b>Plukk vare</b> og så <b>Pakk og send</b>. Du får salgsprisen minus frakt på konto. Varene betalte du for da du bestilte dem.</p>
-<p>Bestill varer i Innkjøp, og ansett én plukker og én pakker i Drift. Når du har ledig kapasitet kan du skaffe flere kunder via annonser eller TikTok Live i Marked.</p>
-<p>Trykk på flagget for å se hva du kan bygge. Under Drift finner du Vekstplan og Utstyr. Du må flytte til større lokaler for å låse opp enkelte oppgraderinger.</p>
-<p>Trykk på stjernen øverst for å lese kundenes anmeldelser. Lang ventetid, returer og dårlig kvalitet trekker ned. Et godt rykte gir mer organisk trafikk. I Innkjøp → Sortiment kan du ta en vare ut av salg eller ta den inn igjen.</p>
-<p>Hver gang du flytter til større lager får du to nye varer å velge mellom. Under <b>Innkjøp → Utvid sortimentet</b> kan du bestille det første partiet. Etter ti spillsekunder er varen i salg. Velg Påfyll for å inkludere den i automatiske innkjøp.</p>
-<p>Åpne Lager → Returer for å vurdere varene som kommer tilbake. Når du har råd, kan du kjøpe en returstasjon i nærlageret.</p>
-<p>En dag tar 60 sekunder. Du kan fortsatt kjøpe varer og sende pakker i pausen. Hold pluss eller minus inne for å justere antall og annonsebudsjett raskt.</p></div>
- <div class="card mt"><h2>Kontroller</h2>${line('Flytt kameraet','Dra med én finger')}${line('Zoom','Klyp med to fingre')}${line('Nullstill kamera','Trykk på siktekorset')}${line('Pause eller fortsett','Trykk ved klokka')}</div>`}
+function guide(){return `<div class="card"><h2>${tr('Fra én pakke til 100 millioner','From one package to 100 million kr')}</h2><p>${tr('Trykk på <b>Plukk vare</b> og så <b>Pakk og send</b>. Du får salgsprisen minus frakt på konto. Varene betalte du for da du bestilte dem.','Tap <b>Pick item</b>, then <b>Pack &amp; ship</b>. You receive the sale price minus shipping. You already paid for the item when you ordered it.')}</p>
+<p>${tr('Bestill varer i Innkjøp, og ansett én plukker og én pakker i Drift. Når du har ledig kapasitet kan du skaffe flere kunder via annonser eller TikTok Live i Marked.','Order products in Stock. Hire a picker and a packer in Ops. When you can handle more orders, try ads or TikTok Live in Marketing.')}</p>
+<p>${tr('Trykk på flagget for å se hva du kan bygge. Under Drift finner du Vekstplan og Utstyr. Du må flytte til større lokaler for å låse opp enkelte oppgraderinger.','Tap the flag to see the Growth plan. You can also find it in Ops, along with Equipment. Moving to a larger warehouse unlocks more upgrades.')}</p>
+<p>${tr('Trykk på stjernen øverst for å lese kundenes anmeldelser. Lang ventetid, returer og dårlig kvalitet trekker ned. Et godt rykte gir mer organisk trafikk. I Innkjøp → Sortiment kan du ta en vare ut av salg eller ta den inn igjen.','Tap the star at the top to read customer reviews. Slow service, returns and poor quality hurt your rating. Good reviews bring in more organic traffic. Go to Stock → Product range to pause or resume sales of a product.')}</p>
+<p>${tr('Hver gang du flytter til større lager får du to nye varer å velge mellom. Under <b>Innkjøp → Utvid sortimentet</b> kan du bestille det første partiet. Etter ti spillsekunder er varen i salg. Velg Påfyll for å inkludere den i automatiske innkjøp.','Each larger warehouse unlocks two more products. Go to <b>Stock → Expand range</b> to order your first batch. Sales start after ten game seconds. Choose Restock to set up automatic reordering.')}</p>
+<p>${tr('Åpne Lager → Returer for å vurdere varene som kommer tilbake. Når du har råd, kan du kjøpe en returstasjon i nærlageret.','Go to Warehouse → Returns to inspect returned items. Once you reach the Local Depot, you can buy a Returns station to process them automatically.')}</p>
+<p>${tr('En dag tar 60 sekunder. Du kan fortsatt kjøpe varer og sende pakker i pausen. Hold pluss eller minus inne for å justere antall og annonsebudsjett raskt.','Each day lasts 60 seconds. You can still order stock and ship packages while paused. Hold + or − to change quantities and ad budgets faster.')}</p></div>
+ <div class="card mt"><h2>${tr('Kontroller','Controls')}</h2>${line(tr('Flytt kameraet','Move camera'),tr('Dra med én finger','Drag with one finger'))}${line('Zoom',tr('Klyp med to fingre','Pinch with two fingers'))}${line(tr('Nullstill kamera','Reset camera'),tr('Trykk på siktekorset','Tap the crosshair'))}${line(tr('Pause eller fortsett','Pause or resume'),tr('Trykk ved klokka','Tap by the clock'))}</div>`}
+
 function options(){
- return `<div class="card"><h2>${sectorNames[s.sector]}</h2><p>${canSave?'Hver bransje har sin egen lagring i denne nettleseren. Du kan bytte og fortsette senere.':'Lokal lagring er slått av. Fremgangen forsvinner hvis du lukker fanen.'}</p>${button('stores','Bytt butikk','primary wide')}
- ${line('Lyd',button('sound',sound?'Slå av':'Slå på','tiny'))}${navigator.vibrate?line('Vibrasjon',button('buzz',vibrate?'Slå av':'Slå på','tiny')):''}
- ${line('Spillhjelp',button('help','Slik spiller du','tiny'))}</div>
- <div class="card mt"><h2>Ny start</h2><p>Dette nullstiller bare butikken din i ${sectorNames[s.sector]}.</p>
- ${confirming?'<p class="bad">Slette fremgangen i denne butikken?</p><div class="row">'+button('cancel','Avbryt')+button('new','Start på nytt','primary')+'</div>':button('confirm','Nullstill butikk')}</div>
+ const toggleText=on=>on?tr('Slå av','Turn off'):tr('Slå på','Turn on');
+ const storageInfo=canSave?tr('Hver bransje har sin egen lagring i denne nettleseren. Du kan bytte og fortsette senere.','Each store has its own save in this browser. Switch stores and pick up where you left off.'):tr('Lokal lagring er slått av. Fremgangen forsvinner hvis du lukker fanen.','Local storage is unavailable. Closing this tab will erase your progress.');
+ return `<div class="card"><div class="setting-lang"><h2>${tr('Språk','Language')}</h2>${languagePicker()}</div>
+ <h2>${sectorNames[s.sector]}</h2><p>${storageInfo}</p>${button('stores',tr('Bytt butikk','Switch stores'),'primary wide')}
+ ${line(tr('Lyd','Sound'),button('sound',toggleText(sound),'tiny'))}${navigator.vibrate?line(tr('Vibrasjon','Vibration'),button('buzz',toggleText(vibrate),'tiny')):''}
+ ${line(tr('Spillhjelp','Help'),button('help',tr('Slik spiller du','How to play'),'tiny'))}</div>
+ <div class="card mt"><h2>${tr('Ny start','Start over')}</h2><p>${tr('Dette nullstiller bare butikken din i '+sectorNames[s.sector]+'.','This only resets your '+sectorNames[s.sector]+' store.')}</p>
+ ${confirming?'<p class="bad">'+tr('Slette fremgangen i denne butikken?','Delete all progress in this store?')+'</p><div class="row">'+button('cancel',tr('Avbryt','Cancel'))+button('new',tr('Start på nytt','Start over'),'primary')+'</div>':button('confirm',tr('Nullstill butikk','Reset store'))}</div>
  <p>Ecom Simulator - Cuz dropshipping is boring</p>`
 }
+
 const pages={warehouse,buy:purchasing,ads:marketing,ops:operations,finance,help:guide,settings:options};
 const tmpl=document.createElement('template');
 function morph(a,b){
@@ -5631,17 +6105,17 @@ function refresh(){
 function gameAction(key,i,v,quiet=false){
  const parcel=key==='pack'?s.packQueue.slice(0,stats(s).manualPack):[];
  const result=Sim.act(s,key,i,v);
- if(!result.ok){stopHold();tell(result.msg,true);tone(198,.135,112);return}
+ if(!result.ok){stopHold();tell(msg(result.msg),true);tone(198,.135,112);return}
  if(!started)started=true;soldSnapshot=s.sold.slice();
  if(key==='toggleSku'||key==='clearance'){clearSku=-1;target=null;autoDraft={};if(!s.active[feature])feature=s.active.indexOf(true)}
  if(key==='auto'){delete autoDraft[i];target=null}
  if(key==='autofill'){target=null;autoDraft={}}
  if(['pick','pack'].includes(key)){
     world.manual(key);
-    if(key==='pick'){tone(920,.08,1160);buzz(8);if(tab)tell(result.msg);else $('activity').animate([{transform:'scale(.965)'},{transform:'scale(1)'}],{duration:170})}
+    if(key==='pick'){tone(920,.08,1160);buzz(8);if(tab)tell(msg(result.msg));else $('activity').animate([{transform:'scale(.965)'},{transform:'scale(1)'}],{duration:170})}
     else shipped(parcel,true)
  }else if(!quiet){
-   if(key!=='launch')tell(key==='rent'?warehouses[i].name+' åpnet! Se '+shelfNames(i)+' i Innkjøp.':result.msg);
+   if(key!=='launch')tell(key==='rent'?warehouses[i].name+tr(' åpnet! Se ',' open! Find ')+shelfNames(i)+tr(' i Innkjøp.',' in Stock.'):msg(result.msg));
    if(key==='launch'){qty[i]=5;buzz(12);tone(622,.15,832,.025)}
    else if(key==='live'||key==='rent'||key==='upgrade')chime();else tone(540,.145,850);
    if(key==='live'||key==='rent')close();
@@ -5650,6 +6124,7 @@ function gameAction(key,i,v,quiet=false){
 }
 function run(cmd){
  const [k,a,b,c]=cmd.split(' '),i=a===undefined?undefined:+a,v=b===undefined?undefined:+b;
+ if(k==='language'){chooseLanguage(a);return}
  if(k==='choose'&&!loading){selected=a;updateChoice();tone([523,659,784][Object.keys(sectorNames).indexOf(a)],.116,0,.013,0,'square');buzz(7);return}
  if(k==='start'){chooseStore();return}
  if(pregame)return;
@@ -5664,7 +6139,7 @@ function run(cmd){
  }
 
  if(k==='sound'){sound=!sound;tone(640,.19,820);save();refresh();return}
- if(k==='full'){try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).then(refresh).catch(()=>tell('Fullskjerm er ikke tilgjengelig her.',true))}catch{tell('Fullskjerm er ikke tilgjengelig her.',true)}return}
+ if(k==='full'){try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).then(refresh).catch(()=>tell(tr('Fullskjerm er ikke tilgjengelig her.','Full screen is unavailable here.'),true))}catch{tell(tr('Fullskjerm er ikke tilgjengelig her.','Full screen is unavailable here.'),true)}return}
  if(k==='zoom'||k==='resetview'){if(k==='zoom')world.magnify(i);else world.reset();world.draw(s,0);place();return}
  if(k==='confirm'||k==='cancel'){confirming=k==='confirm';refresh();return}
  if(k==='new'){
@@ -5774,7 +6249,8 @@ function celebrate(level){
  chime();
  const panel=document.createElement('div'),goal=goals[level-1],done=level===goals.length;
  panel.className='achievement';panel.setAttribute('role','status');
- panel.innerHTML=`${icon('medal',40)}<div><div class="cap">${done?'Alle milepæler nådd':'Milepæl '+level+' av '+goals.length+' nådd'}</div><strong>${goal.revenue/1e6} mill. kr i årstakt</strong><div class="small">${pct(stats(s).margin)} margin · ${num(s.shipped)} pakker sendt totalt</div></div>`;
+ const title=done?tr('Alle milepæler nådd','All milestones reached'):tr('Milepæl '+level+' av '+goals.length+' nådd','Milestone '+level+' of '+goals.length+' reached');
+ panel.innerHTML=`${icon('medal',40)}<div><div class="cap">${title}</div><strong>${goal.revenue/1e6}${tr(' mill. kr i årstakt','M kr annualized revenue')}</strong><div class="small">${pct(stats(s).margin)} margin · ${num(s.shipped)} ${tr('pakker sendt totalt','packages shipped')}</div></div>`;
  document.body.appendChild(panel);
  setTimeout(()=>panel.remove(),5400)
 }
@@ -5797,32 +6273,33 @@ function frame(now){
     shipped(soldBatch,false);soldBatch=[];lastCheers=now+1920;recentSignal=now+1390
  }
  if(returns<s.returns&&ret&&now>summaryTimer){
-    notice('Retur · '+products[ret.i].name,kr(products[ret.i].price)+' refundert + '+kr(Sim.returnFee)+' i gebyr',ret.i,'refund',1980);summaryTimer=now+3300;recentSignal=now+2000
+    notice(tr('Retur · ','Return · ')+products[ret.i].name,kr(products[ret.i].price)+tr(' refundert + ',' refunded + ')+kr(Sim.returnFee)+tr(' i gebyr',' fee'),ret.i,'refund',1980);summaryTimer=now+3300;recentSignal=now+2000
  }
  if(first<s.nextOrder&&now>manualReward&&now>recentSignal&&now>lastFire&&!tab){
    const o=s.pickQueue.at(-1);
    if(o){
-      const p=products[o.i];notice('Ny ordre · '+kr(p.price),p.name+' · '+o.source,o.i,'arrival',1350);
+      const p=products[o.i];notice(tr('Ny ordre · ','New order · ')+kr(p.price),p.name+' · '+esc(msg(o.source)),o.i,'arrival',1350);
       tone(698,.1,831,.014);lastFire=now+3640;
    }
  }
  if(s.goal>old){celebrate(s.goal);save()}
- else if(s.day>day){const d=s.history.at(-1);tell('Dag '+d.day+' · '+d.shipped+' sendt · '+kr(d.profit)+' i resultat')}
- else if(wasLive&&!s.live)tell('Sending ferdig · '+s.liveSold+' ordrer · '+s.liveLost+' tapte salg');
+ else if(s.day>day){const d=s.history.at(-1);tell(tr('Dag ','Day ')+d.day+' · '+d.shipped+tr(' sendt · ',' shipped · ')+kr(d.profit)+tr(' i resultat',' profit'))}
+ else if(wasLive&&!s.live)tell(tr('Sending ferdig · ','Stream ended · ')+s.liveSold+tr(' ordrer · ',s.liveSold===1?' order · ':' orders · ')+s.liveLost+tr(' tapte salg',' lost'));
  if(lastN!==s.reviewCount&&!tab&&!s.returnQueue.length&&now>nextOpinion&&now>manualReward&&returns===s.returns){
     const r=s.reviews[0];if(r&&(s.reviewCount<3||r.stars<=3||r.stars===5)){
-      notice(stars(r.stars,16)+' '+esc(r.name),esc(r.text),r.i,'opinion',2450);
+      notice(stars(r.stars,16)+' '+esc(r.name),esc(msg(r.text)),r.i,'opinion',2450);
       nextOpinion=now+12500;recentSignal=now+2300;lastCheers=now+2400
     }
  }
  const debut=arriving.filter(o=>s.active[o.i]);
  if(debut.length){
-    const names=debut.map(o=>products[o.i].name).join(' og ');
+    const names=debut.map(o=>products[o.i].name).join(tr(' og ',' and '));
+    const arrival=tr(names+' er nå i salg!','Now available! '+names);
     if(tab){
       const visible=tab==='buy'&&section==='range'&&debut.every(o=>products[o.i].level===catalogLevel);
-      if(!visible)tell(names+' er nå i salg!')
+      if(!visible)tell(arrival)
     }
-    else notice(names+' er nå i salg!','Velg påfyll i Innkjøp',debut[0].i,'arrival',2600);
+    else notice(arrival,tr('Velg påfyll i Innkjøp','Choose Restock under Stock'),debut[0].i,'arrival',2600);
     chime();buzz(16);recentSignal=now+2600;lastCheers=now+2500;nextOpinion=now+2500;
     save();hud()
  }
@@ -5835,7 +6312,7 @@ let soldSnapshot=[];
 document.addEventListener('visibilitychange',()=>{last=0;save()});window.addEventListener('pagehide',save);
 await Promise.all([document.fonts.load('400 24px Jersey'),document.fonts.load('500 20px Pixelify')]);
 startScreen();$('loading').remove();requestAnimationFrame(frame)
-})().catch(e=>{console.error(e);document.getElementById('loading').textContent='En feil oppstod ved oppstart. Last inn siden på nytt.'});
+})().catch(e=>{console.error(e);document.getElementById('loading').textContent=document.documentElement.lang==='en'?'The game could not start. Reload the page.':'En feil oppstod ved oppstart. Last inn siden på nytt.'});
 
 </script>
 </body>
